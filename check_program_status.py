@@ -567,7 +567,7 @@ def main():
     print(f"\n  No API match found: {len(no_match)} groups")
     print(f"  Ambiguous matches: {len(ambiguous)} groups")
 
-    # weekend-recon.yml builds exclude_grep.txt from this file as a suffix-match
+    # recon.yml builds exclude_grep.txt from this file as a suffix-match
     # regex (\.domain$|^domain$), not a wildcard-glob match. Strip a literal
     # "*." prefix here so a blocked/ineligible wildcard-scoped entry (e.g.
     # "*.etoro.com") actually excludes its real subdomains (api.etoro.com,
