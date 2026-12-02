@@ -4,6 +4,7 @@ Dedup httpx_full.txt by (root_domain, response_hash) to collapse
 wildcard-gateway noise before combined.txt is built. Requires each
 line to carry an httpx -hash sha256 bracket, e.g. "... [abc123...]".
 """
+import os
 import re
 import tldextract
 
@@ -13,6 +14,9 @@ HASH_RE = re.compile(r"\[([a-f0-9]{64})\]\s*$")
 def main():
     seen = set()
     out = []
+    if not os.path.exists("httpx_full.txt"):
+        print("[wildcard_dedup] httpx_full.txt not found, nothing to do")
+        return
     with open("httpx_full.txt") as f:
         for line in f:
             line = line.rstrip("\n")
@@ -30,7 +34,7 @@ def main():
                 seen.add(key)
             out.append(line)
     with open("httpx_full.txt", "w") as f:
-        f.write("\n".join(out) + "\n")
+        f.write(("\n".join(out) + "\n") if out else "")
     print(f"After wildcard dedup: {len(out)}")
 
 
