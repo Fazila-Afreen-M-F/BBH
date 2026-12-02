@@ -369,7 +369,8 @@ jobs:
           done
           sort -u seen_findings_bypass.txt -o seen_findings_bypass.txt
           echo "Done: $(wc -l < weekend_progress_bypass.txt) / ${{ needs.prepare.outputs.num_batches }}"
-          git add weekend_progress_bypass.txt weekend_offset_bypass.txt seen_findings_bypass.txt
+          touch weekend_total_bypass.txt lap_done_bypass.txt
+          git add weekend_progress_bypass.txt weekend_offset_bypass.txt seen_findings_bypass.txt weekend_total_bypass.txt lap_done_bypass.txt
           git diff --staged --quiet || git commit -m "Bypass scanner progress update $(date +'%Y-%m-%d %H:%M')"
           for x in 1 2 3 4 5 6 7 8; do
             git push origin data && break
