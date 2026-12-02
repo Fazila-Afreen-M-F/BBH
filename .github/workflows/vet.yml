@@ -42,7 +42,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-hackerone-shard-1
+          name: vet-logs-hackerone-shard-1
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -68,7 +68,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-hackerone-shard-2
+          name: vet-logs-hackerone-shard-2
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -94,7 +94,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-hackerone-shard-3
+          name: vet-logs-hackerone-shard-3
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -120,7 +120,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-hackerone-shard-4
+          name: vet-logs-hackerone-shard-4
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -249,7 +249,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-intigriti
+          name: vet-logs-intigriti
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -313,7 +313,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-yeswehack
+          name: vet-logs-yeswehack
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -377,7 +377,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-bugcrowd
+          name: vet-logs-bugcrowd
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -403,7 +403,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-hackenproof-shard-1
+          name: vet-logs-hackenproof-shard-1
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -429,7 +429,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-hackenproof-shard-2
+          name: vet-logs-hackenproof-shard-2
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -455,7 +455,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekend-vet-logs-hackenproof-shard-3
+          name: vet-logs-hackenproof-shard-3
           path: |
             mistral_review_log.txt
             mistral_429_debug.log
@@ -530,4 +530,4 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run weekend-recon.yml
+        run: gh workflow run recon.yml
