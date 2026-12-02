@@ -1,4 +1,4 @@
-name: Weekend Vet
+name: Vet
 # ─────────────────────────────────────────────────────────────────────────────
 # SCHEDULE: every Saturday, 00:00 IST (Friday 18:30 UTC)
 # Runs discover_all_programs.py per platform, sequentially (not parallel,
@@ -526,7 +526,7 @@ jobs:
           git add -f domains.txt domains_diff.log 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Weekend vet (hackenproof): rebuild domains.txt $(date +'%Y-%m-%d')"
           git push origin data || (git pull --rebase --autostash origin data && git push origin data) || { echo "::error::Push to data failed"; exit 1; }
-      - name: Chain to Weekend Recon
+      - name: Chain to Recon
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
