@@ -345,5 +345,8 @@ jobs:
         run: |
           if [ "$(cat lap_done_subzy_takeover.txt 2>/dev/null)" != "$(date +'%Y-%U')" ]; then
             gh workflow run subzy-takeover-scanner.yml -f runner=github
+          else
+            echo "Full cycle done, restarting from vet"
+            gh workflow run vet.yml
           fi
 
