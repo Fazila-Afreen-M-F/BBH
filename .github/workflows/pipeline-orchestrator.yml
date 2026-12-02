@@ -2,8 +2,6 @@ name: Pipeline Orchestrator
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '30 18 * * 5'
 
 permissions:
   contents: read
@@ -14,7 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Trigger Weekly Vet (chains to recon, which chains to scanners)
-        run: gh workflow run vet.yml
+      - name: Start vet only if nothing else is running
+        run: |
+          busy=0
+          for st in in_progress queued; do
+            n=$(gh run list --status "$st" --limit 50 --json workflowName,databaseId \
+              --jq '[.[] | select(.workflowName != "Pipeline Orchestrator")] | length')
+            busy=$(( busy + n ))
+          done
+          if [ "$busy" -gt 0 ]; then
+            echo "Pipeline already running ($busy active runs), not starting vet"
+          else
+            echo "Nothing running, starting vet"
+            gh workflow run vet.yml
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
