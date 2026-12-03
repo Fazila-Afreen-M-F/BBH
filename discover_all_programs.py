@@ -322,7 +322,7 @@ def _chunk_text(text, max_len=7500):
 def mistral_check_implied_safe(text, program_name):
     if not text:
         return None
-    cache_key = hashlib.sha256(("impliedsafe:" + text[:8000]).encode()).hexdigest()
+    cache_key = hashlib.sha256(("impliedsafe:v2:" + text[:8000]).encode()).hexdigest()
     if cache_key in _MISTRAL_CACHE:
         cached = _MISTRAL_CACHE[cache_key]
         log_mistral_call(program_name, text[:200], cached.get("implied_safe"), cached["reason"] + " [CACHED]", error=None)
@@ -344,9 +344,9 @@ def mistral_check_implied_safe(text, program_name):
         "inviting language ('we welcome', 'responsible disclosure') - AND "
         "contain no hostile or threatening language ('do not test', 'we "
         "will pursue legal action', 'unauthorized access is a crime')? "
-        "Answer true only if welcoming AND not hostile. Answer false if "
-        "either hostile language is present, or the text is too thin/vague "
-        "to judge either way.\n\n"
+        "Answer false ONLY if hostile or threatening language is present. "
+        "Answer true if the text is welcoming, or if it is too thin/vague "
+        "to judge (unknown counts as true).\n\n"
         f"Text:\n{text[:8000]}"
     )
     body = json.dumps({
@@ -418,7 +418,7 @@ def check_safe_harbor_two_layer(text, program_name):
             return True, f"[Mistral-confirmed safe harbor] {snippet[:80]}", "explicit"
     else:
         if not text:
-            return False, None, "none"
+            return True, "[no policy text - unknown, kept]", "none"
         any_review = False
         for chunk in _chunk_text(text)[:MAX_FULLTEXT_FALLBACK_CHUNKS]:
             result = mistral_check_safe_harbor(chunk, program_name)
