@@ -1041,6 +1041,9 @@ def vet_hackerone_program(handle, auth, results):
         results["excluded"].append((handle, f"not public (state={a.get('state')})", domain_count))
         return
     sh_override = True if a.get("gold_standard_safe_harbor") is True else None
+    if domain_count == 0:
+        results["excluded"].append((handle, "no in-scope domains (scope unknown/empty)", 0))
+        return
     ev = evaluate_policy_conditions(policy, handle, MIN_RATE_LIMIT, safe_harbor_override=sh_override)
     if ev["hard_fail"]:
         results["excluded"].append((handle, " | ".join(ev["reasons"]), domain_count))
@@ -1118,6 +1121,9 @@ def vet_intigriti_program(program, token, results):
     roe = data.get("rulesOfEngagement", {}).get("content", {})
     roe_text = json.dumps(roe)
     sh_override = True if roe.get("safeHarbour") is True else None
+    if domain_count == 0:
+        results["excluded"].append((pid, "no in-scope domains (scope unknown/empty)", 0))
+        return
     ev = evaluate_policy_conditions(roe_text, name, MIN_RATE_LIMIT, safe_harbor_override=sh_override)
     if ev["hard_fail"]:
         results["excluded"].append((pid, f"{name}: " + " | ".join(ev["reasons"]), domain_count))
@@ -1355,6 +1361,9 @@ def vet_yeswehack_program(program, results):
         domains = sorted(set(domains) - set(out_domains))
     domain_count = len(domains)
     rules = data.get("rules") or clean_html(data.get("rules_html", "")) or ""
+    if domain_count == 0:
+        results["excluded"].append((slug, "no in-scope domains (scope unknown/empty)", 0))
+        return
     ev = evaluate_policy_conditions(rules, slug, MIN_RATE_LIMIT)
     if ev["hard_fail"]:
         results["excluded"].append((slug, " | ".join(ev["reasons"]), domain_count))
@@ -1462,6 +1471,9 @@ def vet_hackenproof_program(program, results):
         data.get("eligibilityAndCoordinateDisclosure", ""),
         data.get("disclosureGuidelines", ""),
     ]))
+    if domain_count == 0:
+        results["excluded"].append((slug, "no in-scope domains (scope unknown/empty)", 0))
+        return
     ev = evaluate_policy_conditions(rules, slug, MIN_RATE_LIMIT, id_verification_override=id_verification_override)
     if ev["hard_fail"]:
         results["excluded"].append((slug, " | ".join(ev["reasons"]), domain_count))
@@ -1581,6 +1593,9 @@ def vet_bugcrowd_program(program, results):
         else:
             out_domains.extend(target_domains)
     domain_count = len(set(domains))
+    if domain_count == 0:
+        results["excluded"].append((slug, "no in-scope domains (scope unknown/empty)", 0))
+        return
     ev = evaluate_policy_conditions(text, slug, MIN_RATE_LIMIT, safe_harbor_override=sh_override)
     if ev["hard_fail"]:
         results["excluded"].append((slug, " | ".join(ev["reasons"]), domain_count))
