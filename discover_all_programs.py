@@ -2004,14 +2004,20 @@ def validate_final_output():
     return problems
 
 
-def run_vet_pass(programs, vet_fn, results, key_fn, platform_name, max_wait=3900):
+def run_vet_pass(programs, vet_fn, results, key_fn, platform_name, max_wait=3900, deadline=None):
     """Run vet_fn over all programs, then retry once any program that was
     skipped specifically due to a Mistral API failure — since that's
     usually quota exhaustion, wait for the actual quota reset time
     (_MISTRAL_QUOTA_EXHAUSTED_UNTIL) rather than a fixed short cooldown,
     capped at max_wait seconds so a single bad quota reading can't hang
     the job indefinitely."""
-    for p in programs:
+    for i, p in enumerate(programs):
+        if deadline and time.time() >= deadline:
+            left = programs[i:]
+            for q in left:
+                results["skipped"].append((key_fn(q), "time budget exceeded", 0))
+            log(f"[{platform_name}] time budget reached, {len(left)} program(s) not vetted, recorded as skipped")
+            break
         vet_fn(p)
     retry = [p for p in programs
              if any(key_fn(p) == s[0] and "Mistral call failed" in s[1] for s in results["skipped"])]
@@ -2022,8 +2028,13 @@ def run_vet_pass(programs, vet_fn, results, key_fn, platform_name, max_wait=3900
             return
         wait = remaining if remaining > 0 else 90  # no known quota deadline -> short retry is fine
         log(f"[{platform_name}] {len(retry)} program(s) skipped due to Mistral failure — retrying once after {int(wait)}s cooldown")
+        if deadline and time.time() + wait >= deadline:
+            log(f"[{platform_name}] retry cooldown would pass the time budget, not retrying this run")
+            return
         time.sleep(wait)
         for p in retry:
+            if deadline and time.time() >= deadline:
+                break
             results["skipped"] = [s for s in results["skipped"] if s[0] != key_fn(p)]
             vet_fn(p)
 
@@ -2061,6 +2072,7 @@ def main():
             log(f"[{args.platform} shard] ERROR: invalid --shard {args.shard}")
             sys.exit(2)
         shard_results = new_results()
+        shard_deadline = time.time() + 300 * 60  # stop vetting at 5h so the save runs before the 345 min kill
         if args.platform == "hackerone":
             if not h1_token:
                 log("[H1 shard] ERROR: no HACKERONE_TOKEN set")
@@ -2073,7 +2085,7 @@ def main():
             my_programs = programs[start:end]
             log(f"[H1 shard {shard_idx}/{num_shards}] {len(my_programs)} of {total} programs (index {start}:{end})")
             run_vet_pass(my_programs, lambda p: vet_hackerone_program(p["handle"], auth, shard_results),
-                         shard_results, lambda p: p["handle"], f"H1-shard{shard_idx}")
+                         shard_results, lambda p: p["handle"], f"H1-shard{shard_idx}", deadline=shard_deadline)
             save_shard_results(shard_results, "hackerone", shard_idx, len(my_programs))
         elif args.platform == "hackenproof":
             hp_auth_check = os.environ.get("HACKENPROOF_AUTH")
@@ -2088,7 +2100,7 @@ def main():
             my_programs = programs[start:end]
             log(f"[HackenProof shard {shard_idx}/{num_shards}] {len(my_programs)} of {total} programs (index {start}:{end})")
             run_vet_pass(my_programs, lambda p: vet_hackenproof_program(p, shard_results),
-                         shard_results, lambda p: p["slug"], f"HP-shard{shard_idx}")
+                         shard_results, lambda p: p["slug"], f"HP-shard{shard_idx}", deadline=shard_deadline)
             save_shard_results(shard_results, "hackenproof", shard_idx, len(my_programs))
         save_mistral_cache(_MISTRAL_CACHE)
         log(f"[{args.platform} shard {shard_idx}/{num_shards}] done: {len(shard_results['included'])} included, "
