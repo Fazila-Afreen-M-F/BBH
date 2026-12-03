@@ -2498,7 +2498,24 @@ def mistral_check_automation_allowed(snippet, program_name):
     return None
 
 
+_MISTRAL_CONSEC_FAILS = 0
+MISTRAL_BREAKER_THRESHOLD = 3
+MISTRAL_BREAKER_PAUSE_S = 600
+
+
 def log_mistral_call(program_name, snippet, is_ban, reason, error):
+    global _MISTRAL_CONSEC_FAILS, _MISTRAL_QUOTA_EXHAUSTED_UNTIL
+    if error:
+        _MISTRAL_CONSEC_FAILS += 1
+        if _MISTRAL_CONSEC_FAILS >= MISTRAL_BREAKER_THRESHOLD:
+            _MISTRAL_QUOTA_EXHAUSTED_UNTIL = max(
+                _MISTRAL_QUOTA_EXHAUSTED_UNTIL,
+                time.time() + MISTRAL_BREAKER_PAUSE_S,
+            )
+            _MISTRAL_CONSEC_FAILS = 0
+            print(f"[MISTRAL-BREAKER] {MISTRAL_BREAKER_THRESHOLD} failures in a row, pausing Mistral {MISTRAL_BREAKER_PAUSE_S}s", flush=True)
+    elif "[CACHED]" not in str(reason):
+        _MISTRAL_CONSEC_FAILS = 0
     with open(MISTRAL_LOG_PATH, "a") as f:
         f.write(f"--- {program_name} ---\n")
         f.write(f"snippet: {snippet[:200]!r}\n")
