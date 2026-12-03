@@ -940,6 +940,7 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
     id_req = "not_checked"
     id_basis = "not_checked"
     rate, rate_status = None, "not_checked"
+    sh_ok, sh_snippet, sh_basis = None, None, "not_checked"
 
     def result():
         eligible = (not hard_fail) and (not any_review)
@@ -955,6 +956,17 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
             "id_verification_basis": id_basis,
             "rate_limit": (rate, rate_status),
         }
+
+    # --- ID verification ---
+    id_req, id_snippet, id_basis = check_id_verification_two_layer(text, program_name, id_verification_override)
+    if id_req == "review":
+        any_review = True
+        reasons.append(f"id verification: review - {id_snippet}")
+    elif id_req is True:
+        hard_fail = True
+        reasons.append(f"requires ID verification: {(id_snippet or '')[:80]}")
+    if hard_fail or any_review:
+        return result()
 
     # --- Safe harbor ---
     if safe_harbor_override is not None:
@@ -979,17 +991,6 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
         hard_fail = True
         reason = "automation ban" if automation_status == "banned" else "no explicit automation permission (silent)"
         reasons.append(f"{reason}: {(auto_snippet or '')[:80]}")
-    if hard_fail or any_review:
-        return result()
-
-    # --- ID verification ---
-    id_req, id_snippet, id_basis = check_id_verification_two_layer(text, program_name, id_verification_override)
-    if id_req == "review":
-        any_review = True
-        reasons.append(f"id verification: review - {id_snippet}")
-    elif id_req is True:
-        hard_fail = True
-        reasons.append(f"requires ID verification: {(id_snippet or '')[:80]}")
     if hard_fail or any_review:
         return result()
 
