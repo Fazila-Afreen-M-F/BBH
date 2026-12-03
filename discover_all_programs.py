@@ -861,7 +861,7 @@ def discover_hackerone(token):
         skipped_private = 0
         for p in data.get("data", []):
             a = p["attributes"]
-            if a.get("state") != "public_mode":
+            if a.get("state") not in (None, "public_mode"):
                 skipped_private += 1
                 continue
             programs.append({
@@ -1034,10 +1034,10 @@ def vet_hackerone_program(handle, auth, results):
         elif sa.get("eligible_for_submission") is False:
             out_domains.append(asset)
     domain_count = len(domains)
-    if a.get("submission_state") != "open":
+    if a.get("submission_state") not in (None, "open"):
         results["excluded"].append((handle, f"not open (submission_state={a.get('submission_state')})", domain_count))
         return
-    if a.get("state") != "public_mode":
+    if a.get("state") not in (None, "public_mode"):
         results["excluded"].append((handle, f"not public (state={a.get('state')})", domain_count))
         return
     sh_override = True if a.get("gold_standard_safe_harbor") is True else None
@@ -1075,11 +1075,11 @@ def vet_intigriti_program(program, token, results):
     pid = program["id"]
     name = program.get("name", pid)
     status = program.get("status", {}).get("value")
-    if status != "Open":
+    if status is not None and status != "Open":
         results["excluded"].append((pid, f"{name}: not open (status={status})", 0))
         return
     confidentiality = program.get("confidentialityLevel", {}).get("value")
-    if confidentiality != "Public":
+    if confidentiality is not None and confidentiality != "Public":
         results["excluded"].append((pid, f"{name}: not public (confidentialityLevel={confidentiality})", 0))
         return
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
@@ -1326,10 +1326,10 @@ def discover_yeswehack():
 
 def vet_yeswehack_program(program, results):
     slug = program["slug"]
-    if program.get("status") != "V":
+    if program.get("status") not in (None, "V"):
         results["excluded"].append((slug, f"not open (status={program.get('status')})", 0))
         return
-    if program.get("public") is not True:
+    if program.get("public") is False:
         results["excluded"].append((slug, "not public", 0))
         return
     if program.get("demo") is True:
@@ -1433,7 +1433,7 @@ def vet_hackenproof_program(program, results):
     if err:
         results["skipped"].append((slug, f"fetch/parse error: {err}", 0))
         return
-    if data.get("state") != "published":
+    if data.get("state") not in (None, "published"):
         results["excluded"].append((slug, f"not open (state={data.get('state')})", 0))
         return
     activity_name = (data.get("activityStatus") or {}).get("name")
@@ -1523,10 +1523,10 @@ def vet_bugcrowd_program(program, results):
     if program.get("isBanned"):
         results["excluded"].append((slug, "banned engagement", 0))
         return
-    if program.get("isPrivate") is not False:
+    if program.get("isPrivate") is True:
         results["excluded"].append((slug, "private/invite-only engagement", 0))
         return
-    if program.get("accessStatus") != "open":
+    if program.get("accessStatus") not in (None, "open"):
         results["excluded"].append((slug, f"not open (accessStatus={program.get('accessStatus')})", 0))
         return
     # BBP-only gate removed: VDP programs are also researched now, not just paid BBPs.
