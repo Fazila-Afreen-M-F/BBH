@@ -527,8 +527,14 @@ jobs:
           git add -f domains.txt domains_diff.log 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Weekend vet (hackenproof): rebuild domains.txt $(date +'%Y-%m-%d')"
           git push origin data || (git pull --rebase --autostash origin data && git push origin data) || { echo "::error::Push to data failed"; exit 1; }
+
+  chain_recon:
+    needs: [vet_hackerone_shard1, vet_hackerone_shard2, vet_hackerone_shard3, vet_hackerone_shard4, vet_hackerone_merge, vet_intigriti, vet_yeswehack, vet_bugcrowd, vet_hackenproof_shard1, vet_hackenproof_shard2, vet_hackenproof_shard3, vet_hackenproof_merge]
+    if: ${{ always() && needs.vet_hackerone_shard1.result == 'success' && needs.vet_hackerone_shard2.result == 'success' && needs.vet_hackerone_shard3.result == 'success' && needs.vet_hackerone_shard4.result == 'success' && needs.vet_hackerone_merge.result == 'success' && needs.vet_intigriti.result == 'success' && needs.vet_yeswehack.result == 'success' && needs.vet_bugcrowd.result == 'success' && needs.vet_hackenproof_shard1.result == 'success' && needs.vet_hackenproof_shard2.result == 'success' && needs.vet_hackenproof_shard3.result == 'success' && needs.vet_hackenproof_merge.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
       - name: Chain to Recon
-        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run recon.yml
+        run: gh workflow run recon.yml --repo ${{ github.repository }}
