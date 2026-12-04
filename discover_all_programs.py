@@ -1106,12 +1106,11 @@ def mistral_check_out_of_scope_negation(entry_text, domain, program_name):
         cached = _MISTRAL_CACHE[cache_key]
         log_mistral_call(program_name, entry_text[:200], cached.get("is_out"), cached["reason"] + " [CACHED]", error=None)
         return cached.get("is_out")
-    if not MISTRAL_API_KEY:
+    if not os.environ.get("GROQ_API_KEY"):
         return "error"
     global _MISTRAL_QUOTA_EXHAUSTED_UNTIL
     if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
         return "error"
-    _mistral_pace()
     prompt = (
         "You are reviewing an out-of-scope policy statement from a bug "
         "bounty program. Answer ONLY with valid JSON, no other text, in "
@@ -1121,27 +1120,10 @@ def mistral_check_out_of_scope_negation(entry_text, domain, program_name):
         "the meaning (e.g. 'Testing any system OTHER THAN X is prohibited' "
         f"means X IS in scope, not out of scope). Text:\n{entry_text[:2000]}"
     )
-    body = json.dumps({
-        "model": "mistral-small-latest",
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0,
-        "max_tokens": 300,
-    }).encode()
-    req = urllib.request.Request(
-        MISTRAL_URL,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {MISTRAL_API_KEY}",
-            "User-Agent": "bug-bounty-hunter-vet/1.0",
-        },
-        method="POST",
-    )
     last_err = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=40) as resp:
-                data = json.loads(resp.read().decode())
+            data = _ai_post(prompt, 800)
             content = data["choices"][0]["message"]["content"].strip().strip("`")
             if content.startswith("json"):
                 content = content[4:].strip()
