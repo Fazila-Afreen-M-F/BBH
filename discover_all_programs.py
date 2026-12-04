@@ -2445,12 +2445,11 @@ def mistral_check_automation_allowed(snippet, program_name):
         cached = _MISTRAL_CACHE[cache_key]
         log_mistral_call(program_name, snippet, cached["is_allowed"], cached["reason"] + " [CACHED]", error=None)
         return cached["is_allowed"]
-    if not MISTRAL_API_KEY:
+    if not os.environ.get("GROQ_API_KEY"):
         return None
     global _MISTRAL_QUOTA_EXHAUSTED_UNTIL, _MISTRAL_CALLS_SINCE_SAVE
     if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
         return None
-    _mistral_pace()
     prompt = (
         "You are reviewing a single snippet from a bug bounty program's "
         "policy text. Answer ONLY with valid JSON, no other text, in this "
@@ -2474,27 +2473,10 @@ def mistral_check_automation_allowed(snippet, program_name):
         "NOT ALLOWED (false): silence / no mention of automated tooling at all.\n\n"
         f"Snippet:\n{snippet}"
     )
-    body = json.dumps({
-        "model": "mistral-small-latest",
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0,
-        "max_tokens": 700,
-    }).encode()
-    req = urllib.request.Request(
-        MISTRAL_URL,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {MISTRAL_API_KEY}",
-            "User-Agent": "bug-bounty-hunter-vet/1.0",
-        },
-        method="POST",
-    )
     last_err = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=40) as resp:
-                data = json.loads(resp.read().decode())
+            data = _ai_post(prompt, 800)
             text = data["choices"][0]["message"]["content"].strip()
             text = text.strip("`")
             if text.startswith("json"):
