@@ -2275,6 +2275,42 @@ def _mistral_pace():
         time.sleep(MISTRAL_MIN_INTERVAL_S - elapsed)
     _MISTRAL_LAST_CALL_TS[0] = time.time()
 
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "openai/gpt-oss-120b"
+GROQ_TPM_BUDGET = 7000
+_GROQ_WINDOW = []
+
+def _groq_pace(est_tokens):
+    while True:
+        now = time.time()
+        while _GROQ_WINDOW and now - _GROQ_WINDOW[0][0] >= 60:
+            _GROQ_WINDOW.pop(0)
+        used = sum(t for _, t in _GROQ_WINDOW)
+        if not _GROQ_WINDOW or used + est_tokens <= GROQ_TPM_BUDGET:
+            _GROQ_WINDOW.append((now, est_tokens))
+            return
+        time.sleep(max(1.0, 60 - (now - _GROQ_WINDOW[0][0]) + 0.5))
+
+def _ai_post(prompt, max_tokens):
+    est = int(len(prompt) / 3) + max_tokens
+    _groq_pace(est)
+    body = json.dumps({
+        "model": GROQ_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0,
+        "max_tokens": max_tokens,
+        "reasoning_effort": "low",
+    }).encode()
+    req = urllib.request.Request(
+        GROQ_URL, data=body,
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"Bearer {os.environ.get('GROQ_API_KEY')}",
+                 "User-Agent": "bug-bounty-hunter-vet/1.0"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.loads(resp.read().decode())
+
 def mistral_check_ban(snippet, program_name):
     cache_key = hashlib.sha256(("autoban:v2:" + snippet).encode()).hexdigest()
     if cache_key in _MISTRAL_CACHE:
