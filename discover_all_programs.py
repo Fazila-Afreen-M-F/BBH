@@ -1412,7 +1412,8 @@ def fetch_hackenproof_program(slug):
     try:
         root = raw[1]
         data_obj = _hp_deref(raw, root["data"], maxdepth=1)
-        program = _hp_deref(raw, data_obj["program"], maxdepth=6)
+        _pk = "programs-" + slug if ("programs-" + slug) in data_obj else "program"
+        program = _hp_deref(raw, data_obj[_pk], maxdepth=6)
     except Exception as e:
         return None, f"NUXT_DATA shape error: {e}"
     if not isinstance(program, dict) or "state" not in program:
