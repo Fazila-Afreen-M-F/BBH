@@ -20,6 +20,7 @@ env:
   INTIGRITI_TOKEN: ${{ secrets.INTIGRITI_TOKEN }}
   HACKENPROOF_AUTH: ${{ secrets.HACKENPROOF_AUTH }}
   MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
   OUTPUT_DIR: ${{ github.workspace }}
   MAPPING_CSV_PATH: ${{ github.workspace }}/domain_program_map.csv
   EXCLUDED_OUTPUT_PATH: ${{ github.workspace }}/excluded_domains.txt
