@@ -744,7 +744,7 @@ def check_rate_limit_two_layer(text, program_name):
             return rate, "review"
         if result is not None:
             return min(rate, result), None
-        return rate, "review"
+        return rate, None
     if not text:
         return None, None
     lowest_rate = None
