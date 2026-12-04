@@ -2057,7 +2057,8 @@ def main():
         ran_platforms.add("intigriti")
         programs = discover_intigriti(int_token)
         run_vet_pass(programs, lambda p: vet_intigriti_program(p, int_token, int_results),
-                     int_results, lambda p: p.get("name", p["id"]), "Intigriti")
+                     int_results, lambda p: p.get("name", p["id"]), "Intigriti",
+                     deadline=time.time() + 300 * 60)
         summarize("Intigriti", int_results, len(programs))
         r = merge_scope_file(os.path.join(OUTPUT_DIR, "intigriti_scope.txt"), int_results["included"])
         log(f"[Intigriti] merge result: {r}")
@@ -2075,7 +2076,8 @@ def main():
         ran_platforms.add("yeswehack")
         programs = discover_yeswehack()
         run_vet_pass(programs, lambda p: vet_yeswehack_program(p, ywh_results),
-                     ywh_results, lambda p: p["slug"], "YWH")
+                     ywh_results, lambda p: p["slug"], "YWH",
+                     deadline=time.time() + 300 * 60)
         summarize("YesWeHack", ywh_results, len(programs))
         r = merge_scope_file(os.path.join(OUTPUT_DIR, "yeswehack_scope.txt"), ywh_results["included"])
         log(f"[YWH] merge result: {r}")
@@ -2087,7 +2089,8 @@ def main():
         ran_platforms.add("bugcrowd")
         programs = discover_bugcrowd()
         run_vet_pass(programs, lambda p: vet_bugcrowd_program(p, bc_results),
-                     bc_results, lambda p: p["briefUrl"].rstrip("/").split("/")[-1], "Bugcrowd")
+                     bc_results, lambda p: p["briefUrl"].rstrip("/").split("/")[-1], "Bugcrowd",
+                     deadline=time.time() + 300 * 60)
         summarize("Bugcrowd", bc_results, len(programs))
         r = merge_scope_file(os.path.join(OUTPUT_DIR, "bugcrowd_scope.txt"), bc_results["included"])
         log(f"[Bugcrowd] merge result: {r}")
