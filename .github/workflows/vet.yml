@@ -39,7 +39,8 @@ jobs:
       - env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 discover_all_programs.py --platform hackerone --shard 1/4
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: hackerone-shard-1-results, path: hackerone_shard_1_results.json, retention-days: 1 }
       - name: Commit ai cache (always)
         if: always()
@@ -73,7 +74,8 @@ jobs:
       - env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 discover_all_programs.py --platform hackerone --shard 2/4
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: hackerone-shard-2-results, path: hackerone_shard_2_results.json, retention-days: 1 }
       - name: Commit ai cache (always)
         if: always()
@@ -107,7 +109,8 @@ jobs:
       - env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 discover_all_programs.py --platform hackerone --shard 3/4
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: hackerone-shard-3-results, path: hackerone_shard_3_results.json, retention-days: 1 }
       - name: Commit ai cache (always)
         if: always()
@@ -141,7 +144,8 @@ jobs:
       - env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 discover_all_programs.py --platform hackerone --shard 4/4
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: hackerone-shard-4-results, path: hackerone_shard_4_results.json, retention-days: 1 }
       - name: Commit ai cache (always)
         if: always()
@@ -442,7 +446,8 @@ jobs:
       - env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 discover_all_programs.py --platform hackenproof --shard 1/3
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: hackenproof-shard-1-results, path: hackenproof_shard_1_results.json, retention-days: 1 }
       - name: Commit ai cache (always)
         if: always()
@@ -476,7 +481,8 @@ jobs:
       - env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 discover_all_programs.py --platform hackenproof --shard 2/3
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: hackenproof-shard-2-results, path: hackenproof_shard_2_results.json, retention-days: 1 }
       - name: Commit ai cache (always)
         if: always()
@@ -510,7 +516,8 @@ jobs:
       - env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 discover_all_programs.py --platform hackenproof --shard 3/3
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: hackenproof-shard-3-results, path: hackenproof_shard_3_results.json, retention-days: 1 }
       - name: Commit ai cache (always)
         if: always()
