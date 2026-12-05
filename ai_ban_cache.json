@@ -13051,6 +13051,10 @@
     "is_out": false,
     "reason": "The domain appears to be a static asset under the main in-scope domain 'liftassets.vfsglobal.com'."
   },
+  "a82ee06a77e3dd8cf5dc96296b65e77b4915814404460891c3e244d36a7d4b8c": {
+    "is_ban": false,
+    "reason": "No personal identity verification is required"
+  },
   "a834ee68ed86af9ee5242b7d731d8acbbddceb25c2645af5295fbc38319dd2f1": {
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
@@ -17258,6 +17262,10 @@
   "dfbe6a570089d74001e3a5ce81d32595a24a7e3e9724eab1cf4886becda6953a": {
     "has_safe_harbor": true,
     "reason": "The policy explicitly states authorization under CFAA, exemption from DMCA, and a promise not to pursue legal action for good faith research."
+  },
+  "dfc591208a56314cc2b757a2b253401c0e0468616ea7a669c73ad09f264a9e3d": {
+    "is_out": true,
+    "reason": "The policy lists www.cyber.gouv.qc.ca as excluded from testing"
   },
   "dfcdf9dbdfa860dce54c0cc408ca8d422e79246b0771c6c6d001ac22f2f15ca3": {
     "is_ban": false,
