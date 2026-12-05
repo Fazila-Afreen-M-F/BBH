@@ -127,7 +127,22 @@ jobs:
             echo "$new_offset" > weekend_offset_bypass.txt
             > weekend_progress_bypass.txt
             > weekend_total_bypass.txt
-            batches=$(seq 1 "$num_batches" | jq -R . | jq -sc .)
+            if [ "$new_offset" -eq 1 ]; then
+              lap_finished=1
+              batches="[]"
+              num_batches=0
+            else
+              offset=$new_offset
+              chunk_end=$(( offset + chunk_size - 1 ))
+              if [ "$chunk_end" -gt "$full_total" ]; then chunk_end=$full_total; fi
+              sed -n "${offset},${chunk_end}p" live_hosts_403.txt > 403_chunk.txt
+              total=$(wc -l < 403_chunk.txt)
+              num_batches=$(( (total + target_per_batch - 1) / target_per_batch ))
+              if [ "$num_batches" -gt $max_batches ]; then num_batches=$max_batches; fi
+              if [ "$num_batches" -lt 1 ]; then num_batches=1; fi
+              echo "${total}:${num_batches}" > weekend_total_bypass.txt
+              batches=$(seq 1 "$num_batches" | jq -R . | jq -sc .)
+            fi
             git config --global user.email "bugbountybot@github.com"
             git config --global user.name "BugBountyBot"
             if [ "$new_offset" -eq 1 ]; then
@@ -145,7 +160,7 @@ jobs:
               [ "$x" -eq 8 ] && echo "::warning::offset push failed for bypass"
             done
           fi
-          echo "has_hosts=true" >> $GITHUB_OUTPUT
+          if [ "${lap_finished:-0}" = "1" ]; then echo "has_hosts=false" >> $GITHUB_OUTPUT; else echo "has_hosts=true" >> $GITHUB_OUTPUT; fi
           echo "batches=$batches" >> $GITHUB_OUTPUT
           echo "num_batches=$num_batches" >> $GITHUB_OUTPUT
           echo "Bypass: $total hosts this window, $num_batches batches, remaining: $(echo "$batches" | jq 'length')"
