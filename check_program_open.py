@@ -222,8 +222,9 @@ def main():
     excluded_domains = []
     no_match = []
 
-    mapped_domains = {row["domain"] for row in rows if "*" not in row["domain"]}
-    wildcard_regexes = [wildcard_to_regex(row["domain"]) for row in rows if "*" in row["domain"]]
+    map_hosts = [bare_host(row["domain"]) for row in rows]
+    mapped_domains = {d for d in map_hosts if "*" not in d}
+    wildcard_regexes = [wildcard_to_regex(d) for d in map_hosts if "*" in d]
     combined_path = os.environ.get("COMBINED_HOSTS_PATH", "combined.txt")
     if os.path.exists(combined_path):
         with open(combined_path) as f:
