@@ -17523,6 +17523,10 @@
     "rate": null,
     "reason": "No explicit numeric rate limit or time unit is mentioned."
   },
+  "e359c2d71380c9ce3d5890b22868d4c753614259f0d6567e47281c10fb0ab304": {
+    "is_ban": false,
+    "reason": "No personal identity documents or verification are required for participation or payment."
+  },
   "e363deac974e80d0b0acf1c3de230a6a545103c39147494e96a3815b3e4d15d1": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners or tools."
