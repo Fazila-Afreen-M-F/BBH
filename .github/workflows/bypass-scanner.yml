@@ -385,7 +385,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$(cat lap_done_bypass.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
+          if [ "${{ needs.prepare.outputs.has_hosts }}" = "false" ] || [ "$(cat lap_done_bypass.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
             gh workflow run custom-scanner.yml -f runner=github
           else
             gh workflow run bypass-scanner.yml -f runner=github
