@@ -837,7 +837,7 @@ def clean_asset_identifier(raw):
     return raw
 
 
-def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_override=None, id_verification_override=None):
+def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_override=None, id_verification_override=None, rate_override=None):
     """Runs policy-text conditions (safe harbor, automation, ID verification,
     rate limit) IN ORDER and stops at the first hard-fail or review - same
     short-circuit behavior as the original per-platform vet functions.
@@ -912,7 +912,11 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
         return result()
 
     # --- Rate limit ---
-    rate, rate_status = check_rate_limit_two_layer(text, program_name)
+    text_rate = check_rate_limit(text)[0]
+    if rate_override is not None and (text_rate is None or text_rate >= min_rate):
+        rate, rate_status = min(rate_override, text_rate or rate_override), None
+    else:
+        rate, rate_status = check_rate_limit_two_layer(text, program_name)
     if rate_status == "review":
         any_review = True
         reasons.append("rate limit: review - AI call failed on rate-limit check")
@@ -1039,7 +1043,13 @@ def vet_intigriti_program(program, token, results):
     if domain_count == 0:
         results["excluded"].append((pid, "no in-scope domains (scope unknown/empty)", 0))
         return
-    ev = evaluate_policy_conditions(roe_text, name, MIN_RATE_LIMIT, safe_harbor_override=sh_override)
+    tool_rate = (roe.get("testingRequirements") or {}).get("automatedTooling")
+    if not (isinstance(tool_rate, (int, float)) and tool_rate > 0):
+        tool_rate = None
+    if tool_rate is not None and tool_rate < MIN_RATE_LIMIT:
+        results["excluded"].append((pid, f"{name}: rate limit below {MIN_RATE_LIMIT}/s (found: {tool_rate})", domain_count))
+        return
+    ev = evaluate_policy_conditions(roe_text, name, MIN_RATE_LIMIT, safe_harbor_override=sh_override, rate_override=tool_rate)
     if ev["hard_fail"]:
         results["excluded"].append((pid, f"{name}: " + " | ".join(ev["reasons"]), domain_count))
         return
