@@ -29,6 +29,7 @@ def pattern_to_regex(pattern):
     # bare_host() does to the host being tested - otherwise IN: entries
     # like "https://portal.3cx.com" can never match anything.
     pattern = re.sub(r"^https?://", "", pattern, flags=re.IGNORECASE)
+    pattern = pattern.strip().rstrip("/")
     escaped = re.escape(pattern)
     escaped = escaped.replace(r"\*", ".*")
     return re.compile(f"^{escaped}$", re.IGNORECASE)
