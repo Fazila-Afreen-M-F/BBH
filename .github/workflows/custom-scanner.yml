@@ -321,10 +321,18 @@ jobs:
             echo "count=0" >> $GITHUB_OUTPUT
           fi
 
+      - name: Checkout main branch script (build_email_body.py)
+        if: steps.check.outputs.found == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main_scripts
+          fetch-depth: 1
+
       - name: Build detailed email body
         if: steps.check.outputs.found == 'true'
         run: |
-          python3 build_email_body.py || cp new_results.txt new_results_detailed.txt
+          python3 main_scripts/build_email_body.py || cp new_results.txt new_results_detailed.txt
 
       - name: Send email alert
         if: steps.check.outputs.found == 'true'
