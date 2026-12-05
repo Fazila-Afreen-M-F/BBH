@@ -51,6 +51,16 @@ def glob_to_regex(pattern):
     escaped = ".*".join(_re.escape(p) for p in parts)
     return f"^{escaped}$"
 
+def out_to_regex(raw):
+    h = re.sub(r"^[a-z]+://", "", raw.strip(), flags=re.I).split("/")[0].split(":")[0]
+    if h.startswith("*."):
+        return r"^(.*\.)?" + re.escape(h[2:]) + "$"
+    return "^" + re.escape(h).replace(r"\*", ".*") + "$"
+
+def bare_host(host):
+    h = re.sub(r"^[a-z]+://", "", host.strip(), flags=re.I)
+    return h.split("/")[0].split(":")[0]
+
 def load_out_of_scope_pattern():
     patterns = []
     files_found = 0
@@ -63,7 +73,7 @@ def load_out_of_scope_pattern():
                     if line.startswith("OUT:"):
                         raw = line[len("OUT:"):].strip()
                         if raw:
-                            patterns.append(glob_to_regex(raw))
+                            patterns.append(out_to_regex(raw))
         except FileNotFoundError:
             continue
     if files_found == 0:
@@ -97,7 +107,7 @@ def main():
             if root_of(h) not in scoped_roots:
                 dropped_no_root += 1
                 continue
-            if out_pattern and out_pattern.search(h):
+            if out_pattern and out_pattern.search(bare_host(h)):
                 dropped_out_scope += 1
                 continue
             kept.append(h)

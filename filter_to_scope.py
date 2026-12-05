@@ -34,6 +34,12 @@ def pattern_to_regex(pattern):
     return re.compile(f"^{escaped}$", re.IGNORECASE)
 
 
+def out_to_regex(raw):
+    h = re.sub(r"^[a-z]+://", "", raw.strip(), flags=re.I).split("/")[0].split(":")[0]
+    if h.startswith("*."):
+        return r"^(.*\.)?" + re.escape(h[2:]) + "$"
+    return "^" + re.escape(h).replace(r"\*", ".*") + "$"
+
 def load_patterns():
     in_patterns = []
     out_patterns = []
@@ -52,7 +58,7 @@ def load_patterns():
                 elif line.startswith("OUT:"):
                     rest = line[4:]
                     if rest:
-                        out_patterns.append(pattern_to_regex(rest))
+                        out_patterns.append(re.compile(out_to_regex(rest), re.I))
     return in_patterns, out_patterns
 
 

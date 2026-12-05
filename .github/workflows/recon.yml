@@ -343,8 +343,8 @@ jobs:
 
           # Scope filter
           if [ ! -f scope.txt ]; then
-            echo "WARNING: No scope.txt — skipping scope filter"
-            cp all_subdomains_raw.txt all_subdomains_new.txt
+            echo "::error::No scope.txt - stopping"
+            exit 1
           else
             grep "^IN:" scope.txt | sed 's/^IN://' > scope_in.txt || true
             grep "^OUT:" scope.txt | sed 's/^OUT://' > scope_out.txt || true
