@@ -433,6 +433,8 @@ jobs:
             > weekend_total_custom.txt
             echo "0" > weekend_stall_count_custom.txt
             if [ "$NEW_OFFSET" -eq 1 ]; then echo "$(date +'%Y-%U')" > lap_done_custom.txt; fi
+          elif [ -z "$NUM_BATCHES" ] || [ "$NUM_BATCHES" -eq 0 ]; then
+            echo "No batches this run (no hosts or prepare failed) - leaving offset, stall count and lap marker untouched"
           else
             STALL_COUNT=$(( STALL_COUNT + 1 ))
             echo "Chunk not yet complete ($done_count/$NUM_BATCHES) - stall count now $STALL_COUNT"
