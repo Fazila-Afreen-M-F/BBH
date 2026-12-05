@@ -18771,6 +18771,10 @@
     "implied_safe": true,
     "reason": "The text is welcoming, defines scope, and contains no hostile or threatening language."
   },
+  "f40744ac2aa2ea3a9d8240f900d37b3f910563e57f212aa826942c50db588e26": {
+    "implied_safe": true,
+    "reason": "Welcoming scope and rules without hostile language"
+  },
   "f41126588b8e5568e8482a902ee123eacaee0286eb0f6c51d518907a37d7057f": {
     "is_ban": false,
     "reason": "The snippet discusses AI-assisted research and submission standards, not the act of using automated scanners/tools."
