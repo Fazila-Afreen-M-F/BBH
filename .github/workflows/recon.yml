@@ -107,7 +107,7 @@ jobs:
               escaped=$(echo "$d" | sed 's/\./\\./g')
               echo "\\.${escaped}\$|^${escaped}\$" >> exclude_grep.txt
             done < excluded_domains.txt
-            grep -vEf exclude_grep.txt domains_clean.txt > domains_clean_filtered.txt || cp domains_clean.txt domains_clean_filtered.txt
+            grep -vEf exclude_grep.txt domains_clean.txt > domains_clean_filtered.txt || [ $? -eq 1 ]
             echo "Excluded $(( $(wc -l < domains_clean.txt) - $(wc -l < domains_clean_filtered.txt) )) domains belonging to suspended/paused programs"
             mv domains_clean_filtered.txt domains_clean.txt
           fi
@@ -160,7 +160,7 @@ jobs:
               escaped=$(echo "$d" | sed 's/\./\\./g')
               echo "\\.${escaped}\$|^${escaped}\$" >> exclude_grep.txt
             done < excluded_domains.txt
-            grep -vEf exclude_grep.txt domains_clean.txt > domains_clean_filtered.txt || cp domains_clean.txt domains_clean_filtered.txt
+            grep -vEf exclude_grep.txt domains_clean.txt > domains_clean_filtered.txt || [ $? -eq 1 ]
             echo "Excluded $(( $(wc -l < domains_clean.txt) - $(wc -l < domains_clean_filtered.txt) )) domains belonging to suspended/paused programs"
             mv domains_clean_filtered.txt domains_clean.txt
           fi
@@ -709,7 +709,7 @@ jobs:
             done < excluded_domains.txt
             for f in live_hosts.txt live_hosts_403.txt live_hosts_404.txt live_hosts_405.txt live_hosts_500.txt new_live_hosts.txt; do
               [ -f "$f" ] || continue
-              grep -vEf exclude_grep.txt "$f" > "$f.filtered" || cp "$f" "$f.filtered"
+              grep -vEf exclude_grep.txt "$f" > "$f.filtered" || [ $? -eq 1 ]
               mv "$f.filtered" "$f"
             done
             echo "Excluded $(wc -l < excluded_domains.txt) domain(s) belonging to blocked/closed programs (live-checked before recon started, no duplicate API call here)"

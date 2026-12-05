@@ -76,7 +76,7 @@ jobs:
               escaped=$(echo "$d" | sed 's/\./\\./g')
               echo "\\.${escaped}\$|^${escaped}\$" >> exclude_grep.txt
             done < excluded_domains.txt
-            grep -vEf exclude_grep.txt combined.txt > combined.txt.filtered || cp combined.txt combined.txt.filtered
+            grep -vEf exclude_grep.txt combined.txt > combined.txt.filtered || [ $? -eq 1 ]
             mv combined.txt.filtered combined.txt
           fi
           echo "Hosts after program-open recheck: $(wc -l < combined.txt)"

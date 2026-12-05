@@ -60,7 +60,7 @@ jobs:
               escaped=$(echo "$d" | sed 's/\./\\./g')
               echo "\\.${escaped}\$|^${escaped}\$" >> exclude_grep.txt
             done < excluded_domains.txt
-            grep -vEf exclude_grep.txt live_hosts_404.txt > live_hosts_404.txt.filtered || cp live_hosts_404.txt live_hosts_404.txt.filtered
+            grep -vEf exclude_grep.txt live_hosts_404.txt > live_hosts_404.txt.filtered || [ $? -eq 1 ]
             mv live_hosts_404.txt.filtered live_hosts_404.txt
           fi
 
