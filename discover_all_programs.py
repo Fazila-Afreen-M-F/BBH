@@ -1942,7 +1942,15 @@ def run_vet_pass(programs, vet_fn, results, key_fn, platform_name, max_wait=3900
                 results["skipped"].append((key_fn(q), "time budget exceeded", 0))
             log(f"[{platform_name}] time budget reached, {len(left)} program(s) not vetted, recorded as skipped")
             break
-        vet_fn(p)
+        try:
+            vet_fn(p)
+        except Exception as e:
+            try:
+                k = key_fn(p)
+            except Exception:
+                k = f"index {i}"
+            results["skipped"].append((k, f"exception: {type(e).__name__}: {str(e)[:150]}", 0))
+            log(f"[{platform_name}] exception vetting {k}: {type(e).__name__}: {str(e)[:150]}")
     retry = [p for p in programs
              if any(key_fn(p) == s[0] and "AI call failed" in s[1] for s in results["skipped"])]
     if retry:
@@ -1960,7 +1968,11 @@ def run_vet_pass(programs, vet_fn, results, key_fn, platform_name, max_wait=3900
             if deadline and time.time() >= deadline:
                 break
             results["skipped"] = [s for s in results["skipped"] if s[0] != key_fn(p)]
-            vet_fn(p)
+            try:
+                vet_fn(p)
+            except Exception as e:
+                results["skipped"].append((key_fn(p), f"exception: {type(e).__name__}: {str(e)[:150]}", 0))
+                log(f"[{platform_name}] exception on retry {key_fn(p)}: {type(e).__name__}: {str(e)[:150]}")
 
 
 def main():
