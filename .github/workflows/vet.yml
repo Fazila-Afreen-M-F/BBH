@@ -61,7 +61,7 @@ jobs:
 
   vet_hackerone_shard2:
     needs: vet_hackerone_shard1
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -95,7 +95,7 @@ jobs:
 
   vet_hackerone_shard3:
     needs: vet_hackerone_shard2
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -129,7 +129,7 @@ jobs:
 
   vet_hackerone_shard4:
     needs: vet_hackerone_shard3
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -163,7 +163,7 @@ jobs:
 
   vet_hackerone_merge:
     needs: vet_hackerone_shard4
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -228,7 +228,7 @@ jobs:
 
   vet_intigriti:
     needs: vet_hackerone_merge
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -292,7 +292,7 @@ jobs:
 
   vet_yeswehack:
     needs: vet_intigriti
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -356,7 +356,7 @@ jobs:
 
   vet_bugcrowd:
     needs: vet_yeswehack
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -420,7 +420,7 @@ jobs:
 
   vet_hackenproof_shard1:
     needs: vet_bugcrowd
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -454,7 +454,7 @@ jobs:
 
   vet_hackenproof_shard2:
     needs: vet_hackenproof_shard1
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -488,7 +488,7 @@ jobs:
 
   vet_hackenproof_shard3:
     needs: vet_hackenproof_shard2
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
@@ -522,7 +522,7 @@ jobs:
 
   vet_hackenproof_merge:
     needs: vet_hackenproof_shard3
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
