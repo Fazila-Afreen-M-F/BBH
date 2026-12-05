@@ -425,7 +425,7 @@ jobs:
           fi
 
           if [ "$guard_triggered" = "1" ] && [ "${SCOPE_GUARD_OVERRIDE:-}" != "true" ]; then
-            echo "::warning::[GUARD] all_subdomains_clean.txt would go from $old_total to $new_total (${removal_pct}% drop) - exceeds 100% threshold. NOT applying this run's result — keeping last committed list untouched."
+            echo "::warning::[GUARD] all_subdomains_clean.txt would go from $old_total to $new_total (${removal_pct}% drop) - exceeds 50% threshold. NOT applying this run's result — keeping last committed list untouched."
           else
             if [ -f all_subdomains_clean.txt ] && [ -s all_subdomains_clean.txt ]; then
               cp all_subdomains_clean.txt "all_subdomains_clean.txt.bak.$(date +%Y%m%d_%H%M%S)"
