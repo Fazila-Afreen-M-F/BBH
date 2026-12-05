@@ -10087,6 +10087,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for automated scanning tools."
   },
+  "81e91118f8836118765b47745c441ccbba7e7b4715fc96b5ac10434d8d553248": {
+    "implied_safe": true,
+    "reason": "Welcoming language with rules but no hostile or threatening statements"
+  },
   "81ed78ca989f4cedfb88de1edaab3a6840fe0629788edcee26a94de53363e4b4": {
     "rate": null,
     "reason": "no rate limit or scanning throttle is mentioned"
