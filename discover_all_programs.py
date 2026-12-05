@@ -2184,25 +2184,53 @@ def _groq_pace(est_tokens):
             return
         time.sleep(max(1.0, 60 - (now - _GROQ_WINDOW[0][0]) + 0.5))
 
-def _ai_post(prompt, max_tokens):
-    est = int(len(prompt) / 3) + max_tokens
-    _groq_pace(est)
-    body = json.dumps({
-        "model": GROQ_MODEL,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0,
-        "max_tokens": max_tokens,
-        "reasoning_effort": "low",
-    }).encode()
+_GROQ_SKIP_UNTIL = [0.0]
+
+def _chat_call(url, key, payload):
     req = urllib.request.Request(
-        GROQ_URL, data=body,
+        url, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {os.environ.get('GROQ_API_KEY')}",
+                 "Authorization": f"Bearer {key}",
                  "User-Agent": "bug-bounty-hunter-vet/1.0"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         return json.loads(resp.read().decode())
+
+def _ai_post(prompt, max_tokens):
+    payload = {
+        "model": GROQ_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0,
+        "max_tokens": max_tokens,
+    }
+    acct = os.environ.get("CF_ACCOUNT_ID")
+    token = os.environ.get("CF_API_TOKEN")
+    groq_error = None
+    if time.time() >= _GROQ_SKIP_UNTIL[0] or not (acct and token):
+        _groq_pace(int(len(prompt) / 3) + max_tokens)
+        try:
+            return _chat_call(GROQ_URL, os.environ.get("GROQ_API_KEY"),
+                              dict(payload, reasoning_effort="low"))
+        except Exception as e:
+            if not (acct and token):
+                raise
+            groq_error = e
+            if getattr(e, "code", None) == 429:
+                try:
+                    wait = float(e.headers.get("Retry-After") or 0)
+                except (TypeError, ValueError):
+                    wait = 0
+                if wait > 60:
+                    _GROQ_SKIP_UNTIL[0] = time.time() + wait
+            print(f"[AI] Groq failed ({e}), trying Cloudflare", flush=True)
+    try:
+        return _chat_call(
+            f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions",
+            token, dict(payload, model="@cf/openai/gpt-oss-120b"))
+    except Exception as e:
+        print(f"[AI] Cloudflare failed ({e})", flush=True)
+        raise (groq_error or e)
 
 def ai_check_ban(snippet, program_name):
     cache_key = hashlib.sha256(("autoban:v2:" + snippet).encode()).hexdigest()
