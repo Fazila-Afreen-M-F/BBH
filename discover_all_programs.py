@@ -1031,8 +1031,6 @@ def vet_intigriti_program(program, token, results):
             # simply doesn't pay a bounty).
             out_domains.append(endpoint)
             continue
-        if tier == "No Bounty":
-            continue
         domains.append(endpoint)
     domain_count = len(domains)
     roe = data.get("rulesOfEngagement", {}).get("content", {})
