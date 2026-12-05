@@ -2,7 +2,7 @@ name: Vet
 # ─────────────────────────────────────────────────────────────────────────────
 # SCHEDULE: every Saturday, 00:00 IST (Friday 18:30 UTC)
 # Runs discover_all_programs.py per platform, sequentially (not parallel,
-# to avoid contending Mistral's 4 req/min rate limit across jobs).
+# to avoid contending for the shared AI rate limit across jobs).
 # ─────────────────────────────────────────────────────────────────────────────
 on:
   workflow_dispatch:
@@ -19,7 +19,6 @@ env:
   HACKERONE_TOKEN: ${{ secrets.HACKERONE_TOKEN }}
   INTIGRITI_TOKEN: ${{ secrets.INTIGRITI_TOKEN }}
   HACKENPROOF_AUTH: ${{ secrets.HACKENPROOF_AUTH }}
-  MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
   OUTPUT_DIR: ${{ github.workspace }}
   MAPPING_CSV_PATH: ${{ github.workspace }}/domain_program_map.csv
@@ -45,9 +44,9 @@ jobs:
         with:
           name: vet-logs-hackerone-shard-1
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackerone_shard2:
@@ -71,9 +70,9 @@ jobs:
         with:
           name: vet-logs-hackerone-shard-2
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackerone_shard3:
@@ -97,9 +96,9 @@ jobs:
         with:
           name: vet-logs-hackerone-shard-3
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackerone_shard4:
@@ -123,9 +122,9 @@ jobs:
         with:
           name: vet-logs-hackerone-shard-4
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackerone_merge:
@@ -162,12 +161,12 @@ jobs:
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 validate_pipeline.py --platform hackerone
-      - name: Commit mistral cache and stats (always, even on validation failure)
+      - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          for f in mistral_ban_cache.json discovery_stats.csv; do
+          for f in ai_ban_cache.json discovery_stats.csv; do
             git add -f "$f" 2>/dev/null || echo "::warning::Skipped staging $f"
           done
           git diff --staged --quiet || git commit -m "Weekend vet (hackerone) - cache/stats $(date +'%Y-%m-%d')"
@@ -217,12 +216,12 @@ jobs:
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 validate_pipeline.py --platform intigriti
-      - name: Commit mistral cache and stats (always, even on validation failure)
+      - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          for f in mistral_ban_cache.json discovery_stats.csv; do
+          for f in ai_ban_cache.json discovery_stats.csv; do
             git add -f "$f" 2>/dev/null || echo "::warning::Skipped staging $f"
           done
           git diff --staged --quiet || git commit -m "Weekend vet (intigriti) - cache/stats $(date +'%Y-%m-%d')"
@@ -252,9 +251,9 @@ jobs:
         with:
           name: vet-logs-intigriti
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_yeswehack:
@@ -281,12 +280,12 @@ jobs:
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 validate_pipeline.py --platform yeswehack
-      - name: Commit mistral cache and stats (always, even on validation failure)
+      - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          for f in mistral_ban_cache.json discovery_stats.csv; do
+          for f in ai_ban_cache.json discovery_stats.csv; do
             git add -f "$f" 2>/dev/null || echo "::warning::Skipped staging $f"
           done
           git diff --staged --quiet || git commit -m "Weekend vet (yeswehack) - cache/stats $(date +'%Y-%m-%d')"
@@ -316,9 +315,9 @@ jobs:
         with:
           name: vet-logs-yeswehack
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_bugcrowd:
@@ -345,12 +344,12 @@ jobs:
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 validate_pipeline.py --platform bugcrowd
-      - name: Commit mistral cache and stats (always, even on validation failure)
+      - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          for f in mistral_ban_cache.json discovery_stats.csv; do
+          for f in ai_ban_cache.json discovery_stats.csv; do
             git add -f "$f" 2>/dev/null || echo "::warning::Skipped staging $f"
           done
           git diff --staged --quiet || git commit -m "Weekend vet (bugcrowd) - cache/stats $(date +'%Y-%m-%d')"
@@ -380,9 +379,9 @@ jobs:
         with:
           name: vet-logs-bugcrowd
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackenproof_shard1:
@@ -406,9 +405,9 @@ jobs:
         with:
           name: vet-logs-hackenproof-shard-1
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackenproof_shard2:
@@ -432,9 +431,9 @@ jobs:
         with:
           name: vet-logs-hackenproof-shard-2
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackenproof_shard3:
@@ -458,9 +457,9 @@ jobs:
         with:
           name: vet-logs-hackenproof-shard-3
           path: |
-            mistral_review_log.txt
-            mistral_429_debug.log
-            mistral_parse_fail_debug.log
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
           retention-days: 30
 
   vet_hackenproof_merge:
@@ -497,12 +496,12 @@ jobs:
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
         run: python3 validate_pipeline.py --platform hackenproof
-      - name: Commit mistral cache and stats (always, even on validation failure)
+      - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          for f in mistral_ban_cache.json discovery_stats.csv; do
+          for f in ai_ban_cache.json discovery_stats.csv; do
             git add -f "$f" 2>/dev/null || echo "::warning::Skipped staging $f"
           done
           git diff --staged --quiet || git commit -m "Weekend vet (hackenproof) - cache/stats $(date +'%Y-%m-%d')"

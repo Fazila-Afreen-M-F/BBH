@@ -24,7 +24,6 @@ import urllib.request
 import tldextract
 
 HOME = os.path.expanduser("~")
-MISTRAL_API_KEY = os.environ.get("MISTRAL_API_KEY")
 OUTPUT_DIR = os.environ.get("OUTPUT_DIR") or os.path.join(HOME, "bug-bounty-hunter")
 MAPPING_PATH = os.environ.get("MAPPING_CSV_PATH") or os.path.join(HOME, "bug-bounty-hunter", "domain_program_map.csv")
 EXCLUDED_OUTPUT_PATH = os.environ.get("EXCLUDED_OUTPUT_PATH") or os.path.join(HOME, "bug-bounty-hunter", "excluded_domains.txt")
@@ -199,18 +198,18 @@ def check_safe_harbor(text):
     return False, None
 
 
-def mistral_check_safe_harbor(text, program_name):
+def ai_check_safe_harbor(text, program_name):
     if not text:
         return None
     cache_key = hashlib.sha256(("safeharbor:" + text[:8000]).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, text[:200], cached.get("has_safe_harbor"), cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, text[:200], cached.get("has_safe_harbor"), cached["reason"] + " [CACHED]", error=None)
         return cached.get("has_safe_harbor")
     if not os.environ.get("GROQ_API_KEY"):
         return None
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL, _MISTRAL_CALLS_SINCE_SAVE
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL, _AI_CALLS_SINCE_SAVE
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return None
     prompt = (
         "You are reviewing policy text from a bug bounty program. Answer "
@@ -241,12 +240,12 @@ def mistral_check_safe_harbor(text, program_name):
             has_sh = m.group(1).lower() == "true"
             rm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', text_resp, re.DOTALL)
             reason = rm.group(1) if rm else text_resp[:150]
-            log_mistral_call(program_name, text[:200], has_sh, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"has_safe_harbor": has_sh, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, text[:200], has_sh, reason, error=None)
+            _AI_CACHE[cache_key] = {"has_safe_harbor": has_sh, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return has_sh
         except urllib.error.HTTPError as e:
             last_err = e
@@ -257,7 +256,7 @@ def mistral_check_safe_harbor(text, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 time.sleep(15 * (attempt + 1))
@@ -269,7 +268,7 @@ def mistral_check_safe_harbor(text, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, text[:200], None, None, error=str(last_err))
+    log_ai_call(program_name, text[:200], None, None, error=str(last_err))
     return None
 
 
@@ -301,18 +300,18 @@ def _chunk_text(text, max_len=7500):
                 final.append(c[i:i + max_len])
     return final
 
-def mistral_check_implied_safe(text, program_name):
+def ai_check_implied_safe(text, program_name):
     if not text:
         return None
     cache_key = hashlib.sha256(("impliedsafe:v2:" + text[:8000]).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, text[:200], cached.get("implied_safe"), cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, text[:200], cached.get("implied_safe"), cached["reason"] + " [CACHED]", error=None)
         return cached.get("implied_safe")
     if not os.environ.get("GROQ_API_KEY"):
         return None
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL, _MISTRAL_CALLS_SINCE_SAVE
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL, _AI_CALLS_SINCE_SAVE
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return None
     prompt = (
         "You are reviewing policy text from a bug bounty program. Answer "
@@ -343,12 +342,12 @@ def mistral_check_implied_safe(text, program_name):
             is_safe = m.group(1).lower() == "true"
             rm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', text_resp, re.DOTALL)
             reason = rm.group(1) if rm else text_resp[:150]
-            log_mistral_call(program_name, text[:200], is_safe, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"implied_safe": is_safe, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, text[:200], is_safe, reason, error=None)
+            _AI_CACHE[cache_key] = {"implied_safe": is_safe, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return is_safe
         except urllib.error.HTTPError as e:
             last_err = e
@@ -359,7 +358,7 @@ def mistral_check_implied_safe(text, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 time.sleep(15 * (attempt + 1))
@@ -371,37 +370,37 @@ def mistral_check_implied_safe(text, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, text[:200], None, None, error=str(last_err))
+    log_ai_call(program_name, text[:200], None, None, error=str(last_err))
     return None
 
 
 def check_safe_harbor_two_layer(text, program_name):
     found, snippet = check_safe_harbor(text)
     if found:
-        result = mistral_check_safe_harbor(snippet, program_name)
+        result = ai_check_safe_harbor(snippet, program_name)
         if result is None:
-            return "review", f"[Mistral call failed — queued for retry] {snippet[:80]}", "explicit"
+            return "review", f"[AI call failed — queued for retry] {snippet[:80]}", "explicit"
         if result:
-            return True, f"[Mistral-confirmed safe harbor] {snippet[:80]}", "explicit"
+            return True, f"[AI-confirmed safe harbor] {snippet[:80]}", "explicit"
     else:
         if not text:
             return True, "[no policy text - unknown, kept]", "none"
         any_review = False
         for chunk in _chunk_text(text)[:MAX_FULLTEXT_FALLBACK_CHUNKS]:
-            result = mistral_check_safe_harbor(chunk, program_name)
+            result = ai_check_safe_harbor(chunk, program_name)
             if result is None:
                 any_review = True
                 continue
             if result:
-                return True, "[Mistral-confirmed safe harbor, no regex match]", "explicit"
+                return True, "[AI-confirmed safe harbor, no regex match]", "explicit"
         if any_review:
-            return "review", "[Mistral call failed on full-text check — queued for retry]", "explicit"
+            return "review", "[AI call failed on full-text check — queued for retry]", "explicit"
 
-    implied = mistral_check_implied_safe(text, program_name)
+    implied = ai_check_implied_safe(text, program_name)
     if implied is None:
-        return "review", "[Mistral call failed on implied-safe check — queued for retry]", "implied"
+        return "review", "[AI call failed on implied-safe check — queued for retry]", "implied"
     if implied:
-        return True, "[Mistral-confirmed implied-safe: welcoming, no hostile language]", "implied"
+        return True, "[AI-confirmed implied-safe: welcoming, no hostile language]", "implied"
     return False, None, "none"
 
 
@@ -416,17 +415,17 @@ def check_id_verification_required(text):
         return True, cleaned
     return False, None
 
-def mistral_check_id_verification(snippet, program_name):
-    global _MISTRAL_CALLS_SINCE_SAVE
+def ai_check_id_verification(snippet, program_name):
+    global _AI_CALLS_SINCE_SAVE
     cache_key = hashlib.sha256(("idcheck:" + snippet).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, snippet, cached["is_ban"], cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, snippet, cached["is_ban"], cached["reason"] + " [CACHED]", error=None)
         return cached["is_ban"]
     if not os.environ.get("GROQ_API_KEY"):
         return None
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return None
     prompt = (
         "You are reviewing policy text from a bug bounty program. Answer "
@@ -455,12 +454,12 @@ def mistral_check_id_verification(snippet, program_name):
             is_ban = m.group(1).lower() == "true"
             rm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', text, re.DOTALL)
             reason = rm.group(1) if rm else text[:150]
-            log_mistral_call(program_name, snippet, is_ban, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"is_ban": is_ban, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, snippet, is_ban, reason, error=None)
+            _AI_CACHE[cache_key] = {"is_ban": is_ban, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return is_ban
         except urllib.error.HTTPError as e:
             last_err = e
@@ -470,7 +469,7 @@ def mistral_check_id_verification(snippet, program_name):
                 except Exception:
                     body = "<could not read body>"
                 retry_after = e.headers.get("Retry-After") if e.headers else None
-                with open(os.path.join(OUTPUT_DIR, "mistral_429_debug.log"), "a") as df:
+                with open(os.path.join(OUTPUT_DIR, "ai_429_debug.log"), "a") as df:
                     df.write(f"--- {program_name} ---\n")
                     df.write(f"retry_after: {retry_after}\n")
                     df.write(f"body: {body}\n\n")
@@ -479,7 +478,7 @@ def mistral_check_id_verification(snippet, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 wait = 5 * (attempt + 1)
@@ -499,21 +498,21 @@ def mistral_check_id_verification(snippet, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, snippet, None, None, error=str(last_err))
+    log_ai_call(program_name, snippet, None, None, error=str(last_err))
     return None
 
-def mistral_check_implied_id_required(text, program_name):
+def ai_check_implied_id_required(text, program_name):
     if not text:
         return None
     cache_key = hashlib.sha256(("impliedid:" + text[:8000]).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, text[:200], cached.get("implied_id_required"), cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, text[:200], cached.get("implied_id_required"), cached["reason"] + " [CACHED]", error=None)
         return cached.get("implied_id_required")
     if not os.environ.get("GROQ_API_KEY"):
         return None
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL, _MISTRAL_CALLS_SINCE_SAVE
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL, _AI_CALLS_SINCE_SAVE
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return None
     prompt = (
         "You are reviewing policy text from a bug bounty program. Answer "
@@ -544,12 +543,12 @@ def mistral_check_implied_id_required(text, program_name):
             is_required = m.group(1).lower() == "true"
             rm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', text_resp, re.DOTALL)
             reason = rm.group(1) if rm else text_resp[:150]
-            log_mistral_call(program_name, text[:200], is_required, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"implied_id_required": is_required, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, text[:200], is_required, reason, error=None)
+            _AI_CACHE[cache_key] = {"implied_id_required": is_required, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return is_required
         except urllib.error.HTTPError as e:
             last_err = e
@@ -560,7 +559,7 @@ def mistral_check_implied_id_required(text, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 time.sleep(15 * (attempt + 1))
@@ -572,7 +571,7 @@ def mistral_check_implied_id_required(text, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, text[:200], None, None, error=str(last_err))
+    log_ai_call(program_name, text[:200], None, None, error=str(last_err))
     return None
 
 
@@ -583,29 +582,29 @@ def check_id_verification_two_layer(text, program_name, id_verification_override
         return False, "[structured API kyc_required=false]", "structured"
     matched, snippet = check_id_verification_required(text)
     if matched:
-        result = mistral_check_id_verification(snippet, program_name)
+        result = ai_check_id_verification(snippet, program_name)
         if result is None:
-            return "review", f"[Mistral call failed — queued for retry] {snippet[:80]}", "explicit"
+            return "review", f"[AI call failed — queued for retry] {snippet[:80]}", "explicit"
         if result:
-            return True, f"[Mistral-confirmed ID requirement] {snippet[:80]}", "explicit"
+            return True, f"[AI-confirmed ID requirement] {snippet[:80]}", "explicit"
     else:
         if not text:
             return False, None, "none"
         any_review = False
         for chunk in _chunk_text(text)[:MAX_FULLTEXT_FALLBACK_CHUNKS]:
-            result = mistral_check_id_verification(chunk, program_name)
+            result = ai_check_id_verification(chunk, program_name)
             if result is None:
                 any_review = True
                 continue
             if result:
-                return True, "[Mistral-confirmed ID requirement, no regex match]", "explicit"
+                return True, "[AI-confirmed ID requirement, no regex match]", "explicit"
         if any_review:
-            return "review", "[Mistral call failed on full-text check — queued for retry]", "explicit"
-    implied = mistral_check_implied_id_required(text, program_name)
+            return "review", "[AI call failed on full-text check — queued for retry]", "explicit"
+    implied = ai_check_implied_id_required(text, program_name)
     if implied is None:
-        return "review", "[Mistral call failed on implied check — queued for retry]", "implied"
+        return "review", "[AI call failed on implied check — queued for retry]", "implied"
     if implied:
-        return True, "[Mistral-implied ID requirement, no explicit language]", "implied"
+        return True, "[AI-implied ID requirement, no explicit language]", "implied"
     return False, None, "none"
 
 
@@ -629,19 +628,19 @@ def check_rate_limit(text):
     return value, snippet
 
 
-def mistral_check_rate_limit(text, program_name):
-    global _MISTRAL_CALLS_SINCE_SAVE
+def ai_check_rate_limit(text, program_name):
+    global _AI_CALLS_SINCE_SAVE
     if not text:
         return None
     cache_key = hashlib.sha256(("ratecheck:" + text[:8000]).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, text[:200], cached.get("rate"), cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, text[:200], cached.get("rate"), cached["reason"] + " [CACHED]", error=None)
         return cached.get("rate")
     if not os.environ.get("GROQ_API_KEY"):
         return "error"
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return "error"
     prompt = (
         "You are reviewing policy text from a bug bounty program. Answer "
@@ -667,12 +666,12 @@ def mistral_check_rate_limit(text, program_name):
             reasonm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', content, re.DOTALL)
             reason = reasonm.group(1) if reasonm else content[:150]
             if not rm or rm.group(1) == "null":
-                log_mistral_call(program_name, text[:200], False, reason, error=None)
-                _MISTRAL_CACHE[cache_key] = {"rate": None, "reason": reason}
-                _MISTRAL_CALLS_SINCE_SAVE += 1
-                if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                    save_mistral_cache(_MISTRAL_CACHE)
-                    _MISTRAL_CALLS_SINCE_SAVE = 0
+                log_ai_call(program_name, text[:200], False, reason, error=None)
+                _AI_CACHE[cache_key] = {"rate": None, "reason": reason}
+                _AI_CALLS_SINCE_SAVE += 1
+                if _AI_CALLS_SINCE_SAVE >= 50:
+                    save_ai_cache(_AI_CACHE)
+                    _AI_CALLS_SINCE_SAVE = 0
                 return None
             value = float(rm.group(1))
             unit = um.group(1).lower() if um else "second"
@@ -684,12 +683,12 @@ def mistral_check_rate_limit(text, program_name):
                 rate = value / 86400
             else:
                 rate = value
-            log_mistral_call(program_name, text[:200], True, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"rate": rate, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, text[:200], True, reason, error=None)
+            _AI_CACHE[cache_key] = {"rate": rate, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return rate
         except urllib.error.HTTPError as e:
             last_err = e
@@ -699,7 +698,7 @@ def mistral_check_rate_limit(text, program_name):
                 except Exception:
                     body = "<could not read body>"
                 retry_after = e.headers.get("Retry-After") if e.headers else None
-                with open(os.path.join(OUTPUT_DIR, "mistral_429_debug.log"), "a") as df:
+                with open(os.path.join(OUTPUT_DIR, "ai_429_debug.log"), "a") as df:
                     df.write(f"--- {program_name} ---\n")
                     df.write(f"retry_after: {retry_after}\n")
                     df.write(f"body: {body}\n\n")
@@ -708,7 +707,7 @@ def mistral_check_rate_limit(text, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 wait = 5 * (attempt + 1)
@@ -728,16 +727,16 @@ def mistral_check_rate_limit(text, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, text[:200], None, None, error=str(last_err))
+    log_ai_call(program_name, text[:200], None, None, error=str(last_err))
     return "error"
 
 
 def check_rate_limit_two_layer(text, program_name):
     rate, snippet = check_rate_limit(text)
     if rate is not None:
-        result = mistral_check_rate_limit(snippet, program_name)
+        result = ai_check_rate_limit(snippet, program_name)
         if result == "error":
-            # Mistral confirmation failed transiently, but regex already
+            # AI confirmation failed transiently, but regex already
             # found an explicit rate in the text - keep it rather than
             # discarding a real detected limit and silently treating the
             # program as having no rate limit at all (condition #2 fail).
@@ -750,7 +749,7 @@ def check_rate_limit_two_layer(text, program_name):
     lowest_rate = None
     any_error = False
     for chunk in _chunk_text(text)[:MAX_FULLTEXT_FALLBACK_CHUNKS]:
-        result = mistral_check_rate_limit(chunk, program_name)
+        result = ai_check_rate_limit(chunk, program_name)
         if result == "error":
             any_error = True
             continue
@@ -843,7 +842,7 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
     rate limit) IN ORDER and stops at the first hard-fail or review - same
     short-circuit behavior as the original per-platform vet functions.
     Restored after the unconditional-all-4-checks version proved too slow:
-    at MISTRAL_MIN_INTERVAL_S=16s/call and up to 4 calls/program with no
+    at AI_MIN_INTERVAL_S=16s/call and up to 4 calls/program with no
     short-circuit, 592 programs could take ~10.5h, past the job timeout.
     Returns the same dict shape as before; any condition skipped because an
     earlier one already stopped evaluation is left at a "not_checked"
@@ -916,7 +915,7 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
     rate, rate_status = check_rate_limit_two_layer(text, program_name)
     if rate_status == "review":
         any_review = True
-        reasons.append("rate limit: review - Mistral call failed on rate-limit check")
+        reasons.append("rate limit: review - AI call failed on rate-limit check")
     elif rate is not None and rate < min_rate:
         hard_fail = True
         reasons.append(f"rate limit below {min_rate}/s (found: {rate})")
@@ -1097,19 +1096,19 @@ def extract_ywh_domains(scope_entries, slug="unknown"):
 _YWH_OOS_DOMAIN_RE = re.compile(r"(?:\*\.)?\b[a-zA-Z0-9][a-zA-Z0-9*\-]*(?:\.[a-zA-Z0-9*][a-zA-Z0-9*\-]*){1,}\b")
 
 
-def mistral_check_out_of_scope_negation(entry_text, domain, program_name):
-    global _MISTRAL_CALLS_SINCE_SAVE
+def ai_check_out_of_scope_negation(entry_text, domain, program_name):
+    global _AI_CALLS_SINCE_SAVE
     if not entry_text:
         return None
     cache_key = hashlib.sha256(("oosneg:" + domain + ":" + entry_text[:8000]).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, entry_text[:200], cached.get("is_out"), cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, entry_text[:200], cached.get("is_out"), cached["reason"] + " [CACHED]", error=None)
         return cached.get("is_out")
     if not os.environ.get("GROQ_API_KEY"):
         return "error"
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return "error"
     prompt = (
         "You are reviewing an out-of-scope policy statement from a bug "
@@ -1131,20 +1130,20 @@ def mistral_check_out_of_scope_negation(entry_text, domain, program_name):
             reasonm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', content, re.DOTALL)
             reason = reasonm.group(1) if reasonm else content[:150]
             if not im:
-                log_mistral_call(program_name, entry_text[:200], None, reason, error=None)
-                _MISTRAL_CACHE[cache_key] = {"is_out": None, "reason": reason}
-                _MISTRAL_CALLS_SINCE_SAVE += 1
-                if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                    save_mistral_cache(_MISTRAL_CACHE)
-                    _MISTRAL_CALLS_SINCE_SAVE = 0
+                log_ai_call(program_name, entry_text[:200], None, reason, error=None)
+                _AI_CACHE[cache_key] = {"is_out": None, "reason": reason}
+                _AI_CALLS_SINCE_SAVE += 1
+                if _AI_CALLS_SINCE_SAVE >= 50:
+                    save_ai_cache(_AI_CACHE)
+                    _AI_CALLS_SINCE_SAVE = 0
                 return None
             is_out = im.group(1).lower() == "true"
-            log_mistral_call(program_name, entry_text[:200], is_out, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"is_out": is_out, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, entry_text[:200], is_out, reason, error=None)
+            _AI_CACHE[cache_key] = {"is_out": is_out, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return is_out
         except urllib.error.HTTPError as e:
             last_err = e
@@ -1154,7 +1153,7 @@ def mistral_check_out_of_scope_negation(entry_text, domain, program_name):
                 except Exception:
                     body = "<could not read body>"
                 retry_after = e.headers.get("Retry-After") if e.headers else None
-                with open(os.path.join(OUTPUT_DIR, "mistral_429_debug.log"), "a") as df:
+                with open(os.path.join(OUTPUT_DIR, "ai_429_debug.log"), "a") as df:
                     df.write(f"--- {program_name} ---\n")
                     df.write(f"retry_after: {retry_after}\n")
                     df.write(f"body: {body}\n\n")
@@ -1163,7 +1162,7 @@ def mistral_check_out_of_scope_negation(entry_text, domain, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 wait = 5 * (attempt + 1)
@@ -1183,7 +1182,7 @@ def mistral_check_out_of_scope_negation(entry_text, domain, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, entry_text[:200], None, None, error=str(last_err))
+    log_ai_call(program_name, entry_text[:200], None, None, error=str(last_err))
     return "error"
 
 
@@ -1202,7 +1201,7 @@ def extract_ywh_out_of_scope_domains(out_of_scope_entries, slug="unknown"):
         text = re.sub(r"https?://", "", entry)
         candidates = sorted(set(m.strip(".").lower() for m in _YWH_OOS_DOMAIN_RE.findall(text)))
         for domain in candidates:
-            result = mistral_check_out_of_scope_negation(entry, domain, slug)
+            result = ai_check_out_of_scope_negation(entry, domain, slug)
             if result is False:
                 continue  # negation detected: domain is actually in-scope
             out_domains.append(domain)  # True, None, or "error" -> keep excluded (fail-safe)
@@ -1923,9 +1922,9 @@ def validate_final_output():
 
 def run_vet_pass(programs, vet_fn, results, key_fn, platform_name, max_wait=3900, deadline=None):
     """Run vet_fn over all programs, then retry once any program that was
-    skipped specifically due to a Mistral API failure — since that's
+    skipped specifically due to a AI API failure — since that's
     usually quota exhaustion, wait for the actual quota reset time
-    (_MISTRAL_QUOTA_EXHAUSTED_UNTIL) rather than a fixed short cooldown,
+    (_AI_QUOTA_EXHAUSTED_UNTIL) rather than a fixed short cooldown,
     capped at max_wait seconds so a single bad quota reading can't hang
     the job indefinitely."""
     for i, p in enumerate(programs):
@@ -1937,14 +1936,14 @@ def run_vet_pass(programs, vet_fn, results, key_fn, platform_name, max_wait=3900
             break
         vet_fn(p)
     retry = [p for p in programs
-             if any(key_fn(p) == s[0] and "Mistral call failed" in s[1] for s in results["skipped"])]
+             if any(key_fn(p) == s[0] and "AI call failed" in s[1] for s in results["skipped"])]
     if retry:
-        remaining = _MISTRAL_QUOTA_EXHAUSTED_UNTIL - time.time()
+        remaining = _AI_QUOTA_EXHAUSTED_UNTIL - time.time()
         if remaining > max_wait:
-            log(f"[{platform_name}] {len(retry)} program(s) skipped — Mistral quota resets in {int(remaining)}s, not retrying this run")
+            log(f"[{platform_name}] {len(retry)} program(s) skipped — AI quota resets in {int(remaining)}s, not retrying this run")
             return
         wait = remaining if remaining > 0 else 90  # no known quota deadline -> short retry is fine
-        log(f"[{platform_name}] {len(retry)} program(s) skipped due to Mistral failure — retrying once after {int(wait)}s cooldown")
+        log(f"[{platform_name}] {len(retry)} program(s) skipped due to AI failure — retrying once after {int(wait)}s cooldown")
         if deadline and time.time() + wait >= deadline:
             log(f"[{platform_name}] retry cooldown would pass the time budget, not retrying this run")
             return
@@ -2019,7 +2018,7 @@ def main():
             run_vet_pass(my_programs, lambda p: vet_hackenproof_program(p, shard_results),
                          shard_results, lambda p: p["slug"], f"HP-shard{shard_idx}", deadline=shard_deadline)
             save_shard_results(shard_results, "hackenproof", shard_idx, len(my_programs))
-        save_mistral_cache(_MISTRAL_CACHE)
+        save_ai_cache(_AI_CACHE)
         log(f"[{args.platform} shard {shard_idx}/{num_shards}] done: {len(shard_results['included'])} included, "
             f"{len(shard_results['excluded'])} excluded, {len(shard_results['skipped'])} skipped")
         return
@@ -2129,8 +2128,8 @@ def main():
     r = rebuild_domains_txt(scope_paths)
     log(f"[domains.txt] rebuild result: {r}")
 
-    save_mistral_cache(_MISTRAL_CACHE)
-    log(f"[MISTRAL CACHE] saved {len(_MISTRAL_CACHE)} cached decisions to {MISTRAL_CACHE_PATH}")
+    save_ai_cache(_AI_CACHE)
+    log(f"[AI CACHE] saved {len(_AI_CACHE)} cached decisions to {AI_CACHE_PATH}")
 
     log("\n=== All platforms complete ===")
 
@@ -2144,39 +2143,30 @@ def main():
     log("[VALIDATION] domains.txt and domain_program_map.csv look sane")
 
 # ==========================================================================
-# Mistral second-layer automation-ban detection
+# AI second-layer automation-ban detection
 # ==========================================================================
 
-MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions"
-MISTRAL_LOG_PATH = os.path.join(OUTPUT_DIR, "mistral_review_log.txt")
-MISTRAL_CACHE_PATH = os.path.join(OUTPUT_DIR, "mistral_ban_cache.json")
+AI_LOG_PATH = os.path.join(OUTPUT_DIR, "ai_review_log.txt")
+AI_CACHE_PATH = os.path.join(OUTPUT_DIR, "ai_ban_cache.json")
 
-def load_mistral_cache():
-    if os.path.exists(MISTRAL_CACHE_PATH):
+def load_ai_cache():
+    if os.path.exists(AI_CACHE_PATH):
         try:
-            with open(MISTRAL_CACHE_PATH) as f:
+            with open(AI_CACHE_PATH) as f:
                 return json.load(f)
         except (json.JSONDecodeError, OSError):
             return {}
     return {}
 
-def save_mistral_cache(cache):
-    tmp_path = f"{MISTRAL_CACHE_PATH}.tmp"
+def save_ai_cache(cache):
+    tmp_path = f"{AI_CACHE_PATH}.tmp"
     with open(tmp_path, "w") as f:
         json.dump(cache, f, indent=2, sort_keys=True)
-    os.replace(tmp_path, MISTRAL_CACHE_PATH)
+    os.replace(tmp_path, AI_CACHE_PATH)
 
-_MISTRAL_CACHE = load_mistral_cache()
-_MISTRAL_QUOTA_EXHAUSTED_UNTIL = 0
-_MISTRAL_CALLS_SINCE_SAVE = 0
-_MISTRAL_LAST_CALL_TS = [0.0]
-MISTRAL_MIN_INTERVAL_S = 12  # ~5 req/min, under 20k tokens/min cap (1 req/s)
-
-def _mistral_pace():
-    elapsed = time.time() - _MISTRAL_LAST_CALL_TS[0]
-    if elapsed < MISTRAL_MIN_INTERVAL_S:
-        time.sleep(MISTRAL_MIN_INTERVAL_S - elapsed)
-    _MISTRAL_LAST_CALL_TS[0] = time.time()
+_AI_CACHE = load_ai_cache()
+_AI_QUOTA_EXHAUSTED_UNTIL = 0
+_AI_CALLS_SINCE_SAVE = 0
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "openai/gpt-oss-120b"
@@ -2214,16 +2204,16 @@ def _ai_post(prompt, max_tokens):
     with urllib.request.urlopen(req, timeout=60) as resp:
         return json.loads(resp.read().decode())
 
-def mistral_check_ban(snippet, program_name):
+def ai_check_ban(snippet, program_name):
     cache_key = hashlib.sha256(("autoban:v2:" + snippet).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, snippet, cached["is_ban"], cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, snippet, cached["is_ban"], cached["reason"] + " [CACHED]", error=None)
         return cached["is_ban"]
     if not os.environ.get("GROQ_API_KEY"):
         return None
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL, _MISTRAL_CALLS_SINCE_SAVE
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL, _AI_CALLS_SINCE_SAVE
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return None
     prompt = (
         "You are reviewing a single snippet from a bug bounty program's "
@@ -2279,7 +2269,7 @@ def mistral_check_ban(snippet, program_name):
             data = _ai_post(prompt, 800)
             finish_reason = data["choices"][0].get("finish_reason")
             if finish_reason and finish_reason != "stop":
-                with open(os.path.join(OUTPUT_DIR, "mistral_parse_fail_debug.log"), "a") as pf:
+                with open(os.path.join(OUTPUT_DIR, "ai_parse_fail_debug.log"), "a") as pf:
                     pf.write(f"--- {program_name} ---\n")
                     pf.write(f"finish_reason: {finish_reason}\n")
                     pf.write(f"RAW: {json.dumps(data)}\n\n")
@@ -2289,19 +2279,19 @@ def mistral_check_ban(snippet, program_name):
                 text = text[4:].strip()
             m = re.search(r'"is_ban"\s*:\s*(true|false)', text, re.IGNORECASE)
             if not m:
-                with open(os.path.join(OUTPUT_DIR, "mistral_parse_fail_debug.log"), "a") as pf:
+                with open(os.path.join(OUTPUT_DIR, "ai_parse_fail_debug.log"), "a") as pf:
                     pf.write(f"--- {program_name} ---\n")
                     pf.write(f"FULL RESPONSE: {text!r}\n\n")
                 raise ValueError(f"could not find is_ban in response: {text[:150]}")
             is_ban = m.group(1).lower() == "true"
             rm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', text, re.DOTALL)
             reason = rm.group(1) if rm else text[:150]
-            log_mistral_call(program_name, snippet, is_ban, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"is_ban": is_ban, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, snippet, is_ban, reason, error=None)
+            _AI_CACHE[cache_key] = {"is_ban": is_ban, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return is_ban
         except urllib.error.HTTPError as e:
             last_err = e
@@ -2311,7 +2301,7 @@ def mistral_check_ban(snippet, program_name):
                 except Exception:
                     body = "<could not read body>"
                 retry_after = e.headers.get("Retry-After") if e.headers else None
-                with open(os.path.join(OUTPUT_DIR, "mistral_429_debug.log"), "a") as df:
+                with open(os.path.join(OUTPUT_DIR, "ai_429_debug.log"), "a") as df:
                     df.write(f"--- {program_name} ---\n")
                     df.write(f"retry_after: {retry_after}\n")
                     df.write(f"body: {body}\n\n")
@@ -2320,7 +2310,7 @@ def mistral_check_ban(snippet, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 wait = 5 * (attempt + 1)
@@ -2340,18 +2330,18 @@ def mistral_check_ban(snippet, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, snippet, None, None, error=str(last_err))
+    log_ai_call(program_name, snippet, None, None, error=str(last_err))
     return None
-def mistral_check_automation_allowed(snippet, program_name):
+def ai_check_automation_allowed(snippet, program_name):
     cache_key = hashlib.sha256(("autoallow:v1:" + snippet).encode()).hexdigest()
-    if cache_key in _MISTRAL_CACHE:
-        cached = _MISTRAL_CACHE[cache_key]
-        log_mistral_call(program_name, snippet, cached["is_allowed"], cached["reason"] + " [CACHED]", error=None)
+    if cache_key in _AI_CACHE:
+        cached = _AI_CACHE[cache_key]
+        log_ai_call(program_name, snippet, cached["is_allowed"], cached["reason"] + " [CACHED]", error=None)
         return cached["is_allowed"]
     if not os.environ.get("GROQ_API_KEY"):
         return None
-    global _MISTRAL_QUOTA_EXHAUSTED_UNTIL, _MISTRAL_CALLS_SINCE_SAVE
-    if time.time() < _MISTRAL_QUOTA_EXHAUSTED_UNTIL:
+    global _AI_QUOTA_EXHAUSTED_UNTIL, _AI_CALLS_SINCE_SAVE
+    if time.time() < _AI_QUOTA_EXHAUSTED_UNTIL:
         return None
     prompt = (
         "You are reviewing a single snippet from a bug bounty program's "
@@ -2390,12 +2380,12 @@ def mistral_check_automation_allowed(snippet, program_name):
             is_allowed = m.group(1).lower() == "true"
             rm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', text, re.DOTALL)
             reason = rm.group(1) if rm else text[:150]
-            log_mistral_call(program_name, snippet, is_allowed, reason, error=None)
-            _MISTRAL_CACHE[cache_key] = {"is_allowed": is_allowed, "reason": reason}
-            _MISTRAL_CALLS_SINCE_SAVE += 1
-            if _MISTRAL_CALLS_SINCE_SAVE >= 50:
-                save_mistral_cache(_MISTRAL_CACHE)
-                _MISTRAL_CALLS_SINCE_SAVE = 0
+            log_ai_call(program_name, snippet, is_allowed, reason, error=None)
+            _AI_CACHE[cache_key] = {"is_allowed": is_allowed, "reason": reason}
+            _AI_CALLS_SINCE_SAVE += 1
+            if _AI_CALLS_SINCE_SAVE >= 50:
+                save_ai_cache(_AI_CACHE)
+                _AI_CALLS_SINCE_SAVE = 0
             return is_allowed
         except urllib.error.HTTPError as e:
             last_err = e
@@ -2406,7 +2396,7 @@ def mistral_check_automation_allowed(snippet, program_name):
                 except (TypeError, ValueError):
                     ra_val = None
                 if ra_val is not None and ra_val > 300:
-                    _MISTRAL_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
+                    _AI_QUOTA_EXHAUSTED_UNTIL = time.time() + ra_val
                     break
             if e.code in (503, 429) and attempt < 2:
                 wait = 5 * (attempt + 1)
@@ -2426,29 +2416,29 @@ def mistral_check_automation_allowed(snippet, program_name):
                 time.sleep(15 * (attempt + 1))
                 continue
             break
-    log_mistral_call(program_name, snippet, None, None, error=str(last_err))
+    log_ai_call(program_name, snippet, None, None, error=str(last_err))
     return None
 
 
-_MISTRAL_CONSEC_FAILS = 0
-MISTRAL_BREAKER_THRESHOLD = 3
-MISTRAL_BREAKER_PAUSE_S = 600
+_AI_CONSEC_FAILS = 0
+AI_BREAKER_THRESHOLD = 3
+AI_BREAKER_PAUSE_S = 600
 
 
-def log_mistral_call(program_name, snippet, is_ban, reason, error):
-    global _MISTRAL_CONSEC_FAILS, _MISTRAL_QUOTA_EXHAUSTED_UNTIL
+def log_ai_call(program_name, snippet, is_ban, reason, error):
+    global _AI_CONSEC_FAILS, _AI_QUOTA_EXHAUSTED_UNTIL
     if error:
-        _MISTRAL_CONSEC_FAILS += 1
-        if _MISTRAL_CONSEC_FAILS >= MISTRAL_BREAKER_THRESHOLD:
-            _MISTRAL_QUOTA_EXHAUSTED_UNTIL = max(
-                _MISTRAL_QUOTA_EXHAUSTED_UNTIL,
-                time.time() + MISTRAL_BREAKER_PAUSE_S,
+        _AI_CONSEC_FAILS += 1
+        if _AI_CONSEC_FAILS >= AI_BREAKER_THRESHOLD:
+            _AI_QUOTA_EXHAUSTED_UNTIL = max(
+                _AI_QUOTA_EXHAUSTED_UNTIL,
+                time.time() + AI_BREAKER_PAUSE_S,
             )
-            _MISTRAL_CONSEC_FAILS = 0
-            print(f"[MISTRAL-BREAKER] {MISTRAL_BREAKER_THRESHOLD} failures in a row, pausing Mistral {MISTRAL_BREAKER_PAUSE_S}s", flush=True)
+            _AI_CONSEC_FAILS = 0
+            print(f"[AI-BREAKER] {AI_BREAKER_THRESHOLD} failures in a row, pausing AI {AI_BREAKER_PAUSE_S}s", flush=True)
     elif "[CACHED]" not in str(reason):
-        _MISTRAL_CONSEC_FAILS = 0
-    with open(MISTRAL_LOG_PATH, "a") as f:
+        _AI_CONSEC_FAILS = 0
+    with open(AI_LOG_PATH, "a") as f:
         f.write(f"--- {program_name} ---\n")
         f.write(f"snippet: {snippet[:200]!r}\n")
         if error:
@@ -2464,66 +2454,66 @@ def check_automation_ban_two_layer(text, program_name):
       "allowed" - explicit permission for automated scanning, confirmed
       "silent"  - neither found anywhere in the text (condition #3: no
                   evidence of permission = no permission = drop)
-      "review"  - a Mistral call failed; queue for retry, don't decide yet
+      "review"  - a AI call failed; queue for retry, don't decide yet
     """
-    # Layer 1a: regex fast-path for explicit ban language, Mistral-confirmed
-    # (Mistral filters out false positives like report-quality/submission
+    # Layer 1a: regex fast-path for explicit ban language, AI-confirmed
+    # (AI filters out false positives like report-quality/submission
     # rules that mention "automated" but don't ban the act of scanning).
     banned, ban_snippet = check_automation_ban(text)
     if banned:
-        result = mistral_check_ban(ban_snippet, program_name)
+        result = ai_check_ban(ban_snippet, program_name)
         if result is None:
-            return "review", f"[Mistral call failed — queued for retry] {ban_snippet[:80]}"
+            return "review", f"[AI call failed — queued for retry] {ban_snippet[:80]}"
         if result:
-            return "banned", f"[Mistral-confirmed ban] {ban_snippet[:80]}"
-        # Mistral says this snippet isn't actually a ban (e.g. a submission
+            return "banned", f"[AI-confirmed ban] {ban_snippet[:80]}"
+        # AI says this snippet isn't actually a ban (e.g. a submission
         # rule) - that's not evidence of permission either, so fall through
         # to check for explicit allow language / genuine silence below.
 
     if not text:
         return "silent", None
 
-    # Layer 1b: regex fast-path for explicit allow language, Mistral-confirmed.
+    # Layer 1b: regex fast-path for explicit allow language, AI-confirmed.
     # Regex sweeps the FULL text here (no chunk cap), so this doesn't miss
     # allow language that happens to fall outside the full-text fallback's
     # chunk limit below.
     allowed, allow_snippet = check_automation_allow(text)
     if allowed:
-        result = mistral_check_automation_allowed(allow_snippet, program_name)
+        result = ai_check_automation_allowed(allow_snippet, program_name)
         if result is None:
-            return "review", f"[Mistral call failed — queued for retry] {allow_snippet[:80]}"
+            return "review", f"[AI call failed — queued for retry] {allow_snippet[:80]}"
         if result:
-            return "allowed", f"[Mistral-confirmed explicit allow] {allow_snippet[:80]}"
-        # Mistral says this snippet isn't actually a grant of permission -
+            return "allowed", f"[AI-confirmed explicit allow] {allow_snippet[:80]}"
+        # AI says this snippet isn't actually a grant of permission -
         # fall through to the full-text ban re-check below.
 
     # Layer 2: regex found no clear signal either way — send full policy to
-    # Mistral for a real read instead of guessing off loose keywords, chunked
+    # AI for a real read instead of guessing off loose keywords, chunked
     # so a ban clause past the old 8000-char cutoff can't be missed.
     any_review = False
     for chunk in _chunk_text(text)[:MAX_FULLTEXT_FALLBACK_CHUNKS]:
-        result = mistral_check_ban(chunk, program_name)
+        result = ai_check_ban(chunk, program_name)
         if result is None:
             any_review = True
             continue
         if result:
-            return "banned", "[Mistral-confirmed ban, no regex match]"
+            return "banned", "[AI-confirmed ban, no regex match]"
 
-    # Layer 2b: same full-text Mistral fallback for explicit ALLOW language.
+    # Layer 2b: same full-text AI fallback for explicit ALLOW language.
     # Without this, allow detection only ever had the narrow regex gate above
     # (Layer 1b) with no full-text safety net - unlike ban, which gets this
     # re-read. That asymmetry meant real explicit-permission text in natural
     # phrasing the regex didn't anticipate fell straight through to "silent".
     for chunk in _chunk_text(text)[:MAX_FULLTEXT_FALLBACK_CHUNKS]:
-        result = mistral_check_automation_allowed(chunk, program_name)
+        result = ai_check_automation_allowed(chunk, program_name)
         if result is None:
             any_review = True
             continue
         if result:
-            return "allowed", "[Mistral-confirmed explicit allow, no regex match]"
+            return "allowed", "[AI-confirmed explicit allow, no regex match]"
 
     if any_review:
-        return "review", "[Mistral call failed on full-text check — queued for retry]"
+        return "review", "[AI call failed on full-text check — queued for retry]"
 
     # No ban found anywhere (regex or full-text read), and no explicit allow
     # language found either. Per condition #3, silence is NOT permission.
