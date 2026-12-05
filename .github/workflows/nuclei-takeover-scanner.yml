@@ -383,7 +383,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ needs.prepare.outputs.has_hosts }}" = "false" ] || [ "$(cat lap_done_nuclei_takeover.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
+          if [ "${{ needs.prepare.outputs.has_hosts }}" != "true" ] || [ "$(cat lap_done_nuclei_takeover.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
             gh workflow run subzy-takeover-scanner.yml -f runner=github
           else
             gh workflow run nuclei-takeover-scanner.yml -f runner=github
