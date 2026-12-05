@@ -14919,6 +14919,10 @@
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payment."
   },
+  "c2c26b68f50bdddb016bfe8a4ccf7e9288bcd46fd75a9630958419790bf5847d": {
+    "implied_id_required": false,
+    "reason": "The policy does not require identity verification, only suggests adding an email address"
+  },
   "c2c2c4ab935326b0597326ce9f01a21e095ede0ae546c10d6ce862d2bcc4b72a": {
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payment."
