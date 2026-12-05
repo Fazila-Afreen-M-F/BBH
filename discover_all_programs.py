@@ -2217,6 +2217,8 @@ def _chat_call(url, key, payload):
     with urllib.request.urlopen(req, timeout=60) as resp:
         return json.loads(resp.read().decode())
 
+_GROQ_KEY_SKIP = {}
+
 def _ai_post(prompt, max_tokens):
     payload = {
         "model": GROQ_MODEL,
@@ -2226,15 +2228,17 @@ def _ai_post(prompt, max_tokens):
     }
     acct = os.environ.get("CF_ACCOUNT_ID")
     token = os.environ.get("CF_API_TOKEN")
+    names = [n for n in ("GROQ_API_KEY", "GROQ_API_KEY_2") if os.environ.get(n)]
+    ready = [n for n in names if time.time() >= _GROQ_KEY_SKIP.get(n, 0)]
+    if not ready and not (acct and token):
+        ready = names
     groq_error = None
-    if time.time() >= _GROQ_SKIP_UNTIL[0] or not (acct and token):
+    for name in ready:
         _groq_pace(int(len(prompt) / 3) + max_tokens)
         try:
-            return _chat_call(GROQ_URL, os.environ.get("GROQ_API_KEY"),
+            return _chat_call(GROQ_URL, os.environ[name],
                               dict(payload, reasoning_effort="low"))
         except Exception as e:
-            if not (acct and token):
-                raise
             groq_error = e
             if getattr(e, "code", None) == 429:
                 try:
@@ -2242,8 +2246,10 @@ def _ai_post(prompt, max_tokens):
                 except (TypeError, ValueError):
                     wait = 0
                 if wait > 60:
-                    _GROQ_SKIP_UNTIL[0] = time.time() + wait
-            print(f"[AI] Groq failed ({e}), trying Cloudflare", flush=True)
+                    _GROQ_KEY_SKIP[name] = time.time() + wait
+            print(f"[AI] Groq {name} failed ({e})", flush=True)
+    if not (acct and token):
+        raise groq_error or RuntimeError("no Groq key set")
     try:
         return _chat_call(
             f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions",
