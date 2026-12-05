@@ -225,6 +225,16 @@ jobs:
           git add -f domains.txt domains_diff.log 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Weekend vet (hackerone): rebuild domains.txt $(date +'%Y-%m-%d')"
           git push origin data || (git pull --rebase --autostash origin data && git push origin data) || { echo "::error::Push to data failed"; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vet-logs-hackerone-merge
+          path: |
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
+          retention-days: 30
+          if-no-files-found: ignore
 
   vet_intigriti:
     needs: vet_hackerone_merge
@@ -584,6 +594,16 @@ jobs:
           git add -f domains.txt domains_diff.log 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Weekend vet (hackenproof): rebuild domains.txt $(date +'%Y-%m-%d')"
           git push origin data || (git pull --rebase --autostash origin data && git push origin data) || { echo "::error::Push to data failed"; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vet-logs-hackenproof-merge
+          path: |
+            ai_review_log.txt
+            ai_429_debug.log
+            ai_parse_fail_debug.log
+          retention-days: 30
+          if-no-files-found: ignore
 
   chain_recon:
     needs: [vet_hackerone_shard1, vet_hackerone_shard2, vet_hackerone_shard3, vet_hackerone_shard4, vet_hackerone_merge, vet_intigriti, vet_yeswehack, vet_bugcrowd, vet_hackenproof_shard1, vet_hackenproof_shard2, vet_hackenproof_shard3, vet_hackenproof_merge]
