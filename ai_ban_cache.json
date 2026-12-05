@@ -9947,6 +9947,10 @@
     "has_safe_harbor": false,
     "reason": "The policy does not explicitly grant legal safe harbor or promise not to pursue legal action against good-faith researchers."
   },
+  "805fdb87b97be4c67f39e5ebfd0537d408b1b5f09f755e9d30258302273ef440": {
+    "implied_safe": true,
+    "reason": "Welcoming and no hostile language present"
+  },
   "807400337a61df8338e85800ac6c8a7513a949942bcedb40c79267cf7565ca76": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it focuses on reporting requirements and submission quality."
@@ -16410,6 +16414,10 @@
   "d4b4eb3e167f57d57abca46a12a6e3a2eeaaf560ff2783ff38b56f3f971bab67": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission to use automated scanners/tools against their systems."
+  },
+  "d4b9e3e39a4b29923106bddaa79ba836a593b032f231f90276a23418598118e9": {
+    "is_ban": false,
+    "reason": "No blanket prohibition on using automated scanners; restrictions apply only to submission acceptance and specific actions"
   },
   "d4bcddd69bbc7b3181d9c6f27097abf725862e48dba34ccb1bbf6a2b29e131f0": {
     "implied_safe": true,
