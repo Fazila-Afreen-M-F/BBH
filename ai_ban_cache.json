@@ -4567,6 +4567,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners/tools."
   },
+  "3c4924672a964569d53779fcbc82075c1d1ad4ecef77d2c09872adec898846d6": {
+    "is_ban": false,
+    "reason": "No requirement for personal identity documents or verification is mentioned."
+  },
   "3c5abaa54a5f98b433696a8542c00ad9d5778d4f74816bdc23bc6afd4ea51525": {
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
@@ -9471,6 +9475,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
   },
+  "7aae7cd783b37ea65f4f21c8d19f44f23fc83c840bbc3d70dfc8164e516dcd74": {
+    "is_ban": false,
+    "reason": "No requirement for personal identity documents or verification is mentioned."
+  },
   "7ac25697936cd9cbe6ff05f9a63305f681d6b0a033c6e48d0e7557de3c41e94f": {
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payment."
@@ -10034,6 +10042,10 @@
   "81a160c382352c42cffb69be1a3e12c5850916171cb1ecb13800bb10c55f3d0a": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it focuses on scope, testing guidelines, and submission quality."
+  },
+  "81a78b05f54980e3f2c9322aac3964b0079368dc261e2092f07e65840986d368": {
+    "is_ban": false,
+    "reason": "No personal identity documents or verification are required for participation or payment."
   },
   "81ac2f2b014a35071a28537e3b84503fcd6319001163ac704e7b73de7dba9c56": {
     "implied_safe": true,
