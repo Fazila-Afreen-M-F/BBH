@@ -23,6 +23,8 @@ env:
   GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
   GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
   GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+  GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
+  GROQ_API_KEY_6: ${{ secrets.GROQ_API_KEY_6 }}
   CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
   CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
   OUTPUT_DIR: ${{ github.workspace }}
