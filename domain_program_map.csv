@@ -2,12 +2,6 @@ domain,platform,keyword
 apple.com,hackenproof,nicehash-mining-platform
 google.com,hackenproof,nicehash-mining-platform
 nicehash.com,hackenproof,nicehash-mining-platform
-*.captcha-delivery.com,yeswehack,datadome-bot-bounty
-api-js.datadome.co,yeswehack,datadome-bot-bounty
-bounty-fastly.datashield.co,yeswehack,datadome-bot-bounty
-bounty-nginx.datashield.co,yeswehack,datadome-bot-bounty
-bounty-nodejs.datashield.co,yeswehack,datadome-bot-bounty
-js.datadome.co,yeswehack,datadome-bot-bounty
 accounts.lastpass.com,bugcrowd,lastpass
 admin.lastpass.com,bugcrowd,lastpass
 auth.lastpass.com,bugcrowd,lastpass
@@ -818,3 +812,13 @@ servicenl.iciparisxl.be,intigriti,f6f576c3-c066-4be1-9d0b-f6d934d682f6
 *.iciparisxl.be,intigriti,f6f576c3-c066-4be1-9d0b-f6d934d682f6
 www.pourvous.nl,intigriti,f6f576c3-c066-4be1-9d0b-f6d934d682f6
 *.pourvous.nl,intigriti,f6f576c3-c066-4be1-9d0b-f6d934d682f6
+*.captcha-delivery.com,yeswehack,datadome-bot-bounty
+api-js.datadome.co,yeswehack,datadome-bot-bounty
+bounty-fastly.datashield.co,yeswehack,datadome-bot-bounty
+bounty-nginx.datashield.co,yeswehack,datadome-bot-bounty
+bounty-nodejs.datashield.co,yeswehack,datadome-bot-bounty
+js.datadome.co,yeswehack,datadome-bot-bounty
+*.atg.se,yeswehack,atg-public-bug-bounty-program
+api.atg.se,yeswehack,atg-public-bug-bounty-program
+iam.atg.se,yeswehack,atg-public-bug-bounty-program
+www.atg.se,yeswehack,atg-public-bug-bounty-program

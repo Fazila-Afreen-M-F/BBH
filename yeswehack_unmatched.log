@@ -1294,3 +1294,59 @@ expressvpn-bug-bounty-program	Any Applications under https://www.expressvpn.com/
 expressvpn-bug-bounty-program	TrustedServer 100,000 Bonus Award (See Program Policy for Info)
 cyberghost-bug-bounty-program	CyberGhost VPN servers
 cyberghost-bug-bounty-program	Applications/Extensions under https://www.cyberghostvpn.com/download
+decathlon	https://(navigate|engage|checkout|internal|cached-api|api).shoppingapp.decathlon.com/*
+louis-vuitton-malletier-public-bug-bounty-program	https://[it | fr | us | sg | …].louisvuitton.com
+expressvpn-bug-bounty-program	ExpressVPN APIs
+expressvpn-bug-bounty-program	ExpressVPN VPN servers
+expressvpn-bug-bounty-program	ExpressVPN Router
+expressvpn-bug-bounty-program	Any Applications under https://www.expressvpn.com/latest
+expressvpn-bug-bounty-program	TrustedServer 100,000 Bonus Award (See Program Policy for Info)
+govtech-vulnerability-disclosure-programme-policy	Domains where GovTech is the registrar
+vfs-global-bug-bounty-program	*. vfsevisa.id
+doctolib-public-bug-bounty-program	pro.doctolib.(fr|de|it) (see "Free features for healthcare professionals"))
+doctolib-public-bug-bounty-program	Special scenarios (see description)
+doctolib-public-bug-bounty-program	*.doctolib.(fr|de|it|com|net)
+outscale	Any resource created or accessed with the Outscale Cloud on eu-west-2 region -  created by the Hunter
+cyberghost-bug-bounty-program	CyberGhost VPN servers
+cyberghost-bug-bounty-program	Applications/Extensions under https://www.cyberghostvpn.com/download
+vincisa-public-program	vœux.vinci.com
+bug-bounty-program-blablacar	https://edge.blablacar.(fr|de|co.uk|in|es|mx|be|hr|hu|it|nl|pl|com.br|pt|ro|ru|com|tr|com.ua))
+ezviz-bug-bounty-program	Hardware found on https://www.ezviz.com/category/security-wifi-cameras
+ezviz-bug-bounty-program	Hardware found on https://www.ezviz.com/category/smart-home
+pine-labs-bug-bounty-program	https://pinepgconsole.in:9099
+swiss-post	(*.post.ch:80|*.post.ch:443) AND 194.41.128.0/17
+kiteworks-public-bug-bounty-program-1	Crown Jewel Heist
+kiteworks-public-bug-bounty-program-1	Kiteworks Core
+kiteworks-public-bug-bounty-program-1	Email Protection Gateway (EPG)
+kiteworks-public-bug-bounty-program-1	Managed File Transfer (MFT)
+kiteworks-public-bug-bounty-program-1	Secure Data Forms (SDF, aka Advanced Forms)
+kiteworks-public-bug-bounty-program-1	API Playground
+kiteworks-public-bug-bounty-program-1	Kiteworks for Desktop
+kiteworks-public-bug-bounty-program-1	Kiteworks Desktop Client 2.0
+kiteworks-public-bug-bounty-program-1	Kiteworks for Outlook Desktop
+kiteworks-public-bug-bounty-program-1	Kiteworks for Office Desktop
+swiss-post-evoting	Source Code
+swiss-post-evoting	System Specification
+swiss-post-evoting	Scenarios with Special Bounties
+swiss-post-evoting	Protocol of the Swiss Post Voting System
+swiss-post-evoting	Protocol of the Swiss Post Voting System 2.0 (Whitepaper)
+private-internet-access-bug-bounty-program	PIA VPN servers
+private-internet-access-bug-bounty-program	Applications/Extensions under https://www.privateinternetaccess.com/download
+tencent-bug-bounty-program	Core Assets In-Scope Products (for the full list please visit https://en.security.tencent.com/index.php/policy)
+tencent-bug-bounty-program	Non Core Assets In-Scope Products (for the full list please visit https://en.security.tencent.com/index.php/policy)
+harman-international-public-bug-bounty	Device: JBL Bar 500MK2
+harman-international-public-bug-bounty	Device: JBL Bar 700MK2
+harman-international-public-bug-bounty	Device: JBL Bar 800MK2
+harman-international-public-bug-bounty	Device: JBL PartyBox Encore 2
+harman-international-public-bug-bounty	Device: JBL Live Beam 3
+harman-international-public-bug-bounty	Device: JBL Flip 7
+harman-international-public-bug-bounty	Device: JBL Tour One M3
+harman-international-public-bug-bounty	Device: JBL Charge 5
+harman-international-public-bug-bounty	Device: JBL Bar 300MK2
+harman-international-public-bug-bounty	Device: JBL Bar 1000MK2
+harman-international-public-bug-bounty	Device: JBL Bar 1300MK2
+harman-international-public-bug-bounty	Device: JBL Authentics 200
+harman-international-public-bug-bounty	Device: JBL Authentics 300
+harman-international-public-bug-bounty	Device: JBL Authentics 500
+harman-international-public-bug-bounty	Device: JBL Boombox 3 Wi-Fi
+harman-international-public-bug-bounty	Device: JBL Charge 5 Wi-Fi
