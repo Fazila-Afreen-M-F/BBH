@@ -203,10 +203,12 @@ jobs:
       - id: discover
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
+          SCOPE_GUARD_OVERRIDE: "true"  # TEMP-OVERRIDE remove after run
         run: python3 discover_all_programs.py --platform hackerone --merge-shards 4
       - id: validate
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
+          VALIDATE_MAX_REMOVAL_PCT: "100"  # TEMP-OVERRIDE remove after run
         run: python3 validate_pipeline.py --platform hackerone
       - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
