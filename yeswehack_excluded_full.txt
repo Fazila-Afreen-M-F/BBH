@@ -42,7 +42,7 @@ swapcard	automation ban: [AI-confirmed ban, no regex match]	10
 paddle-com-public-bug-bounty-program	automation ban: [AI-confirmed ban, no regex match]	12
 ovh	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	3
 imou-public-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	6
-sogexia	requires ID verification: [AI-confirmed ID requirement] customer account, if you can't create an account u	1
 maya-public-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	6
 ooredoo-qpsc-bug-bounty-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	2
 yes-we-hack	automation ban: [AI-confirmed ban, no regex match]	4
+sogexia	requires ID verification: [AI-confirmed ID requirement] customer account, if you can't create an account u	1

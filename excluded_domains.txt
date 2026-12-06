@@ -88,7 +88,6 @@
 *.asana.biz
 *.assurancewireless.com
 *.atairbnb.com
-*.atg.se
 *.atlastunnel.com
 *.atspotify.com
 *.attentia.be
@@ -981,7 +980,6 @@ api.airbnb.com
 api.aiven.io
 api.amazonalexa.com/*
 api.anthropic.com
-api.atg.se
 api.au.frontegg.com
 api.binance.com
 api.blablalines.com
@@ -2187,7 +2185,6 @@ hybrid-analysis.com
 hypermint.com
 hytale.com
 hytale.dev
-iam.atg.se
 ibconnect.internetbrands.com
 ibotta.com
 ic3.*.indriverapp.com
@@ -3500,7 +3497,6 @@ www.arkoselabs.com
 www.arlo.com
 www.assurancewireless.com
 www.astrogaming.com
-www.atg.se
 www.atlassian.com
 www.barracuda.com
 www.binance.com
