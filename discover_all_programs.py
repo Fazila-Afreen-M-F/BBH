@@ -1071,6 +1071,10 @@ def vet_intigriti_program(program, token, results):
     if domain_count == 0:
         results["excluded"].append((pid, "no in-scope domains (scope unknown/empty)", 0))
         return
+    max_bounty = (program.get("maxBounty") or {}).get("value")
+    if isinstance(max_bounty, (int, float)) and max_bounty > 0:
+        results["excluded"].append((pid, f"{name}: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)", domain_count))
+        return
     tool_rate = (roe.get("testingRequirements") or {}).get("automatedTooling")
     if not (isinstance(tool_rate, (int, float)) and tool_rate > 0):
         tool_rate = None
