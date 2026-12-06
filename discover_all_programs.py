@@ -1802,6 +1802,8 @@ def extract_root_domain(asset):
         return None
     asset = asset.lstrip("*.").replace("https://", "").replace("http://", "")
     asset = asset.split("/")[0].split(":")[0].lower()
+    if asset in ("apps.apple.com", "play.google.com", "itunes.apple.com"):
+        return None
     if "[" in asset and "]" in asset:
         asset = re.sub(r"\[.*?\]", "", asset)
     if "*" in asset:
