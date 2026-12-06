@@ -1481,6 +1481,9 @@ def vet_bugcrowd_program(program, results):
         results["excluded"].append((slug, f"not open (accessStatus={program.get('accessStatus')})", 0))
         return
     # BBP-only gate removed: VDP programs are also researched now, not just paid BBPs.
+    if program.get("rewardSummary"):
+        results["excluded"].append((slug, "requires ID verification (Bugcrowd bounty program)", 0))
+        return
     cl_data, err = fetch_json(
         f"https://bugcrowd.com/engagements/{slug}/changelog.json",
         {"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
