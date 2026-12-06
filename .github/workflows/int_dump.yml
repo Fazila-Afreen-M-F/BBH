@@ -1,0 +1,22 @@
+name: int-dump
+on: workflow_dispatch
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    env:
+      INTIGRITI_TOKEN: ${{ secrets.INTIGRITI_TOKEN }}
+    steps:
+      - name: Dump Intigriti list fields
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, collections
+          t = os.environ["INTIGRITI_TOKEN"]
+          r = urllib.request.Request("https://api.intigriti.com/external/researcher/v1/programs?limit=500",
+              headers={"Authorization": f"Bearer {t}", "Accept": "application/json"})
+          it = json.load(urllib.request.urlopen(r, timeout=40)).get("records", [])
+          print("total", len(it))
+          print("keys:", sorted(it[0].keys()))
+          for k in sorted(it[0].keys()):
+              if any(s in k.lower() for s in ("bount", "reward", "type", "kyc", "verif", "id", "status", "confidential")):
+                  print(k, collections.Counter(str(i.get(k))[:60] for i in it).most_common(6))
+          PY
