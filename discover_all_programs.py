@@ -1299,6 +1299,9 @@ def vet_yeswehack_program(program, results):
     if domain_count == 0:
         results["excluded"].append((slug, "no in-scope domains (scope unknown/empty)", 0))
         return
+    if program.get("bounty") is True:
+        results["excluded"].append((slug, "requires ID verification (YesWeHack bounty program)", domain_count))
+        return
     ev = evaluate_policy_conditions(rules, slug, MIN_RATE_LIMIT)
     if ev["hard_fail"]:
         results["excluded"].append((slug, " | ".join(ev["reasons"]), domain_count))
