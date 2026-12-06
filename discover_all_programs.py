@@ -1303,6 +1303,9 @@ def vet_yeswehack_program(program, results):
     if domain_count == 0:
         results["excluded"].append((slug, "no in-scope domains (scope unknown/empty)", 0))
         return
+    if program.get("bounty") is True:
+        results["excluded"].append((slug, "requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)", domain_count))
+        return
     ev = evaluate_policy_conditions(rules, slug, MIN_RATE_LIMIT)
     if ev["hard_fail"]:
         results["excluded"].append((slug, " | ".join(ev["reasons"]), domain_count))
@@ -1482,6 +1485,9 @@ def vet_bugcrowd_program(program, results):
         results["excluded"].append((slug, f"not open (accessStatus={program.get('accessStatus')})", 0))
         return
     # BBP-only gate removed: VDP programs are also researched now, not just paid BBPs.
+    if program.get("rewardSummary"):
+        results["excluded"].append((slug, "requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)", 0))
+        return
     cl_data, err = fetch_json(
         f"https://bugcrowd.com/engagements/{slug}/changelog.json",
         {"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
