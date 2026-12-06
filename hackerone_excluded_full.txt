@@ -1,101 +1,110 @@
-phabricator	safe harbor not confirmed: no safe-harbor language found in full policy text	0
-rails	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-django	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+security	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
+phabricator	no in-scope domains (scope unknown/empty)	0
+rails	no in-scope domains (scope unknown/empty)	0
+django	not open (submission_state=paused)	0
 cloudflare	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 mavenlink	not open (submission_state=paused)	0
-vimeo	automation ban: [Mistral-confirmed ban] be happy to take a look and might even consider it witho	23
+wordpress	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
+vimeo	automation ban: [AI-confirmed ban] be happy to take a look and might even consider it without it	19
 linkedin	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 priceline	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
-concretecms	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-slack	automation ban: [Mistral-confirmed ban, no regex match]	12
-tinder	automation ban: [Mistral-confirmed ban, no regex match]	6
-publitas	automation ban: [Mistral-confirmed ban, no regex match]	0
+concretecms	no in-scope domains (scope unknown/empty)	0
+spacexsi	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	21
+basecamp	automation ban: [AI-confirmed ban, no regex match]	5
+slack	automation ban: [AI-confirmed ban, no regex match]	12
+tinder	automation ban: [AI-confirmed ban, no regex match]	6
+publitas	not open (submission_state=paused)	0
 coinbase	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-att	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-khanacademy	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+automattic	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	20
+att	no in-scope domains (scope unknown/empty)	0
+khanacademy	no in-scope domains (scope unknown/empty)	0
 irccloud	not open (submission_state=paused)	8
 iandunn-projects	not open (submission_state=paused)	0
 stopthehacker	not open (submission_state=paused)	0
 urbandictionary	not open (submission_state=paused)	12
 gitlab	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
-expressionengine	not open (submission_state=paused)	0
+expressionengine	no in-scope domains (scope unknown/empty)	0
 digitalsellz	not open (submission_state=paused)	0
 wp-api	not open (submission_state=paused)	0
-cert	safe harbor not confirmed: no safe-harbor language found in full policy text	0
-greenhouse	automation ban: [Mistral-confirmed ban, no regex match]	9
+cert	no in-scope domains (scope unknown/empty)	0
+greenhouse	automation ban: [AI-confirmed ban, no regex match]	9
 uber	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-adobe	not open (submission_state=paused)	20
 wordpoints	not open (submission_state=paused)	0
 glasswire	not open (submission_state=paused)	0
-coinmate	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+coinmate	no in-scope domains (scope unknown/empty)	0
 algolia	not open (submission_state=paused)	4
 informatica	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-snapchat	automation ban: [Mistral-confirmed ban, no regex match]	31
-yelp	automation ban: [Mistral-confirmed ban, no regex match]	3
+snapchat	automation ban: [AI-confirmed ban, no regex match]	31
+yelp	automation ban: [AI-confirmed ban, no regex match]	3
+scopely	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 mobilevikings	not open (submission_state=paused)	0
 imgur	not open (submission_state=paused)	0
 ui	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	24
-airtable	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-bookingcom	automation ban: [Mistral-confirmed ban, no regex match]	45
+bookingcom	automation ban: [AI-confirmed ban, no regex match]	45
 airbnb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
-kayak	automation ban: [Mistral-confirmed ban, no regex match]	10
-moneybird	automation ban: [Mistral-confirmed ban, no regex match]	2
+kayak	automation ban: [AI-confirmed ban, no regex match]	10
+moneybird	automation ban: [AI-confirmed ban, no regex match]	2
 mapbox	not open (submission_state=paused)	3
-shopify	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	15
-ips	automation ban: [Mistral-confirmed ban, no regex match]	0
+shopify	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
+ips	no in-scope domains (scope unknown/empty)	0
 coursera	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 udemy	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 legalrobot	not open (submission_state=paused)	4
 grab	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
-goodrx	automation ban: [Mistral-confirmed ban, no regex match]	1
+goodrx	automation ban: [AI-confirmed ban, no regex match]	1
 nokogiri	not open (submission_state=paused)	0
-torproject	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+torproject	no in-scope domains (scope unknown/empty)	0
+paypal	automation ban: [AI-confirmed ban, no regex match]	31
+matomo	automation ban: [AI-confirmed ban, no regex match]	2
 badoo	not open (submission_state=paused)	0
-trellix	automation ban: [Mistral-confirmed ban, no regex match]	2
+trellix	automation ban: [AI-confirmed ban, no regex match]	2
 starbucks	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-ibm	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+spotify	automation ban: [AI-confirmed ban, no regex match]	14
+ibm	no in-scope domains (scope unknown/empty)	0
 rockstargames	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
 libsass	not open (submission_state=paused)	0
 clear	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
-revive_adserver	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+revive_adserver	no in-scope domains (scope unknown/empty)	0
 unikrn	not open (submission_state=paused)	25
-deriv	automation ban: [Mistral-confirmed ban, no regex match]	16
+deriv	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	16
 eternal	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	19
-wealthsimple	automation ban: [Mistral-confirmed ban, no regex match]	2
+wealthsimple	requires ID verification: [AI-confirmed ID requirement] tions Apply Due to our status as a financial techn	2
 kiwi-ki	not open (submission_state=paused)	3
 owncloud	not open (submission_state=paused)	0
-versioncake	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+versioncake	no in-scope domains (scope unknown/empty)	0
 homebargains	not open (submission_state=paused)	2
-quora	automation ban: [Mistral-confirmed ban, no regex match]	2
+quora	automation ban: [AI-confirmed ban, no regex match]	2
 codeigniter	not open (submission_state=paused)	1
-equifax	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	232
-bestbuy	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-goldmansachs	safe harbor not confirmed: no safe-harbor language found in full policy text	23
-msd	automation ban: [Mistral-confirmed ban, no regex match]	2
-fetlife	automation ban: [Mistral-confirmed ban, no regex match]	3
+equifax	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	231
+bestbuy	no in-scope domains (scope unknown/empty)	0
+goldmansachs	safe harbor not confirmed: no safe-harbor language found in full policy text	22
+msd	automation ban: [AI-confirmed ban, no regex match]	2
+fetlife	automation ban: [AI-confirmed ban, no regex match]	3
 bime	not open (submission_state=paused)	0
-gm	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-ruby	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-monero	safe harbor not confirmed: no safe-harbor language found in full policy text	0
-flipkart	automation ban: [Mistral-confirmed ban, no regex match]	8
-rubygems	automation ban: [Mistral-confirmed ban, no regex match]	2
+gm	no in-scope domains (scope unknown/empty)	0
+ruby	no in-scope domains (scope unknown/empty)	0
+monero	no in-scope domains (scope unknown/empty)	0
+hyatt	rate limit below 5/s (found: 1.6666666666666667)	54
+flipkart	automation ban: [AI-confirmed ban, no regex match]	8
+rubygems	automation ban: [AI-confirmed ban, no regex match]	2
 paragonie	not open (submission_state=paused)	0
 kiwicom	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 bitaccess	not open (submission_state=paused)	0
-mariadb	not open (submission_state=paused)	1
+mariadb	automation ban: [AI-confirmed ban, no regex match]	1
 mainwp	not open (submission_state=paused)	0
+phpbb	no in-scope domains (scope unknown/empty)	0
 dyson	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	61
 aspen	not open (submission_state=paused)	0
 duckduckgo	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 websummit	not open (submission_state=paused)	0
 helium	not open (submission_state=paused)	0
 drugs_com	not open (submission_state=paused)	3
-owox	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+owox	no in-scope domains (scope unknown/empty)	0
 fantasytote	not open (submission_state=paused)	0
 exness	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
 pushwoosh	not open (submission_state=paused)	0
-files	automation ban: [Mistral-confirmed ban, no regex match]	3
-nextcloud	automation ban: [Mistral-confirmed ban, no regex match]	24
+files	rate limit below 5/s (found: 2.0)	4
+nextcloud	automation ban: [AI-confirmed ban, no regex match]	24
 pyca	not open (submission_state=paused)	2
 line	not open (submission_state=paused)	6
 secnews	not open (submission_state=paused)	1
@@ -103,32 +112,34 @@ gocd	not open (submission_state=paused)	0
 hiro	not open (submission_state=paused)	0
 localizejs	not open (submission_state=paused)	4
 toyota	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	26
-portswigger	automation ban: [Mistral-confirmed ban, no regex match]	7
-plaid	automation ban: [Mistral-confirmed ban, no regex match]	7
+portswigger	rate limit below 5/s (found: 1.0)	7
+plaid	automation ban: [AI-confirmed ban, no regex match]	7
 cornershop	not open (submission_state=paused)	4
 shopify-scripts	not open (submission_state=paused)	0
-semrush	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
-deptofdefense	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+brave	not open (submission_state=paused)	0
+semrush	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
+deptofdefense	no in-scope domains (scope unknown/empty)	0
 xiaomi	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	43
-disclosure-assistance	safe harbor not confirmed: no safe-harbor language found in full policy text	0
+disclosure-assistance	no in-scope domains (scope unknown/empty)	0
 lyst	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-enjin	automation ban: [Mistral-confirmed ban, no regex match]	2
+enjin	automation ban: [AI-confirmed ban, no regex match]	3
 alvosec	not open (submission_state=paused)	5
-sony	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-nintendo	safe harbor not confirmed: no safe-harbor language found in full policy text	0
+sony	no in-scope domains (scope unknown/empty)	0
+nintendo	no in-scope domains (scope unknown/empty)	0
 mapsmarker_com_e_u	not open (submission_state=paused)	0
 nutanix	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
 discourse	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 rbkmoney	not open (submission_state=paused)	0
 oportun_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	44
 homebrew	not open (submission_state=paused)	0
-roblox	automation ban: [Mistral-confirmed ban, no regex match]	4
+weblate	not open (submission_state=paused)	1
+roblox	safe harbor not confirmed: no safe-harbor language found in full policy text	4
 rocket_chat	not open (submission_state=paused)	2
-autodesk	automation ban: [Mistral-confirmed ban, no regex match]	0
+autodesk	automation ban: [AI-confirmed ban, no regex match]	1
 teradici	not open (submission_state=paused)	0
 stellar	not open (submission_state=paused)	0
 parrot_sec	not open (submission_state=paused)	1
-bitwarden	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
+bitwarden	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
 omise	not open (submission_state=paused)	6
 wink_jq3al	not open (submission_state=paused)	0
 bumble	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	39
@@ -136,59 +147,69 @@ infogram	not open (submission_state=paused)	1
 yoti	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 wakatime	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 delight_im	not open (submission_state=paused)	6
-malwarebytes	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
+malwarebytes	not open (submission_state=paused)	10
 upserve	not open (submission_state=paused)	18
 hyperledger	not open (submission_state=paused)	0
 superhuman	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	15
 streak_com	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 kartpay	not open (submission_state=paused)	1
-netlify	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
+nodejs	no in-scope domains (scope unknown/empty)	0
 deconf_com	not open (submission_state=paused)	0
-elastic	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	33
+epicgames	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	69
+valve	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	16
+elastic	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	31
 fig	not open (submission_state=paused)	1
 smule	not open (submission_state=paused)	1
-bitmex	not open (submission_state=paused)	3
+bitmex	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 ed	not open (submission_state=paused)	3
 jamieweb	not open (submission_state=paused)	5
-flutteruki	automation ban: [Mistral-confirmed ban, no regex match]	39
+flutteruki	requires ID verification: [AI-implied ID requirement, no explicit language]	40
+databricks	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
 cosmos	not open (submission_state=paused)	0
+coalition	automation ban: [AI-confirmed ban, no regex match]	4
+affirm	requires ID verification: [AI-confirmed ID requirement] value, but please REMEMBER it for login) * Date of	1
+crowdstrike	automation ban: [AI-confirmed ban, no regex match]	17
+pingidentity	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
 passhash	not open (submission_state=paused)	0
 ycombinator	not open (submission_state=paused)	6
 ratelimited	not open (submission_state=paused)	0
-crypto	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
+crypto	requires ID verification: [AI-confirmed ID requirement] n access to our main product, the Crypto.com App, 	18
 liberapay	not open (submission_state=paused)	1
 pixiv	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
 arkadiyt-projects	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-s-pankki	automation ban: [Mistral-confirmed ban, no regex match]	6
+s-pankki	automation ban: [AI-confirmed ban, no regex match]	6
 hannob	not open (submission_state=paused)	0
-chaturbate	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
+chaturbate	automation ban: [AI-confirmed ban, no regex match]	9
 cfptime	not open (submission_state=paused)	1
-marriott	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	77
-nisc	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+marriott	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	57
+nisc	no in-scope domains (scope unknown/empty)	0
 chainlink	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 eslint	not open (submission_state=paused)	1
-remitly	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	68
+remitly	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	69
 logitech	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	58
 flickr	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-defectdojo	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-mercadolibre	automation ban: [Mistral-confirmed ban, no regex match]	64
-creditkarma	automation ban: [Mistral-confirmed ban, no regex match]	10
+defectdojo	no in-scope domains (scope unknown/empty)	0
+mercadolibre	automation ban: [AI-confirmed ban, no regex match]	66
+creditkarma	automation ban: [AI-confirmed ban, no regex match]	10
+urbancompany	automation ban: [AI-confirmed ban, no regex match]	2
+expediagroup_bbp	not open (submission_state=paused)	51
 sweatco_ltd	not open (submission_state=paused)	0
 insulet_corporation	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
-etoro_bbp	not open (submission_state=paused)	36
 fronthq	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+central-security-project	no in-scope domains (scope unknown/empty)	0
+instacart	automation ban: [AI-confirmed ban, no regex match]	7
 remitano	not open (submission_state=paused)	3
-curl	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+curl	no in-scope domains (scope unknown/empty)	0
 reddit	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
-ford	automation ban: [Mistral-confirmed ban, no regex match]	6
-capital-one	automation ban: [Mistral-confirmed ban] tems reside, (ii) data traffic is routed or (iii) the re	9
-filezilla	not open (submission_state=paused)	1
+ford	automation ban: [AI-confirmed ban, no regex match]	6
+capital-one	automation ban: [AI-confirmed ban] tems reside, (ii) data traffic is routed or (iii) the researc	9
+filezilla	not open (submission_state=paused)	0
 vlc_h1c	not open (submission_state=paused)	0
 putty_h1c	not open (submission_state=paused)	0
 filezilla_h1c	not open (submission_state=paused)	1
 apache_kafka_h1c	not open (submission_state=paused)	0
 ridewithvia	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-early_warning	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
+early_warning	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
 endless_group	not open (submission_state=paused)	2
 spell	not open (submission_state=paused)	1
 starling_bank	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
@@ -196,25 +217,27 @@ impresscms	not open (submission_state=paused)	0
 midpoint_h1c	not open (submission_state=paused)	1
 kubernetes	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 forescout_technologies	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	54
-dynatrace	automation ban: [Mistral-confirmed ban, no regex match]	5
-gocardless_bbp	automation ban: [Mistral-confirmed ban, no regex match]	15
+dynatrace	not open (submission_state=paused)	5
+gocardless_bbp	automation ban: [AI-confirmed ban, no regex match]	17
 raivo	not open (submission_state=paused)	0
 replyify	not open (submission_state=paused)	5
 mailtime_technology_inc	not open (submission_state=paused)	0
+worklytics	rate limit below 5/s (found: 1.0)	1
 amitree_inc	not open (submission_state=paused)	1
 lark_technologies	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	13
-solidus	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+solidus	no in-scope domains (scope unknown/empty)	0
 aodocs	not open (submission_state=paused)	1
-keybank	automation ban: [Mistral-confirmed ban, no regex match]	11
+keybank	automation ban: [AI-confirmed ban, no regex match]	11
 top_echelon_software	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 people_interactive	not open (submission_state=paused)	0
 nuri	not open (submission_state=paused)	6
 coinspot	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 panther_labs	not open (submission_state=paused)	3
-mtn_group	automation ban: [Mistral-confirmed ban, no regex match]	444
+mtn_group	automation ban: [AI-confirmed ban, no regex match]	447
+box_private	automation ban: [AI-confirmed ban, no regex match]	8
 investnext	not open (submission_state=paused)	4
 uphabit	not open (submission_state=paused)	2
-palo_alto_software	automation ban: [Mistral-confirmed ban, no regex match]	4
+palo_alto_software	automation ban: [AI-confirmed ban, no regex match]	4
 stripo	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 overloop	not open (submission_state=paused)	1
 jnj_mobile	not open (submission_state=paused)	0
@@ -224,9 +247,11 @@ thnks	no explicit automation permission (silent): [No automation ban found, but 
 mobisystems_ltd	not open (submission_state=paused)	0
 gmelius	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 companyhub	not open (submission_state=paused)	1
-lemlist	automation ban: [Mistral-confirmed ban] service. Only interact with accounts you own or with exp	5
-picsart	automation ban: [Mistral-confirmed ban, no regex match]	15
-truecaller	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
+exodus	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	15
+thomsonreuters-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+hcl_software	no in-scope domains (scope unknown/empty)	0
+lemlist	automation ban: [AI-confirmed ban] , Not Applicable or Spam are not disclosed. A duplicate may b	5
+picsart	automation ban: [AI-confirmed ban, no regex match]	15
 usps	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
 earny	not open (submission_state=paused)	3
 chorus_jg4l2	not open (submission_state=paused)	0
@@ -235,17 +260,18 @@ myndr	no explicit automation permission (silent): [No automation ban found, but 
 playstation	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	20
 rghost	not open (submission_state=paused)	1
 skale_network	not open (submission_state=paused)	0
-simple_poll	automation ban: [Mistral-confirmed ban, no regex match]	2
+simple_poll	automation ban: [AI-confirmed ban, no regex match]	2
 standard_notes	not open (submission_state=paused)	0
 hostinger	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
 aiven_ltd	not open (submission_state=paused)	5
-faraday_inc	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-r3	automation ban: [Mistral-confirmed ban, no regex match]	0
+td-bank	automation ban: [AI-confirmed ban, no regex match]	19
+faraday_inc	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
+r3	no in-scope domains (scope unknown/empty)	0
 btfs	not open (submission_state=paused)	0
 stagingdoteverydotorg	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 cirrusinsight	not open (submission_state=paused)	2
 gener8	not open (submission_state=paused)	1
-flexport_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+flexport_vdp	automation ban: [AI-confirmed ban, no regex match]	2
 cedars-sinai	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	39
 logsnitch	not open (submission_state=paused)	8
 shein	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
@@ -256,193 +282,208 @@ cognizant	no explicit automation permission (silent): [No automation ban found, 
 h1-ctf	not open (submission_state=paused)	1
 n45ht	not open (submission_state=paused)	1
 trycourier	not open (submission_state=paused)	5
-insightly	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
+insightly	not open (submission_state=paused)	9
 lichess	not open (submission_state=paused)	40
 vendasta	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	11
-figma	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+figma	automation ban: [AI-confirmed ban, no regex match]	2
 launchdarkly	not open (submission_state=paused)	5
 zebra_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	55
-blackrock	automation ban: [Mistral-confirmed ban] , and immediately contact BlackRock. This step protects 	2
+blackrock	automation ban: [AI-confirmed ban] , and immediately contact BlackRock. This step protects any p	2
 finra	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 polygon-technology	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 callsign	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-estee-lauder	automation ban: [Mistral-confirmed ban, no regex match]	471
+estee-lauder	not open (submission_state=paused)	471
 rebellion-defense	not open (submission_state=paused)	6
-aig	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	19
+aig	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
 dropcontact	not open (submission_state=paused)	1
-tiktok	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	24
-john-deere	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2000
-8x8-bounty	automation ban: [Mistral-confirmed ban, no regex match]	89
+tiktok	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
+john-deere	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2063
+8x8-bounty	automation ban: [AI-confirmed ban, no regex match]	91
 hudapp	not open (submission_state=paused)	5
-cbre	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8660
-freshworks	automation ban: [Mistral-confirmed ban] ing for a bug, please also keep in mind: Minimize the ma	6
+cbre	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8657
+freshworks	automation ban: [AI-confirmed ban] ing for a bug, please also keep in mind: Minimize the mayhem.	6
 ohiosecretaryofstate	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
-anywhererealestate	automation ban: [Mistral-confirmed ban] e basis. During submission please include a detailed sum	16
+anywhererealestate	automation ban: [AI-confirmed ban] e basis. During submission please include a detailed summary 	16
 trafficfactory	not open (submission_state=paused)	0
+xvideos	automation ban: [AI-confirmed ban, no regex match]	5
 gsa_vdp	not open (submission_state=paused)	420
-mars	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	112
+mars	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	113
 gsa_bbp	not open (submission_state=paused)	36
+csg-public	automation ban: [AI-confirmed ban, no regex match]	10
 grindr	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 emoney-advisor	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 gymshark	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 doppler	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-judgeme	automation ban: [Mistral-confirmed ban, no regex match]	7
+judgeme	automation ban: [AI-confirmed ban, no regex match]	6
 on	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-costco	automation ban: [Mistral-confirmed ban, no regex match]	12
-fiserv	automation ban: [Mistral-confirmed ban, no regex match]	9788
-pfizer	automation ban: [Mistral-confirmed ban, no regex match]	0
+stripe	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
+paystack-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
+costco	automation ban: [AI-confirmed ban, no regex match]	12
+fiserv	automation ban: [AI-confirmed ban, no regex match]	847
+pfizer	no in-scope domains (scope unknown/empty)	0
 hypr-corp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+payoneer	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
+who-covid-19-mobile-app	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+capital-one-bounty	no in-scope domains (scope unknown/empty)	0
 jetblue	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	16
 glovo	not open (submission_state=paused)	0
-global-payments	automation ban: [Mistral-confirmed ban, no regex match]	5
-dib-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	718
-mtb	automation ban: [Mistral-confirmed ban, no regex match]	4
-compass-bbp	automation ban: [Mistral-confirmed ban, no regex match]	1
+global-payments	not open (submission_state=paused)	9
+dib-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	733
+mtb	automation ban: [AI-confirmed ban, no regex match]	4
+compass-bbp	automation ban: [AI-confirmed ban, no regex match]	1
+trendyol	automation ban: [AI-confirmed ban, no regex match]	4
 fastify	not open (submission_state=paused)	0
 vodafone	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	66
 mcuboot	not open (submission_state=paused)	0
-beiersdorf	automation ban: [Mistral-confirmed ban, no regex match]	0
-playtika	automation ban: [Mistral-confirmed ban, no regex match]	17
+beiersdorf	no in-scope domains (scope unknown/empty)	0
+playtika	automation ban: [AI-confirmed ban, no regex match]	17
 smtp2go	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
+khealth	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
 upchieve	not open (submission_state=paused)	0
-nominet	automation ban: [Mistral-confirmed ban, no regex match]	3
-zurich-insurance	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	39
+nominet	automation ban: [AI-confirmed ban, no regex match]	3
+zurich-insurance	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	41
+latamairlines	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	71
 us-department-of-state	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
 whatnot	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 zooplus	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-krisp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
-tesco	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
+servicenow-disclosure	automation ban: [AI-confirmed ban, no regex match]	3
+tesco	automation ban: [AI-confirmed ban, no regex match]	14
 newegg	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-octopus-energy	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+semtech	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	35
+octopus-energy	no in-scope domains (scope unknown/empty)	0
 hy-vee	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-koho	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
+koho	requires ID verification: [AI-confirmed ID requirement] s a financial technology company, any customer or 	9
 fastly-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-tenable	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+tenable	no in-scope domains (scope unknown/empty)	0
 planet-labs	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 oanda	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-razorpay	automation ban: [Mistral-confirmed ban] ll outbound requests.) A header that includes your usern	6
+razorpay	automation ban: [AI-confirmed ban] ll outbound requests.) A header that includes your username: 	6
 ibb	not open (submission_state=paused)	1
-blend-labs	automation ban: [Mistral-confirmed ban, no regex match]	1
+caterpillar	no in-scope domains (scope unknown/empty)	0
+blend-labs	automation ban: [AI-confirmed ban, no regex match]	1
 apnic	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
 pagerduty	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-redis-vdp	automation ban: [Mistral-confirmed ban, no regex match]	6
-moonpay	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
+redis-vdp	automation ban: [AI-confirmed ban, no regex match]	6
+moonpay	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
 veeam	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-clarivate	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5027
-disney	automation ban: [Mistral-confirmed ban] rname> - Execute: id, hostname, pwd (though, technically	12
-divvy-homes	not open (submission_state=paused)	1
-palantir_public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-mondelez	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	341
-fresenius	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+godaddy-vdp	no in-scope domains (scope unknown/empty)	0
+clarivate	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5026
+inspectorio	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
+arc-bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
+disney	automation ban: [AI-confirmed ban] rname> - Execute: id, hostname, pwd (though, technically cat 	13
+divvy-homes	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
+palantir_public	no in-scope domains (scope unknown/empty)	0
+mondelez	not open (submission_state=paused)	367
+fresenius	no in-scope domains (scope unknown/empty)	0
 agoric	not open (submission_state=paused)	0
+hilton	rate limit below 5/s (found: 1.6666666666666667)	10
 moov	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 sidefx	not open (submission_state=paused)	1
-unitigroup	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	16
+corporatetools	automation ban: [AI-confirmed ban, no regex match]	97
+unitigroup	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	29
+mongodb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 sorare	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-ripio	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-alohi	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-deribit	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-metamask	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
+ripio	requires ID verification: [AI-confirmed ID requirement] emonstrating impact.** ⭐️ ### 💰 Payout Conditions 	10
+alohi	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
+fidelity	automation ban: [AI-confirmed ban, no regex match]	7
+deribit	requires ID verification: [AI-confirmed ID requirement] t environment. Our live environment (www.deribit.c	4
+prudential-financial	automation ban: [AI-confirmed ban, no regex match]	1
+metamask	not open (submission_state=paused)	5
 floqast	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 render	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 monarch_money	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-mpesa	not open (submission_state=paused)	6
 avalara	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
+daimler_truck	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	267
 resmed	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	61
-canada_goose_inc	automation ban: [Mistral-confirmed ban, no regex match]	3
+canada_goose_inc	automation ban: [AI-confirmed ban, no regex match]	3
 city_of_los_angeles_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-notion	automation ban: [Mistral-confirmed ban, no regex match]	2
+modern_treasury	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+notion	automation ban: [AI-confirmed ban, no regex match]	2
 wisdomtree	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 productboard	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 yuga_labs	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
+abercrombie_fitch_bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
+kkr_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	60
 abercrombie_fitch	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 abb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1062
-fifth_third_bank_vdp	automation ban: [Mistral-confirmed ban, no regex match]	68
+zabbix	not open (submission_state=paused)	0
+fifth_third_bank_vdp	automation ban: [AI-confirmed ban, no regex match]	68
 arkose_labs	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
 mergify	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 rei_bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-sheer_bbp	automation ban: [Mistral-confirmed ban, no regex match]	2
-frontegg	not open (submission_state=paused)	2
+rei_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
+sheer_bbp	not open (submission_state=paused)	2
 alsco	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-intuit_rdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-vodafone_oman	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-one_zero_vdp	not open (submission_state=paused)	1
-boozt	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-magic-eden	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-greenfly	not open (submission_state=paused)	2
-pornbox	automation ban: [Mistral-confirmed ban, no regex match]	4
-abn_amro_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	19
-superbet	automation ban: [Mistral-confirmed ban] ***Please limit the amount of requests to max 50/second*	23
-redox_bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-tron_dao	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
 mozilla	not open (submission_state=paused)	21
 fertitta_entertainment	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	21
-truist_financial	automation ban: [Mistral-confirmed ban] ms reside, (ii) data traffic is routed or (iii) the rese	14
+truist_financial	automation ban: [AI-confirmed ban] ms reside, (ii) data traffic is routed or (iii) the researche	14
+anker	no in-scope domains (scope unknown/empty)	0
 brightspeed	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-six-group	automation ban: [Mistral-confirmed ban, no regex match]	8
+six-group	automation ban: [AI-confirmed ban, no regex match]	8
 toolsforhumanity	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-alshaya	automation ban: [Mistral-confirmed ban] ibited. You must notify Alshaya immediately if you acces	161
-visa	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	168
+alshaya	automation ban: [AI-confirmed ban] ibited. You must notify Alshaya immediately if you access, mo	161
+visa	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	172
 oaknorth_bank	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 aven_response	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 bykea	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	13
-aon	automation ban: [Mistral-confirmed ban] name> * Execute: id, hostname, pwd (though, technically 	250
-inditex	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+aon	automation ban: [AI-confirmed ban] name> * Execute: id, hostname, pwd (though, technically cat a	250
+inditex	no in-scope domains (scope unknown/empty)	0
 trip_com	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
 anthropic	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-transunion	automation ban: [Mistral-confirmed ban] e an immediate family member of a person employed by Tra	141
-bybit_fintech	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
+transunion	automation ban: [AI-confirmed ban] e an immediate family member of a person employed by TransUni	151
+bybit_fintech	automation ban: [AI-confirmed ban, no regex match]	12
 vectra_ai_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
+3cx	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 aeromexico_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	13
 privy-bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-23andme_bbp	automation ban: [Mistral-confirmed ban, no regex match]	18
-temu	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-dailypay_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
+23andme_bbp	automation ban: [AI-confirmed ban, no regex match]	18
+temu	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 banco_bmg	not open (submission_state=paused)	3
 netflix	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
-wellhive	automation ban: [Mistral-confirmed ban] ny connected services, fall outside this policy and shou	4
+wellhive	automation ban: [AI-confirmed ban] ny connected services, fall outside this policy and should be	4
 corebridge_financial	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	20
-unico_idtech	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	13
+unico_idtech	automation ban: [AI-confirmed ban] cessary mass extraction may have their severity reduced and m	8
 interco_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	20
 chia_network	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-lowes	automation ban: [Mistral-confirmed ban, no regex match]	5
+lowes	automation ban: [AI-confirmed ban, no regex match]	5
 singlestore	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
 nimiq	not open (submission_state=paused)	0
 tomtom	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-ion	automation ban: [Mistral-confirmed ban, no regex match]	1443
-wallet_on_telegram	automation ban: [Mistral-confirmed ban, no regex match]	6
-klarna	not open (submission_state=paused)	4
-mintel	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	26
+ion	automation ban: [AI-confirmed ban, no regex match]	1444
+walt_io	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
+klarna	automation ban: [AI-confirmed ban, no regex match]	4
+agoda-public	automation ban: [AI-confirmed ban, no regex match]	3
+mintel	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
 hpe_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	203
-finnair_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-6sense-vdp	automation ban: [Mistral-confirmed ban, no regex match]	1
+finnair_vdp	automation ban: [AI-confirmed ban, no regex match]	26
+6sense-vdp	automation ban: [AI-confirmed ban, no regex match]	1
 peloton	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 lpl_financial-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-bumba_bbp	automation ban: [Mistral-confirmed ban, no regex match]	1
-circle-bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
-varonis	automation ban: [Mistral-confirmed ban, no regex match]	6
-aws_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-itau_unibanco	automation ban: [Mistral-confirmed ban, no regex match]	112
-liverpool_victoria	automation ban: [Mistral-confirmed ban, no regex match]	0
+bumba_bbp	requires ID verification: [AI-implied ID requirement, no explicit language]	1
+circle-bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
+varonis	automation ban: [AI-confirmed ban, no regex match]	6
+aws_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
+itau_unibanco	automation ban: [AI-confirmed ban, no regex match]	111
+liverpool_victoria	no in-scope domains (scope unknown/empty)	0
 starbucks_china	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 starbucks_japan	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 bill_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-supabase	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-nba-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	431
+supabase	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
+nba-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	458
 pepsico_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	169
 recreation_gov_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-qinetiq	automation ban: [Mistral-confirmed ban, no regex match]	15
-syfe_bbp	automation ban: [Mistral-confirmed ban, no regex match]	7
-verily_life_sciences	automation ban: [Mistral-confirmed ban, no regex match]	4
-adevinta_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
+qinetiq	automation ban: [AI-confirmed ban, no regex match]	15
+syfe_bbp	automation ban: [AI-confirmed ban, no regex match]	6
+verily_life_sciences	requires ID verification: [AI-implied ID requirement, no explicit language]	4
+adevinta_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	19
 hubspot	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
 oppo_bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	28
 kaseya	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	36
 penn_entertainment	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
+neon_bbp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 vf-corporation-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-1password	rate limit below 5/s (found: 0.75)	1
-bcny	automation ban: [Mistral-confirmed ban, no regex match]	4
-kraken-tech	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
+bcny	automation ban: [AI-confirmed ban, no regex match]	3
+kraken-tech	no in-scope domains (scope unknown/empty)	0
 hemi_labs_vdp	not open (submission_state=paused)	6
 alibaba_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	28
 northerntechhq	not open (submission_state=paused)	1
@@ -450,55 +491,27 @@ baird_vdp	no explicit automation permission (silent): [No automation ban found, 
 whoop_bug_bounty	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 hyland_software	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 hex	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-hotmartvdp	automation ban: [Mistral-confirmed ban] * No Data deletion / alter is allowed * Minimize the may	1
+hotmartvdp	automation ban: [AI-confirmed ban] * No Data deletion / alter is allowed * Minimize the mayhem. 	1
+coupang	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	57
 dust	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-ferrero	automation ban: [Mistral-confirmed ban, no regex match]	345
-msci	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-hexagon_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-experian	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-hertz	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-worldpay	automation ban: [Mistral-confirmed ban, no regex match]	3
-kong	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-citi_group	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-tbs-sct	automation ban: [Mistral-confirmed ban, no regex match]	20
+ferrero	automation ban: [AI-confirmed ban, no regex match]	416
+msci	no in-scope domains (scope unknown/empty)	0
+hexagon_vdp	no in-scope domains (scope unknown/empty)	0
+experian	no in-scope domains (scope unknown/empty)	0
+hertz	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
+worldpay	not open (submission_state=paused)	3
+citi_group	no in-scope domains (scope unknown/empty)	0
+tbs-sct	automation ban: [AI-confirmed ban, no regex match]	20
 tucows_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	11
-meesho_bbp	automation ban: [Mistral-confirmed ban] vacy violations, service disruptions, and any actions th	8
-braze_inc	automation ban: [Mistral-confirmed ban] e *bug-bounty-*.braze-dev.com hosts listed below — **all	1
-banco_plata	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-hack_the_box	automation ban: [Mistral-confirmed ban, no regex match]	9
-lovable-vdp	automation ban: [Mistral-confirmed ban, no regex match]	4
-netscaler_public_program	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-1win_com	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-vercel-open-source	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-regions_financial	automation ban: [Mistral-confirmed ban] oS/Spam) *Do NOT attack, in any way, our end users, or e	14
+meesho_bbp	automation ban: [AI-confirmed ban] vacy violations, service disruptions, and any actions that co	10
+braze_inc	automation ban: [AI-confirmed ban] * the hosts listed below in the in-scope section — **all othe	2
+banco_plata	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
+hack_the_box	automation ban: [AI-confirmed ban, no regex match]	11
+lovable-vdp	automation ban: [AI-confirmed ban, no regex match]	5
+netscaler_public_program	no in-scope domains (scope unknown/empty)	0
+vercel-open-source	not open (submission_state=paused)	0
+regions_financial	automation ban: [AI-confirmed ban] oS/Spam) *Do NOT attack, in any way, our end users, or engage	19
 british_airways_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 robinhood_markets	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	16
 robinhood	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
 bankunited	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
-docusign	safe harbor not confirmed: no safe-harbor language found in full policy text	0
-vueling_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-henkel_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	257
-mueller_water_products_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-doordash	automation ban: [Mistral-confirmed ban, no regex match]	1
-twilio	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	13
-bose_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-anduril_industries	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-mod_supply_chain_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	157
-cognition	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-luminor	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-tines_automation_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-taxwell-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-discover-vdp	automation ban: [Mistral-confirmed ban] tems reside, (ii) data traffic is routed or (iii) the re	2
-essity	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	449
-coupang_tw	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	45
-vanguard	automation ban: [Mistral-confirmed ban, no regex match]	0
-getyourguide_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
-clear_street_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-mcgrawhill	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
-phonepe_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-epicgames-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
-omnicell	automation ban: [Mistral-confirmed ban, no regex match]	3
-anthropic-cyber-jailbreak	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-wolt	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
-assa_abloy_americas	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	21
-vercel_sandbox	not open (submission_state=paused)	0
