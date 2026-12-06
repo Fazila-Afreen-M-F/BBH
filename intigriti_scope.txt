@@ -75,7 +75,6 @@ IN:account.magento.com
 IN:adayevrak.watsons.com.tr
 IN:adobeid-na1.services.adobe.com
 IN:albertarelm.com
-IN:all
 IN:api.drogas.lt
 IN:api.drogas.lv
 IN:api.dropbox.com
@@ -201,8 +200,6 @@ IN:foto.kruidvat.nl
 IN:fotoservice.kruidvat.be
 IN:fotoservice.kruidvat.nl
 IN:gc.watsons.com.tr
-IN:github.com/kilo-org/cloud (source code)
-IN:github.com/kilo-org/kilocode (source code)
 IN:healthclinics.superdrug.com
 IN:hellofax.com
 IN:hellosign.com
@@ -221,10 +218,7 @@ IN:ims-na1.adobelogin.com
 IN:innovation.superdrug.com
 IN:jeux-concours.marionnaud.fr
 IN:katalog.watsons.com.tr
-IN:kilo code cli
-IN:kilo code jetbrains extension
-IN:kilo code vs code extension
-IN:kilo.ai domain (with wildcard *.kilo.ai)
+IN:kilo.ai
 IN:larimercamping.com
 IN:learningmanagerstage4.adobe.com
 IN:licenses.wildlife.ca.gov

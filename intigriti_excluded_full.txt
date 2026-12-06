@@ -1,6 +1,6 @@
 0083a5bf-e54f-4f79-a972-12a795272c8b	Canada Post - Responsible Disclosure Program: rate limit below 5/s (found: 1)	6
 0083c917-80ac-4943-90b7-ee60dc1bdb17	VDP: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-025558a4-e74e-41eb-9bf6-a01dbe8e5a7a	The Coca-Cola Company Vulnerability Disclosure Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	149
+025558a4-e74e-41eb-9bf6-a01dbe8e5a7a	The Coca-Cola Company Vulnerability Disclosure Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	148
 03cf1a7b-fffb-491e-9161-6d967714a284	Enviso Ticketing: not open (status=Suspended)	0
 04aab402-3eb7-41b8-b146-b9344efc89ce	Capture Our Flag: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 053d0a3d-0513-4749-a16b-337ff49422ff	Ideals Bug Bounty Program: not open (status=Suspended)	0
@@ -8,7 +8,7 @@
 0acb1a74-c545-4941-ae57-7ca5fad9d449	no in-scope domains (scope unknown/empty)	0
 0b23aa6c-c421-408a-bf62-e2681b4f641b	BorgWarner Vulnerability Disclosure Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	11
 0b7bb6fd-9e64-435f-b944-ded6d6eec842	Atolls Vulnerability Disclosure Program (VDP): rate limit below 5/s (found: 2)	36
-0bcc2455-bd63-490b-b725-890a93a1c678	Fing Bug Bounty Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
+0bcc2455-bd63-490b-b725-890a93a1c678	Fing Bug Bounty Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 0bcf5043-a086-4bfe-9542-4dc58c575b41	Wireless Logic: not public (confidentialityLevel=Application)	0
 0caa10ae-b946-433c-9bdf-080a7588456d	House of HR: not open (status=Suspended)	0
 0d0034de-b53e-47b8-9a9d-41c302c49b5a	Torfs: rate limit below 5/s (found: 1)	6
@@ -27,14 +27,14 @@
 152bc833-04a4-40d2-bdaa-0b31f6161449	Social Deal: rate limit below 5/s (found: 2)	6
 18058413-5255-4f5c-a9db-c6ac027bb5d6	Soundtrack Technologies: not open (status=Suspended)	0
 196fa177-ac2d-41b0-91bb-07bc9db43b7a	SBB - Swiss Federal Railways: automation ban: [AI-confirmed ban, no regex match]	9
-1cf88d51-7927-4747-af33-204f6f1c161f	DHL Group Vulnerability Disclosure Program: rate limit below 5/s (found: 2)	5
+1cf88d51-7927-4747-af33-204f6f1c161f	DHL Group Vulnerability Disclosure Program: rate limit below 5/s (found: 2)	4
 1d157658-40d2-4472-89a3-b0cab2208220	Coveo VDP: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 1d422a3f-7d6c-47b7-8d65-6e118bb50e86	MijnJessa: not public (confidentialityLevel=Registered)	0
 1dcf052a-9cd7-4278-99d1-3c037efbf781	Donorbox Vulnerability Disclosure Project: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 1e10e481-e026-47e2-9b3d-105d21180113	Flywire Vulnerability Disclose Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	32
-1e325f65-37de-4094-9079-217e27cab00b	WP Engine VDP: rate limit below 5/s (found: 3)	13
-201f8ade-4d93-4d8b-b371-af5ed9d8b837	RIPE NCC: rate limit below 5/s (found: 2)	4
-23f5d877-7948-4740-830c-393e66753fc4	Monzo Public Bug Bounty Program: rate limit below 5/s (found: 2)	4
+1e325f65-37de-4094-9079-217e27cab00b	WP Engine VDP: rate limit below 5/s (found: 3)	11
+201f8ade-4d93-4d8b-b371-af5ed9d8b837	RIPE NCC: rate limit below 5/s (found: 2)	3
+23f5d877-7948-4740-830c-393e66753fc4	Monzo Public Bug Bounty Program: not open (status=Suspended)	0
 26bdf67c-72e8-44ed-a6bb-8d62a620d76e	My bpost app: not public (confidentialityLevel=Registered)	0
 28e0de63-e932-43cf-8a23-5ea24dabd48f	Uphold: not open (status=Suspended)	0
 2a8404d4-25b6-45f4-96b5-be2b2aea01d1	Nexuzhealth: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
@@ -54,7 +54,7 @@
 36b43674-b66e-44a8-a8ea-b30a115cb2a5	Coolblue: not public (confidentialityLevel=Registered)	0
 3d1d5732-13a0-4eef-9bd2-efd874a2f2ac	Uitgeverij Deviant Bug Bounty: not open (status=Suspended)	0
 3d6dfea5-b7f6-4bca-98a3-a1c6b8a4c7dd	no in-scope domains (scope unknown/empty)	0
-3e51fb18-7082-4ce5-85d0-2bd889b5ed4e	Visma Responsible Disclosure: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
+3e51fb18-7082-4ce5-85d0-2bd889b5ed4e	no in-scope domains (scope unknown/empty)	0
 3f6b3170-afd4-411c-84fc-24113a562ecf	KU Leuven Vulnerability Disclosure Program (VDP): no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 3f79ce72-f3f5-4ec4-9b4b-b8328d577e78	Qualified Responsible Disclosure Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 406fd572-83b2-49de-9200-594c484d5bb9	Het Parool: automation ban: [AI-confirmed ban, no regex match]	6
@@ -72,7 +72,7 @@
 4fdf596d-6335-4568-a501-13dbfeafe059	Posten Bring Responsible Disclosure: rate limit below 5/s (found: 3)	5
 5111e2de-2d04-4ec8-9f24-c0b76cbfd38e	Storebrand Responsible Disclosure: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	51
 523f9195-ff18-4855-8b31-406b2c87e609	Fluvius: rate limit below 5/s (found: 2)	3
-53a05c4a-0fc0-45a0-b158-a7562b313f79	1Password Bug Bounty Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
+53a05c4a-0fc0-45a0-b158-a7562b313f79	1Password Bug Bounty Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 540e04bb-ae56-49cd-8e05-311a08ba44f7	no in-scope domains (scope unknown/empty)	0
 5447fd42-afb9-4119-8ed7-65d25baee1df	Embark Studios: not public (confidentialityLevel=Registered)	0
 55345965-24a8-4891-b978-8e2ab4ddcc17	ADAC Bug Bounty Program: not open (status=Suspended)	0
@@ -95,13 +95,13 @@
 618a4498-8882-406f-bfe1-b44b9acd0146	University of Basel VDP: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 61e0e37c-19cc-4abe-af51-108a78bee995	BMW Group: rate limit below 5/s (found: 2)	6
 628aafa9-b3ef-4967-a783-2fe4803be088	Leapsome: not public (confidentialityLevel=Application)	0
-64990067-ee7f-45f0-8c75-34761f46a056	SolarWinds VDP: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
+64990067-ee7f-45f0-8c75-34761f46a056	no in-scope domains (scope unknown/empty)	0
 64f80113-969e-4c55-9649-8a044487941c	PDQ bug bounty program: automation ban: [AI-confirmed ban, no regex match]	4
 6558543a-236f-4e98-91a3-4536e39b9c1e	intigriti: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 67d5a491-4baa-4565-bdc9-962bcd5f5ddd	Humo: automation ban: [AI-confirmed ban, no regex match]	6
 68787d97-06f4-4f15-952d-473aeab05e5d	CARIAD VDP: private/invite-gated program, no API access	0
-694f3e58-f408-4a3f-8e2a-1b562650399a	Personio: rate limit below 5/s (found: 2)	14
-69a64cbf-305d-4f48-90e5-0b7377c67bac	Grafana Labs - Vulnerability Disclosure Program (VDP): no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
+694f3e58-f408-4a3f-8e2a-1b562650399a	Personio: rate limit below 5/s (found: 2)	12
+69a64cbf-305d-4f48-90e5-0b7377c67bac	no in-scope domains (scope unknown/empty)	0
 6beaf9ec-e307-4415-a93e-0e4262b5ee4b	12Build Bug Bounty Program: not public (confidentialityLevel=Application)	0
 6bec8ce6-1494-4bf7-89cc-416f7d584fd4	Probiller Bug Bounty Program: private/invite-gated program, no API access	0
 6c8455c8-66b7-4360-bc6d-45b854c6fa85	Posti Bug Bounty : not open (status=Suspended)	0
@@ -124,13 +124,13 @@
 7ecdd3d1-a794-4ceb-9518-f9a016dc26a6	no in-scope domains (scope unknown/empty)	0
 806f54d7-a85d-40bd-82cc-f09c1a500f28	DPG Media: automation ban: [AI-confirmed ban, no regex match]	2
 8148a041-c41d-4128-8c73-f4727002515e	Spacelift VDP: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-82be1e9b-f9ab-45e7-82fd-9ba65be37645	Tempo-Team : automation ban: [AI-confirmed ban, no regex match]	5
+82be1e9b-f9ab-45e7-82fd-9ba65be37645	Tempo-Team : automation ban: [AI-confirmed ban, no regex match]	4
 82c22bcc-73ae-4b33-bcb8-74a302fae028	Mediahuis Noord Domains: not public (confidentialityLevel=Registered)	0
 8a5bf4a3-3183-4e2a-aa5e-20f71efe7f4b	Water-Link VDP: automation ban: [AI-confirmed ban, no regex match]	3
 8ae2027e-eba1-4b17-a7f6-9da683b2f6c7	Salto Vulnerability Disclosure : rate limit below 5/s (found: 3)	30
 8bf1f259-cac9-4114-9b84-3b950897b1ec	De Morgen: automation ban: [AI-confirmed ban, no regex match]	4
 8f699f26-d069-48ea-941c-dfa02ab12f73	Toyota Motor Europe: not public (confidentialityLevel=Registered)	0
-8f6c92dc-1300-4f11-8284-29b6ed743378	Speakap Responsible Disclosure: automation ban: [AI-confirmed ban, no regex match]	3
+8f6c92dc-1300-4f11-8284-29b6ed743378	Speakap Responsible Disclosure: automation ban: [AI-confirmed ban, no regex match]	2
 910b3614-bdf4-4044-a585-6e1ddcc7f034	Colruyt Group: private/invite-gated program, no API access	0
 92431bf9-ab3e-4e69-9619-c59f8e5193b1	Voi Scooters: not open (status=Suspended)	0
 933f224e-fbd3-4f08-a4fb-5038c2fa1a6e	Axel Springer National Media & Tech: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	40
@@ -139,7 +139,7 @@
 981f8ca2-8ddd-48e8-b710-b6a00fba35cc	VTM GO: automation ban: [AI-confirmed ban, no regex match]	5
 9889b03a-9d1e-44fd-b635-af6e8bd72950	Liferay VDP: automation ban: [AI-confirmed ban, no regex match]	7
 990b3f09-de8f-44ed-9cd0-8d88abd0b1fc	Argenta: not open (status=Suspended)	0
-9a3f850e-4387-4434-98c7-dba2827b727b	Revolut VDP: rate limit below 5/s (found: 2)	1
+9a3f850e-4387-4434-98c7-dba2827b727b	no in-scope domains (scope unknown/empty)	0
 9acf0f0e-f1c5-4b69-8f21-88458eb60009	NxtPort VDP: rate limit below 5/s (found: 1)	3
 9b5d8125-aab2-4e21-95db-3ed543c003de	Dashlane Vulnerability Disclosure Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 9ef59fe8-d021-4d23-9521-0d7d01da03ee	PeopleCert VDP: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
@@ -153,6 +153,7 @@ a5158346-5add-4916-bd31-d8a5fe1e805f	Universitätsspital Zürich VDP: no explici
 a5bd8905-a802-41c7-b31d-03d5f521f876	Salto Home Solutions: not open (status=Suspended)	0
 a765798c-f66e-4839-8b65-6979993abd98	Bank J.Van Breda & C°: not open (status=Suspended)	0
 a78e0210-4de1-4ced-8895-48ac98c3166d	Housing Application (huisvestingsapp) Bug Bounty Program: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
+a80f638a-58a5-4f1c-a427-9d944cabd51a	no in-scope domains (scope unknown/empty)	0
 ac854a9a-0a69-427a-b25e-7292f98c36a2	Daytona Bug Bounty: not open (status=Suspended)	0
 acb142c1-ffeb-41c3-a9e7-1624054f42e4	Veriff Bug Bounty: not public (confidentialityLevel=Application)	0
 acb632b9-2605-47ec-9195-3ffb2f0fcae6	GULP: automation ban: [AI-confirmed ban, no regex match]	4
@@ -167,7 +168,7 @@ b2049472-b637-49c3-b9cc-077c676f093c	Randstad: automation ban: [AI-confirmed ban
 b31aef04-c63f-429f-b965-f92c94e5eec3	no in-scope domains (scope unknown/empty)	0
 b357ef46-e0bb-4cda-98fa-0836ae214223	MyDirtyHobby Bug Bounty Program: private/invite-gated program, no API access	0
 b43c8579-c85d-4aee-8d39-61fa4831409d	MLB Vulnerability Disclosure Program: not public (confidentialityLevel=Registered)	0
-b962ecba-799e-46b7-a33e-327212bc482e	Exact Vulnerability Disclosure Program: automation ban: [AI-confirmed ban] t reproduction steps\n* Include a clear attack scenario. How 	16
+b962ecba-799e-46b7-a33e-327212bc482e	Exact Vulnerability Disclosure Program: automation ban: [AI-confirmed ban] t reproduction steps\n* Include a clear attack scenario. How 	15
 b98261a6-2339-4325-b00b-008e24b28e88	Kiwa Vulnerability Disclosure Program: rate limit below 5/s (found: 2)	6
 baca9d50-2fd8-427f-bd56-e67f7f058573	BMC: automation ban: [AI-confirmed ban, no regex match]	1
 badcb3b0-34be-4bd1-9186-7678aa5b5d17	Allegro: not open (status=Suspended)	0
@@ -181,14 +182,14 @@ c12292a3-d997-406f-863b-42d223dcbae6	Proof.com VDP: no explicit automation permi
 c45fe6df-1e31-4701-8e75-e9f01919ea20	no in-scope domains (scope unknown/empty)	0
 c5a9bbd6-2139-4ec9-bdcc-8e2a5082fd7e	Venly: not open (status=Suspended)	0
 c7272420-0cef-4366-87d2-278c06591799	House of HR Vulnerability Disclosure Program: automation ban: [AI-confirmed ban, no regex match]	1
-c72bd9b7-72aa-43eb-854f-60cddc0effd7	Allekabels: not public (confidentialityLevel=Application)	0
+c72bd9b7-72aa-43eb-854f-60cddc0effd7	Allekabels: not open (status=Suspended)	0
 c7b0edf5-6702-4c91-923b-d36e4518c9f1	Lightspark Public Bug Bounty: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	13
 cefc1013-9927-4e4a-b306-e5d57f06d34a	eHealth Hub VZN KUL: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
 cf95261d-750a-4672-b42e-74825f0d421d	9altitudes - Vulnerability Disclosure Program: not open (status=Suspended)	0
 cfe97e43-8c31-482f-9930-637eaf68658c	Zimmo: not public (confidentialityLevel=Registered)	0
 d14eedce-607d-4233-995d-30dbc7de8f23	Delen Private Bank: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
 d3bee5a5-9107-4e71-8d94-ab5098f2005c	Dutch Lottery VDP: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
-d489d81f-6b42-4ef1-b7f8-f16d9b404621	Nexuzhealth VDP: rate limit below 5/s (found: 2)	1
+d489d81f-6b42-4ef1-b7f8-f16d9b404621	no in-scope domains (scope unknown/empty)	0
 d5c4e966-a80a-44f5-91c9-2bb9487b8762	EURid: no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
 d74a9b6a-0356-46e7-8346-2b9de8acc90e	Redcare Pharmacy Sites: not public (confidentialityLevel=Registered)	0
 d89a3560-be5c-406c-8a73-e4c72b0ca4c4	Yahoo Bug Bounty: not open (status=Suspended)	0
@@ -208,7 +209,7 @@ ecf9c610-36eb-47df-8b25-bb496aff8015	Nexuzhealth Web PACS: no explicit automatio
 ed04d1ef-1aa3-49dd-92f1-06f50f9756b9	TrueLayer: not open (status=Suspended)	0
 ee2612e7-e188-492f-9bb2-ba48651523de	Intergamma: rate limit below 5/s (found: 2)	25
 ee730db2-80a7-4e75-a2b2-c24c7309dca3	UpCloud Bug Bounty: not public (confidentialityLevel=Application)	0
-ef919950-9ced-48c3-b1f4-2379c43c8ec5	Wärtsilä Vulnerability Disclosure Program: automation ban: [AI-confirmed ban, no regex match]	2
+ef919950-9ced-48c3-b1f4-2379c43c8ec5	Wärtsilä Vulnerability Disclosure Program: automation ban: [AI-confirmed ban, no regex match]	1
 efa92aaa-d683-4cf9-8834-a03cf864cc80	Trouw: automation ban: [AI-confirmed ban, no regex match]	6
 efd8bd86-a986-4b4a-9eda-c9a6a1a6b540	CM.com: rate limit below 5/s (found: 2)	15
 f2a437ca-68cb-455c-81ba-3b8cd1b21cb2	Arbonia VDP program: rate limit below 5/s (found: 2)	8
