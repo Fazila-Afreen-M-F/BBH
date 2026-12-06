@@ -959,6 +959,10 @@
     "implied_id_required": false,
     "reason": "Policy only mentions using a HackerOne alias and header, no real-world identity verification is required."
   },
+  "096cc130c58963c9086546860884e4df2dd4a4898d7d93ca210fc6e9fceba29e": {
+    "implied_safe": true,
+    "reason": "Welcoming language and no hostile or threatening statements present"
+  },
   "09811000564ae18e741aba6146d9274d901901f4ca254cc643f80eaff14dac4b": {
     "is_ban": false,
     "reason": "The snippet does not mention automated tools or scanning; it discusses reward criteria and report quality."
@@ -1258,6 +1262,10 @@
   "0c6b4920cd55ca46f2d5954b7cdfdfda2f8fe9229b88a5c598a87b255a44bd00": {
     "implied_id_required": false,
     "reason": "The program only requires a HackerOne email alias and does not mandate proof of real-world identity."
+  },
+  "0c85e458079d0b823f350e6c58309f2293160e52d0b9a51967fcac828756709c": {
+    "is_ban": true,
+    "reason": "The policy explicitly tells testers to avoid using web application scanners, banning the act of automated scanning."
   },
   "0c945d9d011da602336dfce561ab4afbf9deca6eaa56c38d19e6ab04268b1d1e": {
     "is_allowed": false,
@@ -2979,6 +2987,10 @@
     "rate": null,
     "reason": "No numeric rate limit or explicit throttle for automated tools is mentioned."
   },
+  "1f6aef592465ca7d73341f7b2a6ee74365481b7befd199ef8aa89c0b8d3a9229": {
+    "is_ban": true,
+    "reason": "The snippet explicitly bans automated testing of services that generates significant traffic, restricting the act of using automated tools."
+  },
   "1f737149257416f9f0fb3c6ed1d5698cf55da8545c1c1e20072d9856bdfb7870": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using automated tools for testing."
@@ -3846,6 +3858,10 @@
   "27410f68d94e1539a53836315adc12186f5a818e50f98c6497500a2671c434a7": {
     "is_allowed": false,
     "reason": "No explicit statement granting permission to use automated tools"
+  },
+  "276af20df992ad8267f7d13a680e052f9ef6e41f3eafd4a088b3d5c1307232f0": {
+    "implied_safe": true,
+    "reason": "Welcoming language with no hostile or threatening statements"
   },
   "277edad99c11afcb9e490bb55d783b838d2d086bb614fdd694394adf235268bd": {
     "implied_id_required": false,
@@ -5823,6 +5839,10 @@
     "rate": null,
     "reason": "No numeric rate limit or scanning throttle is mentioned in the text."
   },
+  "3cfdad923d22883081708c0b30bcc8640dc63da1480cacf4701b7f7eff4c3c4e": {
+    "has_safe_harbor": false,
+    "reason": "The policy lists rules and rewards but does not explicitly promise legal protection or safe harbor for researchers."
+  },
   "3d17d20d4e0111c81f6e05f99416182af47b9c7fb335c1958539da5ac921c8ef": {
     "is_ban": false,
     "reason": "No personal identity verification (e.g. government ID, KYC) is required to participate or get paid."
@@ -6310,6 +6330,10 @@
   "416ee6da89a72c77f07d2a8a956e3a941ef512a0886f5643588e42648d236f64": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it only outlines report guidelines and excluded submission types."
+  },
+  "417c048e89a8480cca710685d08441816040a020a0c90ee414b84bff235a81e8": {
+    "implied_safe": false,
+    "reason": "Contains prohibitive language forbidding disclosure, indicating a non-welcoming stance"
   },
   "4189494c992878d51bd4a41d9f7b105a34c1a9e5a2d11dc81ed8bf69c2821575": {
     "is_ban": false,
@@ -14671,6 +14695,10 @@
     "is_ban": false,
     "reason": "The text does not require personal identity verification for participation or payment."
   },
+  "9687aef346139497e5bac75aa0f4755808122b57050acaed2d2cf7d91f95b45d": {
+    "is_ban": true,
+    "reason": "The policy explicitly tells testers to avoid using automated scanners, restricting the act of scanning."
+  },
   "968a29da5c9c52bf57c36b2c8e73dabacc43dfa77e76d081eded7c2cdf1c8790": {
     "is_out": false,
     "reason": "The domain 'jp.jbl.com' is implied to be in scope as no explicit out-of-scope statement excludes it."
@@ -14890,6 +14918,10 @@
   "988c7357c766139bee633ebb64b50c1c6fb7f13bb689fada1d83f22c23ebdab5": {
     "is_out": false,
     "reason": "fb-dev.doctolib.fr is explicitly listed as an in-scope domain."
+  },
+  "989097b36ae91e50cde876d3e75977fd7662c87425165c2810829fd5d90a04aa": {
+    "implied_safe": true,
+    "reason": "Welcoming language with no hostile or threatening statements"
   },
   "98948e9f860620c1c7627c89553fa7b6460a1164f50735839be856cc502ae668": {
     "is_ban": false,
@@ -23174,6 +23206,10 @@
   "f077152994a1616c95c3c811ac58b59e8c15faed04427323ad63d8228f32575f": {
     "has_safe_harbor": true,
     "reason": "The policy explicitly mentions 'Extend Safe Harbor for your vulnerability research'."
+  },
+  "f07e0e4392b9664620c9343b6b1b5a8a85d5b5307681578bbdef674154dc400e": {
+    "is_ban": true,
+    "reason": "The snippet explicitly bans automated testing of services that generates significant traffic, restricting the act of using automated tools."
   },
   "f07f18c6cbca1d1d2e7b7015036bb21f63f30c4173e0b6beaee312e8d3314659": {
     "is_ban": false,
