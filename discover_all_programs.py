@@ -2228,7 +2228,7 @@ def _ai_post(prompt, max_tokens):
     }
     acct = os.environ.get("CF_ACCOUNT_ID")
     token = os.environ.get("CF_API_TOKEN")
-    names = [n for n in ("GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3", "GROQ_API_KEY_4", "GROQ_API_KEY_5", "GROQ_API_KEY_6") if os.environ.get(n)]
+    names = [n for n in ("GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3", "GROQ_API_KEY_4", "GROQ_API_KEY_5", "GROQ_API_KEY_6", "GROQ_API_KEY_7", "GROQ_API_KEY_8", "GROQ_API_KEY_9", "GROQ_API_KEY_10") if os.environ.get(n)]
     ready = [n for n in names if time.time() >= _GROQ_KEY_SKIP.get(n, 0)]
     if not ready and not (acct and token):
         ready = names
