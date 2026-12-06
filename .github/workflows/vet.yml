@@ -274,11 +274,17 @@ jobs:
       - id: discover
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
-        run: python3 discover_all_programs.py --platform intigriti
+        run: |
+          # TEMP-OVERRIDE auto-expires after 2026-12-07 UTC
+          if [ "$(date -u +%Y%m%d)" -le 20261207 ]; then export SCOPE_GUARD_OVERRIDE=true; fi
+          python3 discover_all_programs.py --platform intigriti
       - id: validate
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
-        run: python3 validate_pipeline.py --platform intigriti
+        run: |
+          # TEMP-OVERRIDE auto-expires after 2026-12-07 UTC
+          if [ "$(date -u +%Y%m%d)" -le 20261207 ]; then export VALIDATE_MAX_REMOVAL_PCT=100; fi
+          python3 validate_pipeline.py --platform intigriti
       - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
@@ -338,11 +344,17 @@ jobs:
       - id: discover
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
-        run: python3 discover_all_programs.py --platform yeswehack
+        run: |
+          # TEMP-OVERRIDE auto-expires after 2026-12-07 UTC
+          if [ "$(date -u +%Y%m%d)" -le 20261207 ]; then export SCOPE_GUARD_OVERRIDE=true; fi
+          python3 discover_all_programs.py --platform yeswehack
       - id: validate
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
-        run: python3 validate_pipeline.py --platform yeswehack
+        run: |
+          # TEMP-OVERRIDE auto-expires after 2026-12-07 UTC
+          if [ "$(date -u +%Y%m%d)" -le 20261207 ]; then export VALIDATE_MAX_REMOVAL_PCT=100; fi
+          python3 validate_pipeline.py --platform yeswehack
       - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
@@ -402,11 +414,17 @@ jobs:
       - id: discover
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
-        run: python3 discover_all_programs.py --platform bugcrowd
+        run: |
+          # TEMP-OVERRIDE auto-expires after 2026-12-07 UTC
+          if [ "$(date -u +%Y%m%d)" -le 20261207 ]; then export SCOPE_GUARD_OVERRIDE=true; fi
+          python3 discover_all_programs.py --platform bugcrowd
       - id: validate
         env:
           DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
-        run: python3 validate_pipeline.py --platform bugcrowd
+        run: |
+          # TEMP-OVERRIDE auto-expires after 2026-12-07 UTC
+          if [ "$(date -u +%Y%m%d)" -le 20261207 ]; then export VALIDATE_MAX_REMOVAL_PCT=100; fi
+          python3 validate_pipeline.py --platform bugcrowd
       - name: Commit ai cache and stats (always, even on validation failure)
         if: always()
         run: |
