@@ -163,6 +163,39 @@ def check_skip_rate(csv_path="discovery_stats.csv", expected_run_id=None, only_p
     return ok, problems
 
 
+THIRD_PARTY_BRANDS = {
+    "apple": (), "google": ("alphabet",), "microsoft": ("msft", "azure"),
+    "amazon": ("aws",), "amazonaws": ("aws", "amazon"),
+    "cloudflare": (), "github": (), "facebook": ("meta",),
+}
+
+
+def check_third_party_roots(csv_path="domain_program_map.csv", only_platform=None):
+    """Fail if a well-known third-party root (app store link, hosted service)
+    is mapped to a program whose name does not contain that brand."""
+    import csv
+    import re
+    if not os.path.exists(csv_path):
+        return False, [f"{csv_path} does not exist - cannot check third-party roots, failing closed"]
+    problems = []
+    with open(csv_path) as f:
+        for row in csv.DictReader(f):
+            platform = (row.get("platform") or "").lower()
+            if only_platform is not None and platform != only_platform:
+                continue
+            dom = re.sub(r"^[a-z]+://", "", (row.get("domain") or "").strip().lower())
+            dom = dom.lstrip("*.").split("/")[0].split(":")[0]
+            labels = dom.split(".")[-3:]
+            kw = re.sub(r"[^a-z0-9]", "", (row.get("keyword") or "").lower())
+            for brand, aliases in THIRD_PARTY_BRANDS.items():
+                if brand in labels and brand not in kw and not any(a in kw for a in aliases) \
+                    and not (brand == "amazonaws" and len(dom.split(".")) > 3):
+                    problems.append(
+                        f"{platform}: root {dom!r} from program {row.get('keyword')!r} is a known "
+                        f"third-party site and the program name does not match (app store link or similar?)")
+    return (not problems), problems
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--platform", choices=["hackerone", "intigriti", "yeswehack", "bugcrowd", "hackenproof"], default=None,
@@ -192,6 +225,13 @@ def main():
     ok, problems = check_skip_rate(only_platform=args.platform)
     status = "OK" if ok else "FAIL"
     print(f"[{status}] discovery_stats.csv skip-rate check")
+    for p in problems:
+        print(f"    - {p}")
+    if not ok:
+        overall_ok = False
+    ok, problems = check_third_party_roots(only_platform=args.platform)
+    status = "OK" if ok else "FAIL"
+    print(f"[{status}] domain_program_map.csv third-party root check")
     for p in problems:
         print(f"    - {p}")
     if not ok:

@@ -995,6 +995,29 @@ def discover_intigriti(token):
     return items
 
 
+APP_STORE_HOSTS = ("apps.apple.com", "play.google.com", "itunes.apple.com")
+CODE_HOSTS = ("github.com", "gitlab.com", "bitbucket.org")
+
+
+def clean_asset_endpoint(e):
+    """Return a scannable host/URL from a free-form scope endpoint, or None.
+    Drops free text (no dot), app store links and code-hosting repo links."""
+    tok = (e or "").strip().lower().split()
+    if not tok:
+        return None
+    t = tok[0]
+    rest = re.sub(r"^[a-z]+://", "", t)
+    host = rest.lstrip("*.").split("/")[0].split(":")[0]
+    path = rest.partition("/")[2].strip("/")
+    if "." not in host:
+        return None
+    if host in APP_STORE_HOSTS:
+        return None
+    if host in CODE_HOSTS and path:
+        return None
+    return t
+
+
 def vet_intigriti_program(program, token, results):
     pid = program["id"]
     name = program.get("name", pid)
@@ -1028,7 +1051,9 @@ def vet_intigriti_program(program, token, results):
         endpoint = d.get("endpoint") or d.get("content")
         if not endpoint:
             continue
-        endpoint = endpoint.strip().lower()
+        endpoint = clean_asset_endpoint(endpoint)
+        if not endpoint:
+            continue
         if tier_id == 5:
             # tier.id 5 = genuinely out of scope (distinct from tier.value
             # "No Bounty", which is still a testable, in-scope asset that
