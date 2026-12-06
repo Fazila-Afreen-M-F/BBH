@@ -965,6 +965,9 @@ def vet_hackerone_program(handle, auth, results):
     if domain_count == 0:
         results["excluded"].append((handle, "no in-scope domains (scope unknown/empty)", 0))
         return
+    if a.get("offers_bounties") is True:
+        results["excluded"].append((handle, "requires ID verification (HackerOne platform requires identity verification to submit to bounty programs)", domain_count))
+        return
     ev = evaluate_policy_conditions(policy, handle, MIN_RATE_LIMIT, safe_harbor_override=sh_override)
     if ev["hard_fail"]:
         results["excluded"].append((handle, " | ".join(ev["reasons"]), domain_count))
