@@ -145,7 +145,6 @@
 *.canva.tech
 *.capital.com
 *.career.be
-*.carrentals.com
 *.cashstaging.app
 *.cbhq.net
 *.cceng.8x8.com
@@ -153,7 +152,6 @@
 *.central.arubanetworks.com
 *.certinia.com
 *.chalet.8x8.com
-*.cheaptickets.com
 *.cheaptickets.nl
 *.checkin.life
 *.chime.com
@@ -220,8 +218,10 @@
 *.dropmix.com
 *.duokan.com
 *.dyn.edpnet.net
+*.e2ro.com
 *.earlywarning.com
 *.easy.ac
+*.eero.com
 *.ein-herz-fuer-kinder.de
 *.ela.st
 *.elastic.co
@@ -268,11 +268,9 @@
 *.europolitan.se
 *.exodus.com
 *.exodus.io
-*.expediapartnercentral.com
 *.expressmedical.be
 *.fallguys.com
 *.fanbox.cc
-*.fanduel.com
 *.fareharbor.com
 *.fareharbor.engineering
 *.feednews.com
@@ -367,9 +365,6 @@
 *.imperva.com
 *.in2tel.ie
 *.incapsula.com
-*.indrive.com
-*.indriver.com
-*.indriverapp.com
 *.infra-prod.nsvcs.net
 *.inpli.se
 *.insight.io
@@ -398,14 +393,11 @@
 *.klaviyo-dev.com
 *.klaviyomsv.com
 *.klubcinema.fr
-*.krisp.ai
 *.kruidvat.be
 *.kruidvat.nl
 *.kruidvatkids.nl
 *.labs.8x8.com
 *.landmarkcinemas.com
-*.lastminute.co.nz
-*.lastminute.com.au
 *.latchapp.com
 *.latitudefinancial.co.nz
 *.latitudefinancial.com
@@ -478,7 +470,6 @@
 *.metronome.com
 *.mevo.com
 *.mgbcareconnect.org
-*.mgmt.fndlsb.net
 *.mgs.marriott.com
 *.mi.cn
 *.mi.com
@@ -593,7 +584,6 @@
 *.ppb.com
 *.ppbdev.com
 *.prd.aser.simplisafe.com
-*.prd.fndlsb.net
 *.prd.webapps.simplisafe.com
 *.preempt.com
 *.preemptsecurity.com
@@ -721,8 +711,6 @@
 *.stadtwien.onmicrosoft.com
 *.stag.tomorrowland.com
 *.stag.weareone.world
-*.staging-airtableblocks.com
-*.staging.airtable.com
 *.staging.cloud.8x8.com
 *.startpeople.be
 *.static.edpnet.net
@@ -731,6 +719,7 @@
 *.stream.telenor.se
 *.streamlabs.com
 *.streamlabscharity.com
+*.stripchat.com
 *.stripe.com
 *.stylebook.de
 *.superdrug.com
@@ -775,8 +764,6 @@
 *.trainpal.com,*.mytrainpal.com
 *.transferwise.com
 *.travelbook.de
-*.travelocity.ca
-*.travelocity.com
 *.travix.com
 *.travix.io
 *.trekpleister.nl
@@ -791,7 +778,6 @@
 *.tstaging.tools
 *.tumblr.com
 *.tv.telenor.se
-*.tvg.com
 *.twimg.com
 *.twinmotion.com
 *.twitter.biz
@@ -842,7 +828,6 @@
 *.vliegwinkel.nl
 *.voi.com
 *.voiscooters.com
-*.vrbo.com
 *.wali.com
 *.watsons.co.id
 *.watsons.co.th
@@ -876,7 +861,6 @@
 *.worldcoin.dev
 *.worldcoin.org
 *.worldfirst.com
-*.wotif.com
 *.x.ai
 *.x.com
 *.xiangkankeji.cn
@@ -913,7 +897,6 @@
 *education.backend-capital.com
 *ensemble*.yahoo.com
 *gateway-apc.marriott.com
-*inf.fndlsb.net
 *news.vinted.com
 *nsa-idr.cms.gov
 *old.vinted.com
@@ -930,12 +913,14 @@
 10x.redoxengine.com
 1w.cash
 1w.run
+1win-partners.com
 1win.com
+1win.io
+1wintoken.com
+1wtoken.com
 28degreescard.com.au
 3cxby.itcapital.io
 3rdparty-apis.coinmarketcap.com
-4njbets.com
-4njbets.us.betfair.com
 8x8.my.site.com
 a.klaviyo.com
 a4k.amazon.com
@@ -955,7 +940,6 @@ account-sprint.dynatracelabs.com
 account.adobe.com
 account.booking.com
 account.fr.cloud.gov
-account.krisp.ai
 account.magento.com
 account.post.ch
 account.t-mobile.com
@@ -1025,14 +1009,12 @@ alfred-uat-31.nonprod.syfe.com
 alfred.syfe.com
 alipayhk.com
 all-inclusive.marriott.com
-alternativa.film
 alumni-friends.monash.edu
 amazon.com/hz/mycd/*
 amd.digitalocean.com
 amp.reddit.com
 analytics-*.8x8.com
 analytics-admin.prosus.com
-analytics.krisp.ai
 analytics.neogov.com
 analytics.ninjakiwi.com
 analytics.prosus.com
@@ -1058,7 +1040,6 @@ api-next.flatmates.com.au
 api-prod.retailsso.com
 api-prod.thatconceptstore.com
 api-sandbox.gocardless.com
-api-staging.airtable.com
 api-uat-bugbounty.nonprod.syfe.com
 api-wallet.web3auth.io
 api.8x8.com
@@ -1129,7 +1110,6 @@ api.int.ibops.net
 api.justeat-int.com
 api.kiwi.ki
 api.klarna.com
-api.krisp.ai
 api.kruidvat.be
 api.kruidvat.nl
 api.larksuite.com
@@ -1177,7 +1157,6 @@ api.requirementyogi.com
 api.riskrecon.com
 api.riskrecon.eu
 api.robinhood.com
-api.ryadom.kz
 api.savers.co.uk
 api.sendgrid.com
 api.shop-apotheke.at
@@ -1264,7 +1243,6 @@ app.iciparisxl.be
 app.iciparisxl.lu
 app.iciparisxl.nl
 app.koho.ca
-app.krisp.ai
 app.kruidvat.be
 app.kruidvat.nl
 app.larksuite.com
@@ -1354,7 +1332,6 @@ atv.peoplecert.org
 auction-service.whatnot.com
 audience-builder.vistarmedia.com
 audiencelogos.blis.com
-auroratechaward.com
 aus5.mozilla.org
 auth-adm.ukrn.io
 auth-adx.op-mobile.opera.com
@@ -1459,7 +1436,6 @@ blockexplorer.electroneum.com
 blocklist.opera-api.com
 blofin.com
 blog.etsy.com
-blog.indrive.com
 blog.malwarebytes.com
 blog.playcanvas.com
 blog.remitly.com
@@ -1555,7 +1531,6 @@ cards.remitly.io
 carecredit.com.au
 careers.booking.com
 careers.etsy.com
-careers.indrive.com
 careers.intigriti.com
 careers.marriott.com
 careers.remitly.com
@@ -1564,7 +1539,6 @@ careers.thetradedesk.com
 careers.tiktok.com
 careers.truelayer.com
 careers.ui.com
-cargo.indrive.com
 cars.booking.com
 cart-front-api.tw.coupang.com
 cart.starbucks.co.jp
@@ -1719,7 +1693,6 @@ corp.badoo.com
 corporate.abercrombie.com
 cosmo.fdeb.live.use1a.on.epicgames.com
 courier-cf.*.aws.indriverapp.com
-couriers.indrive.com
 cpanel.hostinger.com
 cpp.marriott.com
 crash-reports.allizom.org
@@ -1787,10 +1760,8 @@ dealer.prod.ps.axelspringer.de/purchases/*
 dealflow.prosus.com
 dealflowapi.prosus.com
 debug.8x8.com
-debug.clairvoyance.indrive.tech
 deeplinks.geneva-staging.chat
 deeplinks.geneva-staging.com
-delivery-webview.indrive.com
 delta.app
 demo.adstruc.com
 demo.arkoselabs.com
@@ -1944,7 +1915,6 @@ experiences.booking.com
 explore-sit.uat.proptrack.com
 explore.redoxengine.com
 external-api.lime.bike
-external.indrive.dev
 external.logitech.com
 externalconnect.usaa.com
 extranet.marionnaud.ch
@@ -2009,6 +1979,7 @@ form.asana.com
 formative.eassessment.monash.edu
 forms.apps.monash.edu
 fortnite.com
+forum.1win.io
 forum.newrelic.com
 forum.playcanvas.com
 forum.sketchfab.com
@@ -2061,6 +2032,7 @@ go.digitalocean.com
 go.elementor.com
 go.geneva-staging.com
 go.intigriti.com
+go.stripchat.com
 go.welt.de
 gogogenius.stage.gogoair.cloud
 goldmansachsindices.com
@@ -2098,11 +2070,9 @@ healthclinics.superdrug.com
 healthmate.withings.com
 hellofax.com
 hellosign.com
-help-jp.krisp.ai
 help.aiven.io
 help.capital.com
 help.etsy.com
-help.krisp.ai
 help.lime.bike
 help.marriott.com
 help.netflix.com
@@ -2218,11 +2188,12 @@ http://www.sdgov.gogoair.com
 http://www.shopmarriott.com
 https://*.api.konghq.com
 https://*.belvilla.com
+https://*.blinkforhome.com/*
 https://*.chalet.8x8.com/ws/v1
 https://*.dancenter.dk
 https://*.floqast.engineering
 https://*.g6hospitality.com
-https://*.indriver.io
+https://*.immedia-semi.com/*
 https://*.khealth.com
 https://*.madecomfy.com.au
 https://*.metamask.io
@@ -2460,12 +2431,10 @@ inc-gw-cf.*.aws.indriverapp.com
 indeed.com
 index.truelayer.com
 indicative-pricing.taxi.booking.com
-indrive.com
 inference.do-ai.run
 infiniteathlete.ai
 influencers.tw.coupang.com
 info.truelayer.com
-ingest.clairvoyance.indrive.tech
 innersloth.kidswebservices.com
 innovation.superdrug.com
 insight2.tradepmr.com
@@ -2473,7 +2442,6 @@ institutional.coinbase.com
 insuritly.com
 intensedebate.com
 intercity-*.eu-east-1.indriverapp.com
-intercity.indrive.com
 interestfree.com.au
 internal-api-drive-stream.larksuite.com
 internal-api-lark-api.larksuite.com
@@ -2489,7 +2457,6 @@ investor.bullish.com
 investor.digitalocean.com
 investors.digitalocean.com
 investors.semrush.com
-invisionu.education
 ir.bookingholdings.com
 ir.clearme.com
 ir.digitalocean.com
@@ -2507,7 +2474,6 @@ jeux-concours.marionnaud.fr
 jira.logitech.com
 jira.requirementyogi.com
 job-svc-b.vistarmedia.com
-job.ryadom.kz
 jobs.kinepolis.com
 jobs.marriott.com
 jobs.mgm.mo
@@ -2544,7 +2510,6 @@ klaviyo.com
 knowledge.newrelic.com
 knox.beta.blendlabs.com
 konghq.com
-krisp.ai
 kronor.io
 kubernetes-csi.github.io
 kubernetes.io
@@ -2557,7 +2522,6 @@ l.kinepolis.com
 l.usaa.com
 lab.epam.com
 labs.data.gov
-landing.ryadom.kz
 lando.services.mozilla.com
 lapi.yellowblocks.me
 lark-frontier.byteoversea.com
@@ -2599,8 +2563,6 @@ ljc-test.tw.coupang.com
 ljc.tw.coupang.com
 localizestaging.com
 logilife.logitech.com
-login-4ngbets.us.betfair.com
-login-4njbets.us.betfair.com
 login-accpt.portofantwerpbruges.com
 login-api.truelayer[-sandbox].com
 login-test.portofantwerpbruges.com/
@@ -2708,7 +2670,6 @@ mcp.atlassian.com
 mcp.klaviyo.com
 mcp.opensea.io
 mcp.recordedfuture.com
-mcp.staging.airtable.com
 mcp.stripe.com
 mds.marriott.com
 mds.voiapp.io
@@ -2717,7 +2678,6 @@ media.drogas.lv
 media.iciparisxl.be
 media.iciparisxl.lu
 media.iciparisxl.nl
-media.indrive.com
 media.kruidvat.be
 media.kruidvat.nl
 media.marionnaud.at
@@ -2827,7 +2787,6 @@ moneybirdstorage.com
 monitor.mozilla.org
 moonpay.com
 move.monash.edu
-movie.indrive.com
 movieapi.kinepolis.megatix.be
 mpa.ekyc.backoffice.m-pesa.com
 mpa.ekyc.selfregister.m-pesa.com
@@ -2991,7 +2950,6 @@ outagehistory.logitech.com
 outlook.insightly.com
 owa.marriott.com
 ownit.se
-oymyakon.indriver.io
 p.grabtaxi.com
 p2p.walletbot.me
 p4-submit-service.embark.net
@@ -3124,6 +3082,7 @@ powerpak.com
 pprd.cybermalveillance.gouv.fr
 pr*.indriverapp.com
 pr-gw-cf.*.aws.indriverapp.com
+prd-ring-web-us.prd.rings.solutions
 premium.pixiv.net
 preprod1.grindr.com
 presence.geneva-staging.chat
@@ -3161,6 +3120,7 @@ proxy-production.lime.bike
 ps5.np.playstation.net
 psp.marriott.com
 psychobunny.me
+publicsafety.ring.com
 pubtools.private.8x8cloud.net
 push-d-gw.cloud.etoro.com
 push-d-hap.cloud.etoro.com
@@ -3254,7 +3214,6 @@ research.monash.edu
 researchmgt.monash.edu
 reservations.all-inclusive.marriott.com
 resolve.8x8.com
-resources.krisp.ai
 resume.com
 review.tw.coupang.com
 rewards.digitalocean.com
@@ -3277,7 +3236,6 @@ rs-open-api.tw.coupang.com
 rsm-cf.*.aws.indriverapp.com
 rt.playcanvas.com
 rubygems.org
-ryadom.kz
 s.usaa.com
 s1.utv.usaa.com
 s2.utv.usaa.com
@@ -3448,7 +3406,6 @@ sso.8x8.com
 sso.8x8pilot.com
 sso.mangerbouger.fr
 sso.marriott.com
-sso.ryadom.kz
 sso.shop-apotheke.com
 st*.indriverapp.com
 stadtwien-my.sharepoint.com
@@ -3456,7 +3413,6 @@ staff.monash
 stage.landmarkcinemas.com
 staging-login.vistarmedia.com
 staging-trafficking.vistarmedia.com
-staging.airtable.com
 staging.api.danalock.com
 staging.claytonapp.com
 staging.gearset.com
@@ -3552,10 +3508,10 @@ tableau.fareharbor.engineering
 takeaway.com
 tapi-demo.etoro.com
 tapi-real.etoro.com
+tax.audible.com
 taxi.booking.com
 taxify.eu
 taxis.booking.com
-teammate.indriver.io
 teams.krisp.ai
 technik.autobild.de
 technik.beta.autobild.de
@@ -3650,7 +3606,6 @@ unreal-agents.8x8pilot.com
 updates.forescout.com
 upld.krisp.ai
 urbandictionary.github.io
-url-checker.indrive.com
 us.cloud.com
 us.forescout.cloud
 us1.badoo.com
@@ -3695,7 +3650,6 @@ vlapi.usaa.com
 vm-gw-cf.*.aws.indriverapp.com
 voapi.8x8.com
 voi.com
-volans.tech
 vpe-us.underarmour.com
 vpn.mozilla.org
 vroid.com
@@ -3733,7 +3687,6 @@ web.geneva-staging.com
 web.grindr.com
 web.koho.ca
 web.np.playstation.com
-web.ryadom.kz
 web.snapchat.com
 web.truecaller.com
 web3.moonpay.com
@@ -3751,7 +3704,6 @@ webmail.optusnet.com.au
 webmail.usaa.com
 wechat.api.marriott.com
 welt.de
-wga.volans.tech
 whyisend.com
 wibi.wien.gv.at
 widget.rentalcars.com
@@ -3795,7 +3747,6 @@ ww2.requirementyogi.cloud
 www.*.gogoair.*.com
 www.1000-premiers-jours.fr
 www.20years.eurid.eu
-www.4njbets.com
 www.abritel.fr
 www.adsrvr.org
 www.aeroxr.com
@@ -3926,12 +3877,10 @@ www.dyson.tw
 www.dyson.vn
 www.dysoncanada.ca
 www.ebookers.com
-www.ebookers.fi
 www.epam.com
 www.etoro.com
 www.etsy.com
 www.eu.lululemon.com
-www.expedia-aarp.com
 www.expedia.com
 www.expediagroup.com
 www.expediataap.com
@@ -4184,7 +4133,6 @@ www.venturatvos.com
 www.verisign.com
 www.vivre-avec-la-chaleur.fr
 www.vodafone.om
-www.vrbo.com
 www.vwfs.co.in
 www.vwfs.co.za
 www.vwfs.com.ar
