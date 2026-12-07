@@ -1,7 +1,4 @@
 domain,platform,keyword
-apple.com,hackenproof,nicehash-mining-platform
-google.com,hackenproof,nicehash-mining-platform
-nicehash.com,hackenproof,nicehash-mining-platform
 appsecfa.tfaforms.net,hackerone,formassembly
 app.formassembly.com,hackerone,formassembly
 formassembly.com,hackerone,formassembly
@@ -209,3 +206,4 @@ licenses.wildlife.ca.gov,intigriti,e1d4acde-4edf-4a0c-906b-1db096f134a9
 app.fireflyreservations.com,intigriti,e1d4acde-4edf-4a0c-906b-1db096f134a9
 https://psapi-rest.reserveamerica.com/ps-api-rest-service/,intigriti,e1d4acde-4edf-4a0c-906b-1db096f134a9
 https://can-psapi-rest.reserveamerica.com/ps-api-rest-service/,intigriti,e1d4acde-4edf-4a0c-906b-1db096f134a9
+nicehash.com,hackenproof,nicehash-mining-platform
