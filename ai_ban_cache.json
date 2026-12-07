@@ -7195,6 +7195,10 @@
     "is_ban": false,
     "reason": "The text does not require researchers to submit personal identity documents or undergo identity verification."
   },
+  "4422ef31a5064e5ec5b7b6159bc091a9d1f921246f30693a2ea7ba1b436d7c01": {
+    "has_safe_harbor": true,
+    "reason": "The policy explicitly states it will not pursue civil action for good faith violations."
+  },
   "44334f3dd23a53b412dd766e8489caedfec9ab2caad3ad2d33f8ffb4de719680": {
     "rate": null,
     "reason": "no rate limit or scanning throttle is mentioned"
@@ -7546,6 +7550,10 @@
   "47a25af016835fa6fa5b6ea26685c3d6ad3a5b6bd329170db76ff9f4b0339d5f": {
     "has_safe_harbor": true,
     "reason": "The policy explicitly states that TWDC will not pursue claims against researchers who comply with the program's requirements."
+  },
+  "47abe165b11f81d14dd1fada2e98253f3cde6e3e564004a56e8b9bb07470a068": {
+    "is_ban": false,
+    "reason": "No explicit restriction on using automated scanning tools, only rate limit mentioned"
   },
   "47b0a95085ed1fdf7740339a8ff5dae76993a2bad5be3ba4ee608506eb20b40e": {
     "is_allowed": false,
@@ -10514,6 +10522,10 @@
   "64da3f66c94efa11ca4296edf2d61ef0df279c9bf1bf4a302c55651beb4ae91f": {
     "is_ban": false,
     "reason": "The text only mentions ID checks for in-factory hacking access, not general participation or payouts."
+  },
+  "64ebde36a0721b8fdc2f0604b1969b6083d81562385577a451e2a07f5b7c1ea8": {
+    "implied_id_required": false,
+    "reason": "The text only mentions program rules and safe harbour without requiring identity proof."
   },
   "64edb4fd5d3535921554d6f36cba106ee468a6e6d8ce09e43209b9b7691b69f9": {
     "has_safe_harbor": true,
@@ -19415,6 +19427,10 @@
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it focuses on scope, exclusions, and report handling."
   },
+  "b82008ca57855fa5329e5aedf2b6d68bfcca5aa4bdc0f77e3c206ec648027b84": {
+    "is_allowed": false,
+    "reason": "No explicit statement granting permission to use automated scanning tools"
+  },
   "b82238ff88f85cc2ea8e95cffc6e584b386e13c4dcb06347a060571b92289961": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using automatic scanners."
@@ -19638,6 +19654,10 @@
   "baa8e19d51fe9ba37a96c2e04db4ceabfc0568b139909963d98dc43d15335249": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners or tools."
+  },
+  "baa9d310b026518366a63c8313d0b39d646109ea6671d7dd2c8c0f6dd0e67573": {
+    "is_ban": false,
+    "reason": "No personal identity verification is required"
   },
   "baaeadfe36c6ef8f0d59f87c622a578878a0d45f43e8d6f55e8d92f2e5010d25": {
     "is_ban": true,
