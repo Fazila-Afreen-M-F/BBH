@@ -1,252 +1,296 @@
-hostgator-latam-bb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-nubank	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-launchdarkly-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-rapyd	automation ban: [Mistral-confirmed ban, no regex match]	10
-openai-safety	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-etoro-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-optus-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-moovit-mbb-og	automation ban: [Mistral-confirmed ban, no regex match]	0
-fireblocks-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-luno-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-blockchain-dot-com	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-magiclabs-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-chime	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	13
-klaviyo-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-okta	automation ban: [Mistral-confirmed ban] ion of Okta. Rules of Engagement Employees and relatives	4
-onetrust	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-snapnames	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-bitgo-mobileapps-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-ynab	automation ban: [Mistral-confirmed ban, no regex match]	3
-bitso-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-city-of-vienna-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
-verisign	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-justeattakeaway	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	21
-underarmour	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
-underarmour-corp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
-octopus-deploy	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-gearset-mbb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-viator	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
-tripadvisor-bb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	22
-chipotle-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-ultramobile-mobile-apps	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-myfitnesspal-mbb	automation ban: [Mistral-confirmed ban, no regex match]	1
-aurory-mbb-og2	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-ifood-og	automation ban: [Mistral-confirmed ban, no regex match]	18
-ultramobile-ecomm	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-immutable	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-thetradedesk-mbb	automation ban: [Mistral-confirmed ban, no regex match]	38
-motorolamobility-iot	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-mgmmacau-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
+planethosterinc	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bitso-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+vinted-uab-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+webdotcom	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+hostgator-latam-bb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+nubank	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+launchdarkly-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+matlab-online	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+rapyd	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+openai-safety	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+etoro-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+optus-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+moovit-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+fireblocks-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+blockchain-dot-com	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+magiclabs-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+chime	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+zendesk	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+klaviyo-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+okta	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+onetrust	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+snapnames	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bitgo-mobileapps-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+internetbrands-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ynab	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+city-of-vienna-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+verisign	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+justeattakeaway	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+underarmour	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+underarmour-corp	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+octopus-deploy	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+gearset-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+viator	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+tripadvisor-bb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+chipotle-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ultramobile-mobile-apps	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+myfitnesspal-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+aurory-mbb-og2	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ifood-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ultramobile-ecomm	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+immutable	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bolt-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+thetradedesk-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+motorolamobility-iot	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+mgmmacau-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
 codeorg	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-bitpanda-og-bb	automation ban: [Mistral-confirmed ban, no regex match]	4
-pnimedia-bb	automation ban: [Mistral-confirmed ban, no regex match]	0
-lime	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	15
-trm-labs-public-mbb	automation ban: [Mistral-confirmed ban, no regex match]	2
-axis-os-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-financialforce	automation ban: [Mistral-confirmed ban, no regex match]	2
-osl-mbb-og1	automation ban: [Mistral-confirmed ban, no regex match]	1
-northwestern-mutual-mbb-og	safe harbor not confirmed: no safe-harbor language found in full policy text	3
-glean-technologies-public	automation ban: [Mistral-confirmed ban, no regex match]	2
-sophos	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-recroom-og	automation ban: [Mistral-confirmed ban, no regex match]	0
-cms-bbpublic	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-tempusex-public-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-ibotta	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
-planethosterinc	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-ultramobile-retailer-portal	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-newrelic-mbb-og-public	automation ban: [Mistral-confirmed ban, no regex match]	10
-sap-private-invite	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-personalcapital	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-directly	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-seek-com	automation ban: [Mistral-confirmed ban] a job ad !! Denial of Service, Rate Limiting, and other 	0
-bitdefenderbox2	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-magic-apps	automation ban: [Mistral-confirmed ban, no regex match]	1
-craftcoders	automation ban: [Mistral-confirmed ban, no regex match]	0
-marvelutionbv	automation ban: [Mistral-confirmed ban, no regex match]	1
-kiteworks-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-navan	automation ban: [Mistral-confirmed ban, no regex match]	1
-skyscanner	automation ban: [Mistral-confirmed ban, no regex match]	1
-litew8	automation ban: [Mistral-confirmed ban, no regex match]	1
-raleyapps	automation ban: [Mistral-confirmed ban, no regex match]	1
-brokenbuild	automation ban: [Mistral-confirmed ban, no regex match]	1
-twentyminuten	automation ban: [Mistral-confirmed ban] lated submissions No aggressive automated scans as these	7
-originenergy-og1	automation ban: [Mistral-confirmed ban, no regex match]	21
-j-tricks	automation ban: [Mistral-confirmed ban, no regex match]	1
-gliffy	automation ban: [Mistral-confirmed ban, no regex match]	1
-soundcloud	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
-quizlet	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-flourish	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-releasemanagement	automation ban: [Mistral-confirmed ban, no regex match]	1
-plugin-people	automation ban: [Mistral-confirmed ban, no regex match]	1
-agile-pulse	automation ban: [Mistral-confirmed ban, no regex match]	1
-coindesk-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-backblaze	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-maffashion	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	11
-comcastvdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-simplisafe	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
-pinterest	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-linktree-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
-eazybi	automation ban: [Mistral-confirmed ban, no regex match]	2
-izymes	automation ban: [Mistral-confirmed ban, no regex match]	1
-bullish-exchange	automation ban: [Mistral-confirmed ban, no regex match]	2
-blofin-crypto-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-openai	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-secureflag-mbb-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-lululemon	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-projectbalm	automation ban: [Mistral-confirmed ban, no regex match]	1
-elements	automation ban: [Mistral-confirmed ban, no regex match]	1
-onward-software-solutions-inc	automation ban: [Mistral-confirmed ban, no regex match]	1
-sky-plc-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-afterpay	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-accxia-gmbh	automation ban: [Mistral-confirmed ban, no regex match]	1
-sky-plc-mbb-og1	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-programmer-hat-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-k15t	automation ban: [Mistral-confirmed ban, no regex match]	1
-moveworkforward	automation ban: [Mistral-confirmed ban, no regex match]	1
-entain-glf-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-quintoandar	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-majidalfuttaim-loyalty	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-devacrobats-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-metainfkft	automation ban: [Mistral-confirmed ban, no regex match]	1
-saasjet	automation ban: [Mistral-confirmed ban, no regex match]	1
-volkswagen-vwfs-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	20
-tyler-tech-data-insights	automation ban: [Mistral-confirmed ban, no regex match]	2
-vox	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-acorns	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-automationconsultants	automation ban: [Mistral-confirmed ban, no regex match]	1
-mastercard	automation ban: [Mistral-confirmed ban, no regex match]	13
-requirement-yogi	automation ban: [Mistral-confirmed ban, no regex match]	8
-epam-mbb-og	automation ban: [Mistral-confirmed ban, no regex match]	12
-volkswagen-og	automation ban: [Mistral-confirmed ban] to be created, please use your @bugcrowdninja.com email 	1
-canva	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-pixabay	automation ban: [Mistral-confirmed ban, no regex match]	1
-mobilitystream	automation ban: [Mistral-confirmed ban, no regex match]	1
-indeed	automation ban: [Mistral-confirmed ban, no regex match]	4
-rea-mbb-og	automation ban: [Mistral-confirmed ban, no regex match]	26
-fivetran-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-hypixel-studios-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-xfinity-home	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-codefortynine	automation ban: [Mistral-confirmed ban, no regex match]	1
-square	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-cfr	rate limit below 5/s (found: 2.0)	0
-opsgenie	automation ban: [Mistral-confirmed ban, no regex match]	3
-neohrms	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
-appsvio	automation ban: [Mistral-confirmed ban, no regex match]	1
-devsamurai	automation ban: [Mistral-confirmed ban, no regex match]	1
-stiltsoft	automation ban: [Mistral-confirmed ban, no regex match]	1
-wise	requires ID verification: [Mistral-implied ID requirement, no explicit language]	6
-hpe-networking-product-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-coindesk-mobile-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-ost-consulting-market	automation ban: [Mistral-confirmed ban, no regex match]	2
-browserstack-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-tamedia	automation ban: [Mistral-confirmed ban, no regex match]	1
-deviniti	automation ban: [Mistral-confirmed ban, no regex match]	1
-thousandeyes-og	automation ban: [Mistral-confirmed ban, no regex match]	2
-fis	automation ban: [Mistral-confirmed ban, no regex match]	0
-brizoit	automation ban: [Mistral-confirmed ban, no regex match]	1
-usaa	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	47
-carrefour	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-skroutz	automation ban: [Mistral-confirmed ban, no regex match]	1
-colined	automation ban: [Mistral-confirmed ban, no regex match]	1
-inprowiser	automation ban: [Mistral-confirmed ban, no regex match]	1
-sky-plc-mbb-og2	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-stagil	automation ban: [Mistral-confirmed ban, no regex match]	1
-auth0-okta	automation ban: [Mistral-confirmed ban, no regex match]	15
-keepersecurity	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-bitdefender	automation ban: [Mistral-confirmed ban, no regex match]	3
-atlassian	automation ban: [Mistral-confirmed ban, no regex match]	14
-etsy	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-asana	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-recorded-future-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
-clickhouse	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-glassdoor-ogbb	automation ban: [Mistral-confirmed ban, no regex match]	1
-caelor-group-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-lightspeed-retail	automation ban: [Mistral-confirmed ban, no regex match]	4
-classdojo	automation ban: [Mistral-confirmed ban, no regex match]	14
-aiven-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-shipwire	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-orderlynetwork-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-orderlynetwork-mbb-og2	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-zola-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-comcast-mbb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-easyagile	automation ban: [Mistral-confirmed ban, no regex match]	1
-agilislt	automation ban: [Mistral-confirmed ban, no regex match]	1
-blockopensource	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-tidal-bugbounty	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-celix-solutions-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-balsamiq	automation ban: [Mistral-confirmed ban, no regex match]	1
-quirk-consulting	automation ban: [Mistral-confirmed ban, no regex match]	1
-refined2	automation ban: [Mistral-confirmed ban, no regex match]	2
-kaleido	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-ultramobile-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-imperva-mbb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-entain-public-mbb-og	automation ban: [Mistral-confirmed ban, no regex match]	7
-upwork	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-felix-health-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-wyze	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
-kantega	automation ban: [Mistral-confirmed ban, no regex match]	1
-moneytreekkog	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-irobot	automation ban: [Mistral-confirmed ban] rabilities. NOTE! [Please Read Fully Before Beginning Or	17
-bullish	automation ban: [Mistral-confirmed ban, no regex match]	2
-redmoon	automation ban: [Mistral-confirmed ban] ulnerability, report it immediately; do not attempt to v	1
-optimizely	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
-JaangaInc-mbb-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-seek	automation ban: [Mistral-confirmed ban] s Denial of Service, Rate Limiting, and other automated/	14
-opera	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	54
-radbee	automation ban: [Mistral-confirmed ban, no regex match]	1
-kohls	automation ban: [Mistral-confirmed ban] ith your own test account) Deserialization vulnerabiliti	1
-plusgrade-mbb-public	requires ID verification: [Mistral-implied ID requirement, no explicit language]	1
-pantheon	automation ban: [Mistral-confirmed ban, no regex match]	1
-latitude-financial-service-bugbounty	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	25
-nemetschek	automation ban: [Mistral-confirmed ban, no regex match]	1
-freedomofpress	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-resolutionde	automation ban: [Mistral-confirmed ban, no regex match]	1
-marketplaceexpert	automation ban: [Mistral-confirmed ban, no regex match]	1
-mallofemirates	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
-boja	automation ban: [Mistral-confirmed ban, no regex match]	1
-nextupai	automation ban: [Mistral-confirmed ban, no regex match]	0
-odesk	safe harbor not confirmed: no safe-harbor language found in full policy text	0
-hotdoc	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-dell-product	automation ban: [Mistral-confirmed ban, no regex match]	0
-rv-softwares	automation ban: [Mistral-confirmed ban, no regex match]	1
-toolsplus	automation ban: [Mistral-confirmed ban, no regex match]	1
-FindOut-infovis	automation ban: [Mistral-confirmed ban, no regex match]	1
-dutch-beginners-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-sykora-it-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-navarambh	automation ban: [Mistral-confirmed ban, no regex match]	1
-cashapp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	0
-fiftyfivedegrees	automation ban: [Mistral-confirmed ban, no regex match]	1
-we-weave	automation ban: [Mistral-confirmed ban, no regex match]	1
-appliger	automation ban: [Mistral-confirmed ban, no regex match]	1
-soldevelo	automation ban: [Mistral-confirmed ban, no regex match]	1
-codeclou	automation ban: [Mistral-confirmed ban, no regex match]	1
-consensus-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-jora	automation ban: [Mistral-confirmed ban, no regex match]	2
-prosus-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	10
+bitpanda-og-bb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+pnimedia-bb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+lime	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+trm-labs-public-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+lightspeed-retail	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+lightspeed-hospitality	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+axis-os-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+financialforce	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+osl-mbb-og1	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+northwestern-mutual-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+mattermost-mbb-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+glean-technologies-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+sophos	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+recroom-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+cms-bbpublic	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+tempusex-public-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ibotta	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ultramobile-retailer-portal	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+newrelic-mbb-og-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+sap-private-invite	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+nextupai	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+craftcoders	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+epicsumup	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+brokenbuild	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+raleyapps	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+nemetschek	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+saasjet	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+sky-plc-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+almarise-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+mallofemirates	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+carrefour	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+quirk-consulting	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+orderlynetwork-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+dell-product	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+akeles	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bullish-exchange	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+kohls	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+quizlet	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+mobilitystream	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+originenergy-og1	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+atlassianapps	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+simplisafe	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bytera-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+volkswagen-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+recorded-future-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+hypixel-studios-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+JaangaInc-mbb-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+binance	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+freedomofpress	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+hutgroup-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+CCData-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+opera	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+opensea	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+aiven-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+stagil	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bitgo-mbb-og-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+openai	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+fireblocks-mbb-og2	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+hpe-networking-product-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+blockopensource	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+radbee	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+acorns	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+latitude-financial-service-bugbounty	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+aelbox	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+coindesk-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+prosus-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+railsware	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+navarambh	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+projectbalm	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+dutch-beginners-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+releasemanagement	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+pexels	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+volkswagen-vwfs-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+automationconsultants	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+asana	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+skroutz	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+j-tricks	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+glassdoor-ogbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+vr-group-mbb-og1	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+upwork	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+flourish	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+kantega	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+FindOut-infovis	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+classdojo	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+indeed	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bitdefender	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+rea-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+neohrms	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+herocoders	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+codecentric	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+odesk	no in-scope domains (scope unknown/empty)	0
+opsgenie	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+entain-public-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+cappsule-sarl	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ost-consulting-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+codefortynine	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+amoeboids	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+kiteworks-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+orderlynetwork-mbb-og2	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+agiledoyens-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+etsy	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
 barracuda	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-bugcrowd	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-trello	automation ban: [Mistral-confirmed ban, no regex match]	4
-statuspage	automation ban: [Mistral-confirmed ban, no regex match]	2
-kucoin	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-smartchain-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-CCData-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-soteri	automation ban: [Mistral-confirmed ban, no regex match]	1
-bitgo-mbb-og-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-atlassianapps	automation ban: [Mistral-confirmed ban, no regex match]	2
-legacy-blockchain-mbb-og	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-opensea	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-pexels	automation ban: [Mistral-confirmed ban, no regex match]	1
-aelbox	automation ban: [Mistral-confirmed ban, no regex match]	1
-opus-guard-market	automation ban: [Mistral-confirmed ban, no regex match]	1
-unity	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-lightspeed-hospitality	automation ban: [Mistral-confirmed ban, no regex match]	3
-cloudinary	automation ban: [Mistral-confirmed ban, no regex match]	5
-tesla	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
-dell-com	automation ban: [Mistral-confirmed ban, no regex match]	1
-intercom	automation ban: [Mistral-confirmed ban, no regex match]	9
-cisconetworking	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
-binance	automation ban: [Mistral-confirmed ban, no regex match]	10
-arlo	automation ban: [Mistral-confirmed ban, no regex match]	5
-fireblocks-mbb-og2	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-elementor	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
-stonikbyte	automation ban: [Mistral-confirmed ban, no regex match]	1
+directly	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bitdefenderbox2	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+meetical	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+lululemon	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+devacrobats-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+tidal-bugbounty	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+fiftyfivedegrees	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+cfr	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+apps-plus2	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+irobot	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+revyz	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+navan	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+usaa	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+shinetech-software-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+statuspage	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+izymes	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+caelor-group-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+magic-apps	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+soldevelo	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+blofin-crypto-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+plusgrade-mbb-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+moneytreekkog	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+spacex	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bloompeak	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+plugin-people	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+imperva-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+boja	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+dell-com	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+unity	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+trello	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+auth0-okta	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+thefork-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+felix-health-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+stonikbyte	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+envision-ehf	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+comcast-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+afterpay	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+accxia-gmbh	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+easyagile	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+onward-software-solutions-inc	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+sky-plc-mbb-og2	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+personalcapital	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+vox	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+agilislt	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+square	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+appsvio	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+opus-guard-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+comcastvdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
+moveworkforward	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+cashapp	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+presago	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+devsamurai	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+zola-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+tamedia	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+wise	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+codeclou	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+toolsplus	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+catapultlabs	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+appliger	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bugcrowd	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+requirement-yogi	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+brizoit	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+kaleido	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+creativas	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+xopero-software-marketplace	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+epam-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+skyscanner	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+fis	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+keepersecurity	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+soundcloud	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+clickhouse	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+lively-apps	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+tesla	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+smartchain-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+k15t	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+nord-security-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+shipwire	no in-scope domains (scope unknown/empty)	0
+seek-com	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+refined2	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+ultramobile-public	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+elements	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+vectors-marketplace	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+gliffy	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+consensus-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+celix-solutions-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+we-weave	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+metainfkft	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+xfinity-home	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+unisys-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+rv-softwares	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+litew8	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+digitalrose	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+optimizely	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+kucoin	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+deviewstudios-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+lastpass	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+elementor	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+bullish	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+agile-pulse	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+marvelutionbv	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+vicosoft	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+fivetran-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+maffashion	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+quintoandar	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+soteri	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+browserstack-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+colined	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+avisi	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+jora	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+cvent-bb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+t-mobile	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+monash-mbb	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+balsamiq	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+tyler-tech-data-insights	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+atlassian	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+legacy-blockchain-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+octopus-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+pinterest	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+decadisag	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+coindesk-mobile-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+sky-plc-mbb-og1	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+sykora-it-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+entain-glf-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+inprowiser	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+excentia	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+secureflag-mbb-market	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+deviniti	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+marketplaceexpert	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+mastercard	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+pantheon	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+pixabay	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+redmoon	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+cloudinary	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+cisconetworking	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+majidalfuttaim-loyalty	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+intercom	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+savignano	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+seek	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+backblaze	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+eazybi	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+arlo	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+canva	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+thousandeyes-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+wyze	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+linktree-mbb-og	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+twentyminuten	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+stiltsoft	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0
+resolutionde	requires ID verification (Bugcrowd: ID verification required for bounty programs, VDPs exempt)	0

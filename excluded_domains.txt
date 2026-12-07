@@ -792,6 +792,7 @@
 *.tinderwebstaging.com
 *.tmall.com
 *.tomorrowland.com
+*.tools.thefork.tech
 *.toolsforhumanity.com
 *.tospotify.com
 *.trainpal.com,*.mytrainpal.com
@@ -998,6 +999,7 @@ accounts.evernote.com
 accounts.firefox.com
 accounts.hytale.com
 accounts.insightly.com
+accounts.lastpass.com
 accounts.logi.com
 accounts.opera.com
 accounts.pixiv.net
@@ -1024,6 +1026,7 @@ admin.8x8.com
 admin.atlassian.com
 admin.booking.com
 admin.fr.cloud.gov
+admin.lastpass.com
 admin.shopify.com
 admin.stage.vismaonline.com
 admin.wickr.com
@@ -1098,6 +1101,7 @@ api-sandbox.gocardless.com
 api-staging.airtable.com
 api-uat-bugbounty.nonprod.syfe.com
 api-wallet.web3auth.io
+api-ws.thefork.com
 api.8x8.com
 api.adm.cloud.com
 api.airbnb.com
@@ -1236,6 +1240,8 @@ api.superdrug.com
 api.syfe.com
 api.t-mobile.com
 api.taxjar.com
+api.thefork.com
+api.thefork.io
 api.theperfumeshop.com
 api.thetradedesk.com
 api.tidal.com
@@ -1427,6 +1433,7 @@ auth.digital.delen.be
 auth.digital.delen.lu
 auth.embark.net
 auth.immutable.com
+auth.lastpass.com
 auth.magic.link
 auth.moonpay.com
 auth.mtls.truelayer[-sandbox].com
@@ -1521,9 +1528,11 @@ blofin.com
 blog.cs.money
 blog.etsy.com
 blog.indrive.com
+blog.lastpass.com
 blog.malwarebytes.com
 blog.playcanvas.com
 blog.remitly.com
+blog.thefork.com
 blog.ui.com
 blog.unico.io
 blog.verisign.com
@@ -2693,6 +2702,7 @@ lando.services.mozilla.com
 lapi.yellowblocks.me
 lark-frontier.byteoversea.com
 larksuite.com
+lastpass.com
 latitudeinfinity.com.au
 launch.playcanvas.com
 launchdarkly.com
@@ -2788,6 +2798,7 @@ m.blablacar.ro
 m.blablacar.ru
 m.blablacar.tr
 m.reddit.com
+m.thefork.com
 m.tw.coupang.com
 m.ukrn.io
 magazine.kruidvat.be
@@ -2801,6 +2812,7 @@ manage-sandbox.gocardless.com
 manage.cic-bug-bounty.auth0app.com
 manage.grab.co
 manage.statuspage.io
+manager.thefork.com
 manager.trial.lsk.lightspeed.app
 mangerbouger.fr
 map.snapchat.com
@@ -3188,6 +3200,7 @@ paydirect.truelayer[-sandbox].com
 payer-details-sandbox.gocardless.com
 payment-connectors.vendhq.com
 payment.backend-capital.com
+payment.lafourchette.com
 payment.pixiv.net
 payment.shop-apotheke.com
 payment.truelayer[-sandbox].com
@@ -3486,6 +3499,7 @@ secure.neogov.com
 secure.netflix.com
 secure.newegg.ca
 secure.newegg.com
+secure.thefork.com
 secure.tumblr.com
 secure.unico.io
 securemail.usaa.com
@@ -3705,6 +3719,7 @@ support-portal.8x8.com
 support.anthropic.com
 support.atlassian.com
 support.cs.money
+support.lastpass.com
 support.logi.com
 support.malwarebytes.com
 support.mozilla.org
@@ -3954,6 +3969,7 @@ wga.volans.tech
 whyisend.com
 wibi.wien.gv.at
 widget.rentalcars.com
+widget.thefork.com
 wien.at
 wifi-in-store.iciparisxl.be
 wifi-in-store.iciparisxl.lu
@@ -4011,6 +4027,7 @@ www.amazon.com/photos/*
 www.analvids.com
 www.arkoselabs.com
 www.arlo.com
+www.arrowfilms.com
 www.assurancewireless.com
 www.astrogaming.com
 www.atg.se
@@ -4077,6 +4094,7 @@ www.counter-strike.net
 www.crateandbarrel.me
 www.crowdstrike.com
 www.crowdstrike.org
+www.cultbeauty.co.uk
 www.data.gov
 www.ddfcontent.com
 www.delen.bank
@@ -4129,6 +4147,7 @@ www.dyson.tw
 www.dyson.vn
 www.dysoncanada.ca
 www.ebookers.com
+www.enjoyselfish.com
 www.epam.com
 www.etoro.com
 www.etsy.com
@@ -4175,6 +4194,7 @@ www.iciparisxl.com
 www.iciparisxl.lu
 www.iciparisxl.nl
 www.ifood.com.br
+www.illamasqua.com
 www.internetbrands.com
 www.intigriti.com
 www.jaybirdsport.com
@@ -4200,6 +4220,7 @@ www.landmarkcinemas.com
 www.languagecert.org
 www.lastminute.co.nz
 www.lastminute.com.au
+www.lastpass.com
 www.leather.io
 www.legalrobot-test.com
 www.legalrobot.com
@@ -4213,6 +4234,7 @@ www.logitechclub.com
 www.logitechg.com
 www.logitechstore.com.br
 www.lookatme.com.ph
+www.lookfantastic.com
 www.loom.com
 www.lululemon.co.jp
 www.lululemon.co.kr
@@ -4227,6 +4249,7 @@ www.lululemon.me
 www.magicplanetmena.com
 www.malloftheemirates.com
 www.malwarebytes.com
+www.mankind.co.uk
 www.marionnaud.at
 www.marionnaud.ch
 www.marionnaud.cz
@@ -4240,6 +4263,7 @@ www.mastercard.ch
 www.mastercard.com.au
 www.mastercard.nl
 www.mastercard.us
+www.matalan.co.uk
 www.mdedge.com
 www.mediamarkt.at
 www.mediamarkt.be
@@ -4273,6 +4297,8 @@ www.monashprofessional.edu.au
 www.moneyback.com.hk
 www.mozilla.org
 www.mrjet.se
+www.myprotein.com
+www.myvitamins.com
 www.namejet.com
 www.netflix.com
 www.networksolutions.com
@@ -4315,6 +4341,7 @@ www.redcare.it
 www.redoxengine.com
 www.remitano.com
 www.remove.bg
+www.restaurant-information.com
 www.riskrecon.com
 www.ritzcarlton.com
 www.rockstargames.com
@@ -4351,6 +4378,7 @@ www.teamfortress.com
 www.temu.com
 www.tgoyemek.com
 www.thecurrent.com
+www.theforkmanager.com
 www.theperfumeshop.com
 www.thetradedesk.com
 www.thuisbezorgd.nl
