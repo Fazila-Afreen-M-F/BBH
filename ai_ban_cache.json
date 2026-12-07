@@ -12259,6 +12259,10 @@
     "implied_safe": true,
     "reason": "The program invites researchers and lacks any threatening or prohibitive language."
   },
+  "73e744761dfc021d1609c5bcfe651dd7863bb760edbd4262c2a6c81d9bc5dccc": {
+    "has_safe_harbor": false,
+    "reason": "The policy does not contain any explicit safe harbor or legal protection language"
+  },
   "73edde738f403b1a531bb1b9d7820bca89b8431935f584e6a222c1c08865a88c": {
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payout."
@@ -17134,6 +17138,10 @@
   "a092876c372c956f6342a86e14c79e2fb3f487244e258af9fd7589ae21abafb3": {
     "has_safe_harbor": false,
     "reason": "The text mentions 'Safe Harbor' protection loss but does not explicitly grant or define legal safe harbor."
+  },
+  "a0a3f471e589afcb76a161fa26e09dc7a65eb9717477290065f34b14bb8898e3": {
+    "implied_safe": true,
+    "reason": "Welcoming language and no hostile or threatening statements present"
   },
   "a0aa2b98fee666261c2427e27bbe2dda02d0ee82536de6e0104cd1f1e74a16f0": {
     "is_ban": false,
@@ -23514,6 +23522,10 @@
   "ddfeb52033f7b354b8647fa3a5dc5f6b12f3fc3765adfeeebcef132b6424571b": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it only discusses safe harbor and authorization."
+  },
+  "de06244ab1c4127b99293a3450450e69d9ee1ba3195092df3b45703db6269e8e": {
+    "is_ban": true,
+    "reason": "Directly prohibits the tester from using automated scanners"
   },
   "de0abebd30b06285cfbf248e57259e1415ae95d2cc97ac3ed9ee647d875c9218": {
     "rate": null,
