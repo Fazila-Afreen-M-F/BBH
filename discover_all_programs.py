@@ -1066,7 +1066,7 @@ def vet_intigriti_program(program, token, results):
         domains.append(endpoint)
     domain_count = len(domains)
     roe = data.get("rulesOfEngagement", {}).get("content", {})
-    roe_text = json.dumps(roe)
+    roe_text = roe.get("description") or ""
     sh_override = True if roe.get("safeHarbour") is True else None
     if domain_count == 0:
         results["excluded"].append((pid, "no in-scope domains (scope unknown/empty)", 0))
