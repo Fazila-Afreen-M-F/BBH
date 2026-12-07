@@ -8,7 +8,6 @@ allegion.com
 allegionengage.com
 amazonaws.com
 amazoncognito.com
-apple.com
 aspirafocus.com
 ausloc.com
 axasecurity.com
@@ -59,7 +58,6 @@ gainsboroughhardware.com.au
 getroman.com
 getsling.com
 gogoair.cloud
-google.com
 hellorory.com
 homeaway.com
 hotels.com
