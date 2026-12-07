@@ -1,0 +1,16 @@
+name: audit-h1
+on: workflow_dispatch
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install tldextract --break-system-packages
+      - env:
+          HACKERONE_TOKEN: ${{ secrets.HACKERONE_TOKEN }}
+          NO_EVAL: "1"
+        run: python3 audit_h1.py 2>&1 | tee /tmp/audit_summary.txt && cp /tmp/audit_summary.txt /tmp/audit/
+      - uses: actions/upload-artifact@v4
+        with: { name: audit-h1, path: /tmp/audit }
