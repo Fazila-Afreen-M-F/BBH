@@ -1,48 +1,50 @@
-programmes-de-primes-aux-bogues-du-gouvernement-du-quebec-cgcd	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-telenor-sweden-public-bug-bounty-program	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
-thuringer-aufbaubank-bug-bounty-program	automation ban: [AI-confirmed ban, no regex match]	2
-decathlon	safe harbor not confirmed: no safe-harbor language found in full policy text	21
-louis-vuitton-malletier-public-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	1
-grw-trading-fze-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	2
-vidaxl-services-open-bug-bounty-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	38
-sante-publique-france-bugbounty-public-program	automation ban: [AI-confirmed ban, no regex match]	8
-expressvpn-bug-bounty-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	25
-dana-bug-bounty-program	automation ban: [AI-confirmed ban] rivacy of our users. - Avoid tests that could cause degradati	2
-toom-baumarkt-gmbh-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	2
-infomaniak-bug-bounty-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	38
+programmes-de-primes-aux-bogues-du-gouvernement-du-quebec-cgcd	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
+telenor-sweden-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	18
+thuringer-aufbaubank-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
+decathlon	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	21
+louis-vuitton-malletier-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	1
+grw-trading-fze-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
+vidaxl-services-open-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
+sante-publique-france-bugbounty-public-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	8
+expressvpn-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	25
+dana-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
+toom-baumarkt-gmbh-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
+infomaniak-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
 govtech-vulnerability-disclosure-programme-policy	safe harbor not confirmed: no safe-harbor language found in full policy text	1
-vfs-global-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	27
-zecible-public-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	20
-boursobank-bug-bounty-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	4
-doctolib-public-bug-bounty-program	automation ban: [AI-confirmed ban, no regex match]	4
-harman-international-web-applications	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	67
-mediamarktsaturn-bug-bounty-program	automation ban: [AI-confirmed ban, no regex match]	11
-outscale	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
+vfs-global-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	27
+zecible-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	20
+boursobank-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
+doctolib-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
+harman-international-web-applications	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	67
+mediamarktsaturn-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	11
+outscale	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
 dojo	automation ban: [AI-confirmed ban, no regex match]	1
-cyberghost-bug-bounty-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	6
-otto-de-bug-bounty	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	7
-vincisa-public-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	17
-bug-bounty-program-blablacar	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	57
-ezviz-bug-bounty-program	automation ban: [AI-confirmed ban] of our users. - Avoid tests that could cause degradation or i	11
-onedoc-sa-bug-bounty-program	automation ban: [AI-confirmed ban, no regex match]	4
-pine-labs-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	20
-swiss-post	automation ban: [AI-confirmed ban, no regex match]	4
+cyberghost-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
+otto-de-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	7
+vincisa-public-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	17
+bug-bounty-program-blablacar	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	57
+ezviz-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	11
+onedoc-sa-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
+pine-labs-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	20
+swiss-post	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 kiteworks-public-bug-bounty-program-1	no in-scope domains (scope unknown/empty)	0
+datadome-bot-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
 swiss-post-evoting	no in-scope domains (scope unknown/empty)	0
-bookbeat	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	4
-private-internet-access-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	6
+atg-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
+bookbeat	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
+private-internet-access-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
 tencent-bug-bounty-program	no in-scope domains (scope unknown/empty)	0
-teamviewer-bounty-program	automation ban: [AI-confirmed ban, no regex match]	4
-moneybox-bug-bounty	safe harbor not confirmed: no safe-harbor language found in full policy text	3
-mon-espace-sante-mes	safe harbor not confirmed: no safe-harbor language found in full policy text	33
-dossier-medical-partage-program	safe harbor not confirmed: no safe-harbor language found in full policy text	10
-datadome-bug-bounty	automation ban: [AI-confirmed ban, no regex match]	8
-harman-international-public-bug-bounty	safe harbor not confirmed: no safe-harbor language found in full policy text	7
-swapcard	automation ban: [AI-confirmed ban, no regex match]	10
-paddle-com-public-bug-bounty-program	automation ban: [AI-confirmed ban, no regex match]	12
-ovh	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	3
-imou-public-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	6
-maya-public-bug-bounty-program	safe harbor not confirmed: no safe-harbor language found in full policy text	6
-ooredoo-qpsc-bug-bounty-program	automation ban: [AI-confirmed ban] e strictly forbidden. - Avoid tests that could cause degradat	2
-yes-we-hack	automation ban: [AI-confirmed ban, no regex match]	4
-sogexia	requires ID verification: [AI-confirmed ID requirement] customer account, if you can't create an account u	1
+teamviewer-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
+moneybox-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	3
+mon-espace-sante-mes	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	33
+dossier-medical-partage-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	10
+datadome-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	8
+harman-international-public-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	7
+swapcard	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	10
+paddle-com-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	12
+ovh	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	3
+imou-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
+maya-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
+ooredoo-qpsc-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
+yes-we-hack	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
+sogexia	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	1

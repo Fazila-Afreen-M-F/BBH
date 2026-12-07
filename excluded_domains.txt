@@ -119,6 +119,7 @@
 *.asana.biz
 *.assurancewireless.com
 *.atairbnb.com
+*.atg.se
 *.atlastunnel.com
 *.atspotify.com
 *.attentia.be
@@ -173,6 +174,7 @@
 *.canva.com
 *.canva.tech
 *.capital.com
+*.captcha-delivery.com
 *.career.be
 *.cashstaging.app
 *.cbhq.net
@@ -1088,6 +1090,7 @@ api-accpt.portofantwerpbruges.com
 api-eu.floqast.app
 api-gw-cf.*.aws.indriverapp.com
 api-gw-scf.sa.apse1.aws.indriverapp.com
+api-js.datadome.co
 api-next.flatmates.com.au
 api-prod.retailsso.com
 api-prod.thatconceptstore.com
@@ -1101,6 +1104,7 @@ api.airbnb.com
 api.aiven.io
 api.amazonalexa.com/*
 api.anthropic.com
+api.atg.se
 api.au.frontegg.com
 api.binance.com
 api.blablalines.com
@@ -1535,6 +1539,9 @@ booking.mjrtheatres.com
 bookingholdings-coe.com
 boomer2.ninjakiwi.com
 booth.pm
+bounty-fastly.datashield.co
+bounty-nginx.datashield.co
+bounty-nodejs.datashield.co
 bounty.cryptobox.com
 bpa2.marriott.com
 brand.digitalocean.com
@@ -2508,6 +2515,7 @@ hybrid-analysis.com
 hypermint.com
 hytale.com
 hytale.dev
+iam.atg.se
 ibconnect.internetbrands.com
 ibotta.com
 ic3-cf.euce1.indriverapp.com
@@ -2638,6 +2646,7 @@ join.marriott.com
 joinmarriottbonvoy.com
 joinrewards.marriott.com
 jp-api-staging.getmoneytree.com
+js.datadome.co
 js.klarna.com
 js.stripe.com
 juicer.lime.bike
@@ -4004,6 +4013,7 @@ www.arkoselabs.com
 www.arlo.com
 www.assurancewireless.com
 www.astrogaming.com
+www.atg.se
 www.atlassian.com
 www.barracuda.com
 www.binance.com
