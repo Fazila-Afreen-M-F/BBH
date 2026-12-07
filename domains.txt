@@ -11,7 +11,6 @@ amazoncognito.com
 apple.com
 arrowfilms.com
 aspirafocus.com
-atg.se
 ausloc.com
 axasecurity.com
 belvilla.com
@@ -27,7 +26,6 @@ c1nacloud.com
 ca.gov
 campitks.com
 campitks.gov
-captcha-delivery.com
 carrentals.com
 cheaptickets.com
 checkin.life
@@ -39,8 +37,6 @@ cultbeauty.co.uk
 cvs.com
 dailypay.com
 dancenter.dk
-datadome.co
-datashield.co
 delphidisplay.com
 dpfriday.com
 drakesoftware.com
