@@ -9,7 +9,6 @@ allegionengage.com
 amazonaws.com
 amazoncognito.com
 apple.com
-arrowfilms.com
 aspirafocus.com
 ausloc.com
 axasecurity.com
@@ -33,7 +32,6 @@ cisa.com
 cokeonena.com
 conaservices.com
 cruiseshipcenters.com
-cultbeauty.co.uk
 cvs.com
 dailypay.com
 dancenter.dk
@@ -43,7 +41,6 @@ drakesoftware.com
 ean.com
 ebookers.com
 ebookers.fi
-enjoyselfish.com
 estratex.com
 expedia-aarp.com
 expedia.com
@@ -69,7 +66,6 @@ hotels.com
 hotwire.com
 hotwirepartnercentral.com
 ibizdna.com
-illamasqua.com
 innov8.work
 interflex.com
 interflex.de
@@ -78,17 +74,12 @@ isonaspureaccesscloud.com
 jcpportraits.com
 kilo.ai
 krytonitelock.com
-lafourchette.com
 larimercamping.com
 lastminute.co.nz
 lastminute.com.au
-lastpass.com
 leisure-partners.net
 lifetouch.com
-lookfantastic.com
 madecomfy.com.au
-mankind.co.uk
-matalan.co.uk
 mendix.com
 mendixcloud.com
 modernfertility.com
@@ -96,8 +87,6 @@ motel6.com
 mrjet.se
 my-mobilekey.com
 myplenity.com
-myprotein.com
-myvitamins.com
 navient.com
 nestle.com
 nicehash.com
@@ -122,7 +111,6 @@ rallyforrestaurants.com
 rallyforrestaurants.org
 republicdoor.com
 reserveamerica.com
-restaurant-information.com
 ro.co
 ropharmacy.com
 saskatchewan.ca
@@ -149,10 +137,6 @@ taxact.com
 taxwell.com
 taxwell.org
 tfaforms.net
-thefork.com
-thefork.io
-thefork.tech
-theforkmanager.com
 timeseries.com
 timeseries.nl
 tinyprints.com
