@@ -1408,12 +1408,22 @@ def vet_hackenproof_program(program, results):
         d for s in scopes if not s.get("out_of_scope")
         for d in [extract_root_domain(s.get("target", ""))] if d
     ))
+    def _hp_host(t):
+        t = re.sub(r"^[a-z]+://", "", (t or "").strip().lower())
+        return t.split("/")[0].split(":")[0]
     out_domains = sorted(set(
-        d for s in scopes if s.get("out_of_scope")
-        for d in [extract_root_domain(s.get("target", ""))] if d
+        _hp_host(s.get("target", "")) for s in scopes if s.get("out_of_scope")
+        if extract_root_domain(s.get("target", "")) and _hp_host(s.get("target", ""))
     ))
-    if out_domains:
-        domains = sorted(set(domains) - set(out_domains))
+    in_hosts = set(
+        _hp_host(s.get("target", "")) for s in scopes if not s.get("out_of_scope")
+        if extract_root_domain(s.get("target", ""))
+    )
+    for _r in list(domains):
+        if _r in out_domains or ("*." + _r) in out_domains:
+            _sub = [h for h in in_hosts if h.lstrip("*.").endswith("." + _r)]
+            if not _sub:
+                domains.remove(_r)
     domain_count = len(domains)
     id_verification_override = data.get("kycRequired")
     rules = " ".join(filter(None, [
