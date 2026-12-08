@@ -304,7 +304,7 @@ def ai_check_implied_safe(text, program_name):
     if not text:
         return None
     cache_key = hashlib.sha256(("impliedsafe:v2:" + text[:8000]).encode()).hexdigest()
-    if cache_key in _AI_CACHE:
+    if cache_key in _AI_CACHE and _AI_CACHE[cache_key].get("implied_safe") is not False:
         cached = _AI_CACHE[cache_key]
         log_ai_call(program_name, text[:200], cached.get("implied_safe"), cached["reason"] + " [CACHED]", error=None)
         return cached.get("implied_safe")
@@ -324,7 +324,12 @@ def ai_check_implied_safe(text, program_name):
         "inviting language ('we welcome', 'responsible disclosure') - AND "
         "contain no hostile or threatening language ('do not test', 'we "
         "will pursue legal action', 'unauthorized access is a crime')? "
-        "Answer false ONLY if hostile or threatening language is present. "
+        "Answer false ONLY if the text threatens legal action or punishment against "
+        "researchers for good-faith TESTING itself, or says testing is forbidden. "
+        "These are NOT hostile, answer true: no public disclosure before a fix, "
+        "disqualification or legal action for extortion, threats, leaking reports or "
+        "breaking program rules, deleting test payloads, report-quality rules, "
+        "out-of-scope lists, account suspension for rule breaking. "
         "Answer true if the text is welcoming, or if it is too thin/vague "
         "to judge (unknown counts as true).\n\n"
         f"Text:\n{text[:8000]}"
