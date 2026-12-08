@@ -1,0 +1,17 @@
+name: int-dump
+on: workflow_dispatch
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - env:
+          T: ${{ secrets.INTIGRITI_TOKEN }}
+        run: |
+          mkdir -p /tmp/d
+          for id in $(grep -i "silent" intigriti_excluded_full.txt | cut -f1); do curl -s -H "Authorization: Bearer $T" -H "Accept: application/json" "https://api.intigriti.com/external/researcher/v1/programs/$id" -o /tmp/d/$id.json; sleep 2; done
+          ls /tmp/d | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: int-dump, path: /tmp/d }
