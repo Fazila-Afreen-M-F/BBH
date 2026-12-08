@@ -2570,6 +2570,9 @@ def check_automation_ban_two_layer(text, program_name):
     # Layer 1a: regex fast-path for explicit ban language, AI-confirmed
     # (AI filters out false positives like report-quality/submission
     # rules that mention "automated" but don't ban the act of scanning).
+    sup = re.search(r"unattended|unsupervised|(?:fully )?autonomous (?:testing|scanning|scanners?|tools?)|human (?:supervision|oversight)|supervised by a human", text or "", re.I)
+    if sup:
+        return "banned", f"[human supervision required] {sup[0]}"
     banned, ban_snippet = check_automation_ban(text)
     if banned:
         result = ai_check_ban(ban_snippet, program_name)
