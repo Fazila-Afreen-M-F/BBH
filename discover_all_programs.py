@@ -2299,7 +2299,8 @@ def _ai_post(prompt, max_tokens):
         raise (groq_error or e)
 
 def ai_check_ban(snippet, program_name):
-    cache_key = hashlib.sha256(("autoban:v2:" + snippet).encode()).hexdigest()
+    ver = "v3" if re.search(r"threads|concurren", snippet, re.I) else "v2"
+    cache_key = hashlib.sha256((f"autoban:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
         cached = _AI_CACHE[cache_key]
         log_ai_call(program_name, snippet, cached["is_ban"], cached["reason"] + " [CACHED]", error=None)
@@ -2352,6 +2353,9 @@ def ai_check_ban(snippet, program_name):
         "automation as part of the DoS sub-policy, not general scanning. A section "
         "header naming a specific narrow context (DoS, CSRF, account creation) scopes "
         "everything under it to that context only - it does not become a blanket ban.\n\n"
+        "NOT A BAN (false): 'Do not scan with tools that cause excessive load. If using "
+        "web application scanners, do not run them with the default 10 concurrent threads.' "
+        "(it says HOW to run scanners, so running them is not banned)\n\n"
         "Also answer false if the mention of automation is in an unrelated "
         "context (e.g. CSRF, DoS-only sub-policies, or automated account "
         "creation) rather than about testing/scanning tools.\n\n"
