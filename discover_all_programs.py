@@ -2433,6 +2433,8 @@ def ai_check_ban(snippet, program_name):
 def ai_check_automation_allowed(snippet, program_name):
     if re.search(r"unattended|unsupervised|(?:fully )?autonomous (?:testing|scanning|scanners?|tools?)|human (?:supervision|oversight)|supervised by a human", snippet, re.I):
         return False
+    if not re.search(r"scan|fuzz|ffuf|nuclei|burp|sqlmap|crawl|automated (?:tool|test|request|script)|requests? (?:per|a|/) |rate.?limit|threads?|tools? to support security research", snippet, re.I):
+        return False
     ver = "v2" if re.search(r"scan|automat|tooling|requests? (?:per|a) ", snippet, re.I) else "v1"
     cache_key = hashlib.sha256((f"autoallow:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
@@ -2473,6 +2475,13 @@ def ai_check_automation_allowed(snippet, program_name):
         "'specify lower threads when using command-line tools such as ffuf'; "
         "'be careful in running scanners'. Telling the tester HOW to run tools gently "
         "is permission to run them.\n"
+        "ALSO NOT ALLOWED (false): API keys, API docs, demo clients, or staging test "
+        "credentials offered to testers (e.g. 'generate API keys if you want to use tools "
+        "for testing automation', 'use 123456 instead of 2FA to simplify scripting'). "
+        "That is API access, not permission to run scanners against the systems. "
+        "RULE: if the snippet never says scan, scanner, scanning, fuzz, or automated "
+        "tools/testing/requests being run AGAINST the target, answer false, even when the "
+        "words 'tools' or 'automation' appear next to API keys, demos, 2FA, or staging.\n"
         "BUT false if automated testing must be supervised by a human, if unattended "
         "or autonomous testing is prohibited, or if scanners are banned.\n\n"
         f"Snippet:\n{snippet}"
