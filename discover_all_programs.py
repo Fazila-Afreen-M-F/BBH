@@ -949,6 +949,9 @@ def vet_hackerone_program(handle, auth, results):
         # fall back to whatever was embedded in the program-show response
         # rather than treating the whole program as unvettable.
         scope_attrs = [s.get("attributes", {}) for s in data.get("relationships", {}).get("structured_scopes", {}).get("data", [])]
+        if not scope_attrs:
+            results["skipped"].append((handle, f"scope fetch failed: {scope_err}", 0))
+            return
     for sa in scope_attrs:
         if sa.get("asset_type") not in ("URL", "WILDCARD"):
             continue
