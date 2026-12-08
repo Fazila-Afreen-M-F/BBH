@@ -2427,7 +2427,10 @@ def ai_check_ban(snippet, program_name):
     log_ai_call(program_name, snippet, None, None, error=str(last_err))
     return None
 def ai_check_automation_allowed(snippet, program_name):
-    cache_key = hashlib.sha256(("autoallow:v1:" + snippet).encode()).hexdigest()
+    if re.search(r"unattended|unsupervised|(?:fully )?autonomous (?:testing|scanning|scanners?|tools?)|human (?:supervision|oversight)|supervised by a human", snippet, re.I):
+        return False
+    ver = "v2" if re.search(r"scan|automat|tooling|requests? (?:per|a) ", snippet, re.I) else "v1"
+    cache_key = hashlib.sha256((f"autoallow:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
         cached = _AI_CACHE[cache_key]
         log_ai_call(program_name, snippet, cached["is_allowed"], cached["reason"] + " [CACHED]", error=None)
@@ -2458,6 +2461,11 @@ def ai_check_automation_allowed(snippet, program_name):
         "NOT ALLOWED (false): 'Please respect our rate limits.' (says nothing "
         "about whether automation itself is permitted)\n"
         "NOT ALLOWED (false): silence / no mention of automated tooling at all.\n\n"
+        "ALSO ALLOWED (true): a limit or condition placed specifically on running "
+        "scanners or automated tools implies they may be run, e.g. 'Limit scanning "
+        "to five requests per second' or 'be careful in running scanners'.\n"
+        "BUT false if automated testing must be supervised by a human, if unattended "
+        "or autonomous testing is prohibited, or if scanners are banned.\n\n"
         f"Snippet:\n{snippet}"
     )
     last_err = None
