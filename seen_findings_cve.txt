@@ -1,2 +1,10 @@
+[CVE-2022-23134] [http] [medium] https://opensearch.dev.reserveamerica.com/zabbix/setup.php
+[CVE-2023-5561] [http] [medium] https://ho.belvilla.com/?rest_route=/wp/v2/users&search=@ [route="?rest_route=/wp/v2/users&"]
+[CVE-2023-5561] [http] [medium] https://www.delphidisplay.com/?rest_route=/wp/v2/users&search=@ [route="?rest_route=/wp/v2/users&"]
 [CVE-2024-2473] [http] [medium] https://corporate.abercrombie.com/wp-admin/?action=postpass
 [CVE-2025-32101] [http] [critical] https://www.arrowfilms.com/cache_public/sh.phtml
+[CVE-2026-109367] [http] [medium] https://wordpress.ven.dev.reserveamerica.com/?s=nucleiaio3NAniclP02nGM0ZUdHXUkaF5b91%23custom_field-nuclei3NAniabZ6GRQqJ8m95BiYnTykkz
+[CVE-2026-109367] [http] [medium] https://wordpress.ven.qa.reserveamerica.com/?s=nucleiaio3NAniclP02nGM0ZUdHXUkaF5b91%23custom_field-nuclei3NAniabZ6GRQqJ8m95BiYnTykkz
+[CVE-2026-109618:version-eol-branch] [http] [critical] https://blog-cms.weddingz.in ["7.3.11"]
+[CVE-2026-109618:version-eol-branch] [http] [critical] https://ho.belvilla.com ["7.4.3"]
+[CVE-2026-81197] [http] [medium] https://dispatch-stage.homeaway.com/?p=9001000
