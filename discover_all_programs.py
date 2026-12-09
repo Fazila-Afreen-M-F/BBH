@@ -1903,6 +1903,9 @@ def rebuild_domains_txt(scope_paths, max_removal_pct=50):
             for line in f:
                 line = line.strip()
                 if line.startswith("IN:"):
+                    _e = re.sub(r"^[a-zA-Z]+://", "", line[3:].strip())
+                    if "/" in _e and _e.split("/", 1)[1].strip("/ ") != "":
+                        continue
                     root = extract_root_domain(line[3:])
                     if root:
                         new_roots.add(root)
