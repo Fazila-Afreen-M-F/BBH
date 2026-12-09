@@ -592,9 +592,9 @@ def check_id_verification_two_layer(text, program_name, id_verification_override
             return "review", f"[AI call failed — queued for retry] {snippet[:80]}", "explicit"
         if result:
             return True, f"[AI-confirmed ID requirement] {snippet[:80]}", "explicit"
-    else:
-        if not text:
-            return False, None, "none"
+    if not text:
+        return False, None, "none"
+    if True:
         any_review = False
         for chunk in _chunk_text(text)[:MAX_FULLTEXT_FALLBACK_CHUNKS]:
             result = ai_check_id_verification(chunk, program_name)
