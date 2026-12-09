@@ -1180,13 +1180,7 @@ def ai_check_out_of_scope_negation(entry_text, domain, program_name):
             reasonm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', content, re.DOTALL)
             reason = reasonm.group(1) if reasonm else content[:150]
             if not im:
-                log_ai_call(program_name, entry_text[:200], None, reason, error=None)
-                _AI_CACHE[cache_key] = {"is_out": None, "reason": reason}
-                _AI_CALLS_SINCE_SAVE += 1
-                if _AI_CALLS_SINCE_SAVE >= 50:
-                    save_ai_cache(_AI_CACHE)
-                    _AI_CALLS_SINCE_SAVE = 0
-                return None
+                raise ValueError("oos parse fail: " + content[:150])
             is_out = im.group(1).lower() == "true"
             log_ai_call(program_name, entry_text[:200], is_out, reason, error=None)
             _AI_CACHE[cache_key] = {"is_out": is_out, "reason": reason}
