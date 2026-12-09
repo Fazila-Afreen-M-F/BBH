@@ -406,7 +406,7 @@ def check_safe_harbor_two_layer(text, program_name):
         return "review", "[AI call failed on implied-safe check — queued for retry]", "implied"
     if implied:
         return True, "[AI-confirmed implied-safe: welcoming, no hostile language]", "implied"
-    return False, None, "none"
+    return False, "[AI implied-safe check: hostile or testing forbidden]", "none"
 
 
 def check_id_verification_required(text):
