@@ -2652,6 +2652,9 @@ def check_automation_ban_two_layer(text, program_name):
         if result:
             return "banned", "[AI-confirmed ban, no regex match]"
 
+    if any_review:
+        return "review", "[AI call failed on full-text ban check — queued for retry]"
+
     # Layer 2b: same full-text AI fallback for explicit ALLOW language.
     # Without this, allow detection only ever had the narrow regex gate above
     # (Layer 1b) with no full-text safety net - unlike ban, which gets this
