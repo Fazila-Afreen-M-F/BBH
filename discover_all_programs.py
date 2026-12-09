@@ -763,11 +763,11 @@ def check_rate_limit_two_layer(text, program_name):
         if result is not None:
             if lowest_rate is None or result < lowest_rate:
                 lowest_rate = result
-    if lowest_rate is not None:
+    if lowest_rate is not None and lowest_rate < MIN_RATE_LIMIT:
         return lowest_rate, None
     if any_error:
-        return None, "review"
-    return None, None
+        return lowest_rate, "review"
+    return lowest_rate, None
 def clean_html(text):
     return re.sub(r"<[^<]+?>", " ", text or "")
 
