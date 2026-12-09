@@ -2321,6 +2321,8 @@ def _ai_post(prompt, max_tokens):
 
 def ai_check_ban(snippet, program_name):
     ver = "v3" if re.search(r"threads|concurren", snippet, re.I) else "v2"
+    if re.search(r"intrusive|invasive|high-intensity|destructive|requests? per|configured accordingly", snippet, re.I):
+        ver = "v4"
     cache_key = hashlib.sha256((f"autoban:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
         cached = _AI_CACHE[cache_key]
@@ -2377,6 +2379,12 @@ def ai_check_ban(snippet, program_name):
         "NOT A BAN (false): 'Do not scan with tools that cause excessive load. If using "
         "web application scanners, do not run them with the default 10 concurrent threads.' "
         "(it says HOW to run scanners, so running them is not banned)\n\n"
+        "NOT A BAN (false): 'Avoid intrusive scanning, brute-force or denial-of-service' or "
+        "'no high-intensity invasive or destructive scanning tools'. These restrict only "
+        "the intrusive or high-load KIND of scanning. Ordinary scanning stays allowed, "
+        "so it is not a ban. 'Traffic limited to N requests per second, automated tools "
+        "configured accordingly' is a limit on scanning, not a ban. "
+        "True only when ALL scanners or automated tools are forbidden.\n\n"
         "Also answer false if the mention of automation is in an unrelated "
         "context (e.g. CSRF, DoS-only sub-policies, or automated account "
         "creation) rather than about testing/scanning tools.\n\n"
@@ -2454,9 +2462,11 @@ def ai_check_ban(snippet, program_name):
 def ai_check_automation_allowed(snippet, program_name):
     if re.search(r"unattended|unsupervised|(?:fully )?autonomous (?:testing|scanning|scanners?|tools?)|human (?:supervision|oversight)|supervised by a human", snippet, re.I):
         return False
-    if not re.search(r"scan|fuzz|ffuf|nuclei|burp|sqlmap|crawl|automated (?:tool|test|request|script)|requests? (?:per|a|/) |rate.?limit|threads?|tools? to support security research", snippet, re.I):
+    if not re.search(r"scan|fuzz|ffuf|nuclei|burp|sqlmap|crawl|automated (?:tool|test|request|script)|automation|requests? (?:per|a|/) |rate.?limit|threads?|tools? to support security research", snippet, re.I):
         return False
     ver = "v2" if re.search(r"scan|automat|tooling|requests? (?:per|a) ", snippet, re.I) else "v1"
+    if re.search(r"automation|threads|ffuf|gobuster|wfuzz|configured accordingly|welcome the use of tools", snippet, re.I):
+        ver = "v3"
     cache_key = hashlib.sha256((f"autoallow:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
         cached = _AI_CACHE[cache_key]
@@ -2488,6 +2498,9 @@ def ai_check_automation_allowed(snippet, program_name):
         "NOT ALLOWED (false): 'Please respect our rate limits.' (says nothing "
         "about whether automation itself is permitted)\n"
         "NOT ALLOWED (false): silence / no mention of automated tooling at all.\n\n"
+        "ALSO ALLOWED (true): 'You can perform lightweight automation' and 'Automated tools or "
+        "scanners should be configured to N requests per second' (a limit placed on running "
+        "tools implies they may be run).\n"
         "ALSO ALLOWED (true): a limit or condition placed specifically on running "
         "scanners or automated tools implies they may be run, e.g. 'Limit scanning "
         "to five requests per second' or 'be careful in running scanners'.\n"
