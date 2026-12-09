@@ -666,11 +666,13 @@ def ai_check_rate_limit(text, program_name):
             content = data["choices"][0]["message"]["content"].strip().strip("`")
             if content.startswith("json"):
                 content = content[4:].strip()
-            rm = re.search(r'"rate_limit"\s*:\s*(\d+(?:\.\d+)?|null)', content)
+            rm = re.search(r'"rate_limit"\s*:\s*"?(\d+(?:\.\d+)?|null)"?', content)
             um = re.search(r'"unit"\s*:\s*"?(second|minute|hour|day|null)"?', content, re.IGNORECASE)
             reasonm = re.search(r'"reason"\s*:\s*"(.*?)"\s*}', content, re.DOTALL)
             reason = reasonm.group(1) if reasonm else content[:150]
-            if not rm or rm.group(1) == "null":
+            if not rm:
+                raise ValueError("rate parse fail: " + content[:150])
+            if rm.group(1) == "null":
                 log_ai_call(program_name, text[:200], False, reason, error=None)
                 _AI_CACHE[cache_key] = {"rate": None, "reason": reason}
                 _AI_CALLS_SINCE_SAVE += 1
