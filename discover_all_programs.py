@@ -2315,10 +2315,31 @@ def _ai_post(prompt, max_tokens):
         print(f"[AI] Cloudflare failed ({e})", flush=True)
         raise (groq_error or e)
 
+_BAN_SOFT_LINE = re.compile(r"high[- ]volume|mass scan|significant (?:web )?traffic|large amount of (?:network )?traffic|impair|degrad|interrupt|excessive load|issues found|output from|reports? (?:from|generated)|without (?:a )?(?:poc|proof)|ssl/tls scan|narrow scope|per (?:second|minute)|req(?:uest)?s?/", re.I)
+_BAN_HARD_LINE = re.compile(r"scann|automat|fuzz|brute|crawl|tool", re.I)
+
+
+def _ban_filter(snippet):
+    """Keep only lines that mention automation and are not volume/impact limits or report-exclusion lines."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+", snippet)
+    kept = []
+    for i, x in enumerate(parts):
+        if _BAN_HARD_LINE.search(x) and not _BAN_SOFT_LINE.search(x):
+            ctx = " ".join(y for y in parts[max(0, i - 12):i] if re.search(r"do not|don't|don.t|must not|shall not|may not|as long as you|prohibit|forbid|not (?:allowed|permitted)|never|refrain|avoid", y, re.I))
+            kept.append((ctx + " " if ctx else "") + x)
+    return " ".join(kept)
+
+
 def ai_check_ban(snippet, program_name):
+    full = snippet
+    snippet = _ban_filter(full)
+    if not snippet.strip():
+        return False
     ver = "v3" if re.search(r"threads|concurren", snippet, re.I) else "v2"
     if re.search(r"intrusive|invasive|high-intensity|destructive|requests? per|configured accordingly", snippet, re.I):
         ver = "v4"
+    if re.search(r"high[- ]volume|mass scan|significant (?:web )?traffic|impair|degrade|narrow scope|issues found|output from|per second|per minute", snippet, re.I):
+        ver = "v8"
     cache_key = hashlib.sha256((f"autoban:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
         cached = _AI_CACHE[cache_key]
@@ -2381,6 +2402,7 @@ def ai_check_ban(snippet, program_name):
         "so it is not a ban. 'Traffic limited to N requests per second, automated tools "
         "configured accordingly' is a limit on scanning, not a ban. "
         "True only when ALL scanners or automated tools are forbidden.\n\n"
+        "Decide the verdict first, then the reason. If the snippet tells the tester not to use scanners or automated tools (for example 'Make use of any kind of automated scanning software' listed under prohibited actions, or 'Using scanners or automated tools' listed under things not to do), is_ban is true. Lists titled prohibited, not allowed, out of scope or do not describe forbidden actions.\n\n"
         "Also answer false if the mention of automation is in an unrelated "
         "context (e.g. CSRF, DoS-only sub-policies, or automated account "
         "creation) rather than about testing/scanning tools.\n\n"
