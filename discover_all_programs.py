@@ -781,7 +781,7 @@ def discover_hackerone(token):
         data, err = fetch_json(url, headers)
         if err:
             log(f"[H1] pagination fetch failed: {err}")
-            break
+            raise RuntimeError(f"H1 program list fetch failed after retries: {err}")
         skipped_private = 0
         for p in data.get("data", []):
             a = p["attributes"]
