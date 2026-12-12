@@ -186,7 +186,7 @@ jobs:
           > subs_passive.txt
           while IFS= read -r domain; do
             echo "Subfinder: $domain"
-            timeout -k 10 90 subfinder -d "$domain" \
+            timeout -k 10 300 subfinder -d "$domain" \
               -silent \
               -timeout 30 \
               -t 5 \
@@ -212,7 +212,7 @@ jobs:
           > subs_active_raw.txt
           while IFS= read -r domain; do
             echo "Bruteforcing: $domain"
-            timeout -k 10 600 dnsx -d "$domain" \
+            timeout -k 10 480 dnsx -d "$domain" \
               -w wordlist.txt \
               -silent \
               -resp \
