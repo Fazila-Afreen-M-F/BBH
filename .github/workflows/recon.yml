@@ -754,6 +754,10 @@ jobs:
       - name: Build combined.txt (new-first, deduped, post-filter)
         run: |
           touch live_hosts.txt new_live_hosts.txt
+          for f in live_hosts_404.txt live_hosts_405.txt live_hosts_500.txt; do
+            [ -s "$f" ] && cat "$f" >> live_hosts.txt || true
+          done
+          sort -u live_hosts.txt -o live_hosts.txt
           > combined.txt
           if [ -s new_live_hosts.txt ]; then
             cat new_live_hosts.txt >> combined.txt
