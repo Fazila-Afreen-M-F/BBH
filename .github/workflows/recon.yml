@@ -271,7 +271,7 @@ jobs:
 
           echo "Filtered subdomains before cap: $(wc -l < all_subs_filtered.txt)"
 
-          # Cap per root domain — max 500 subdomains each
+          # No cap per root domain: all in-scope subdomains kept
           > batch_subs_raw.txt
           if [ -s batch_domains.txt ]; then
             while IFS= read -r domain; do
