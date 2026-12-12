@@ -209,16 +209,18 @@ jobs:
           # --- END DEBUG ---
 
           > subs_active.txt
+          > subs_active_raw.txt
           while IFS= read -r domain; do
             echo "Bruteforcing: $domain"
             timeout -k 10 120 dnsx -d "$domain" \
               -w wordlist.txt \
               -silent \
-              -resp-only \
+              -resp \
               -t 20 \
               < /dev/null \
-              >> subs_active.txt || echo "  -> timed out or failed, skipping to next domain"
+              >> subs_active_raw.txt || echo "  -> timed out or failed, skipping to next domain"
           done < batch_domains.txt
+          awk '{print $1}' subs_active_raw.txt | sort -u > subs_active.txt
           echo "Active subdomains: $(wc -l < subs_active.txt)"
 
       - name: Merge and clean
