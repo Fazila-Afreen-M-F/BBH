@@ -701,6 +701,7 @@ jobs:
       - name: Merge new-sub probe results
         run: |
           find new_live_results -name "new_live_*.txt" | xargs cat 2>/dev/null | \
+            grep -E '\[200\]|\[201\]|\[301\]|\[302\]|\[303\]|\[401\]|\[403\]' | \
             awk '{print $1}' | sort -u > new_live_hosts.txt || true
           echo "New live hosts: $(wc -l < new_live_hosts.txt)"
 
