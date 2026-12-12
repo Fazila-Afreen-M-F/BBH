@@ -212,7 +212,7 @@ jobs:
           > subs_active_raw.txt
           while IFS= read -r domain; do
             echo "Bruteforcing: $domain"
-            timeout -k 10 120 dnsx -d "$domain" \
+            timeout -k 10 600 dnsx -d "$domain" \
               -w wordlist.txt \
               -silent \
               -resp \
