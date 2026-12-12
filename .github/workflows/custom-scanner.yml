@@ -261,7 +261,7 @@ jobs:
           timeout 20700 nuclei -l input.txt \
             -t custom-templates \
             -severity medium,high,critical \
-            -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB" \
+            -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com" \
             -H "X-Bug-Bounty: HackerOne-Oxidizer" \
             -H "X-Bugcrowd-Research: Oxidizer" \
             -H "X-Intigriti-Research: Oxidizer" \
