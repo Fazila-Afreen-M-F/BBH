@@ -31,6 +31,7 @@ jobs:
       chunk_end: ${{ steps.split.outputs.chunk_end }}
       full_total: ${{ steps.split.outputs.full_total }}
       batches: ${{ steps.split.outputs.batches }}
+      mode: ${{ steps.split.outputs.mode }}
     steps:
       - name: Checkout domains branch
         uses: actions/checkout@v4
@@ -48,6 +49,19 @@ jobs:
       - name: Build host list + calculate splits
         id: split
         run: |
+          touch leftover_hosts_nuclei.txt
+          if [ -s leftover_hosts_nuclei.txt ]; then
+            head -n 6400 leftover_hosts_nuclei.txt > combined.txt
+            lt=$(wc -l < combined.txt)
+            nb=$(( (lt + 24) / 25 ))
+            echo "Leftover mode: $(wc -l < leftover_hosts_nuclei.txt) hosts waiting, $lt this trigger, $nb batches of 25"
+            echo "mode=leftover" >> $GITHUB_OUTPUT
+            echo "has_hosts=true" >> $GITHUB_OUTPUT
+            echo "num_batches=$nb" >> $GITHUB_OUTPUT
+            echo "batches=$(seq 1 $nb | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          echo "mode=hosts" >> $GITHUB_OUTPUT
           touch live_hosts.txt new_live_hosts.txt
           > combined.txt
           if [ -s new_live_hosts.txt ]; then
@@ -185,7 +199,16 @@ jobs:
         with:
           name: nuclei-hosts
 
+      - name: Slice leftover hosts for this batch
+        if: needs.prepare.outputs.mode == 'leftover'
+        run: |
+          start=$(( (${{ matrix.batch }} - 1) * 25 + 1 ))
+          end=$(( ${{ matrix.batch }} * 25 ))
+          sed -n "${start},${end}p" combined.txt > input.txt
+          echo "Leftover batch ${{ matrix.batch }}: $(wc -l < input.txt) hosts"
+
       - name: Slice hosts for this batch
+        if: needs.prepare.outputs.mode != 'leftover'
         run: |
           total=$(wc -l < combined.txt)
           num_batches=${{ needs.prepare.outputs.num_batches }}
@@ -263,33 +286,48 @@ jobs:
           SCAN_START=$(date +%s)
           set +e
 
-          timeout 20700 nuclei -l input.txt \
-            -t "$TEMPLATE_PATHS" \
-            -itags jwt,graphql,swagger,discovery,git,env,default-login,jenkins,grafana,kibana,aws-s3,s3,springboot,actuator \
-            -etags ssl,tls,http-missing-headers,tech,info,dns,helpers,passive,js \
-            -exclude-id ssrf-via-oauth-misconfig,detect-drone-config,credentials-json,mobotix-default-credentials,zip-backup-files \
-            -severity medium,high,critical \
-            -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com" \
-            -H "X-Bug-Bounty: HackerOne-Oxidizer" \
-            -H "X-Bugcrowd-Research: Oxidizer" \
-            -H "X-Intigriti-Research: Oxidizer" \
-            -H "X-YesWeHack-Research: Oxidizer" \
-            -H "X-HackenProof-Research: Oxidizer" \
-            -H "X-HackerOne-DailyPay-Research: oxidizer" \
-            -H "X-hackerone: oxidizer" \
-            -H "HackerOne: oxidizer" \
-            -H "X-HackerOne: oxidizer" \
-            -silent -retries 0 -timeout 3 \
-            -bulk-size 5 -concurrency 5 \
-            -rate-limit 5 -fhr -max-host-error 30 \
-            -stats -si 30 \
-            -no-color -o results.txt -je nuclei_findings.json -irr
-          NUCLEI_EXIT=$?
-          echo "$NUCLEI_EXIT" > nuclei_exit_code.txt
-          if [ "$NUCLEI_EXIT" -eq 124 ]; then
-            echo "::error::Nuclei timed out (exit 124) - failing step so batch is NOT marked done"
-            exit 1
-          fi
+          split -l 5 -d -a 4 input.txt hchunk_
+          : > results.txt
+          : > leftover_hosts.txt
+          BUDGET=20700
+          BUDGET_START=$(date +%s)
+          for c in hchunk_*; do
+            [ -e "$c" ] || continue
+            REMAIN=$(( BUDGET - ( $(date +%s) - BUDGET_START ) ))
+            if [ "$REMAIN" -lt 5400 ]; then
+              cat "$c" >> leftover_hosts.txt
+              continue
+            fi
+            timeout $REMAIN nuclei -l "$c" \
+              -t "$TEMPLATE_PATHS" \
+              -itags jwt,graphql,swagger,discovery,git,env,default-login,jenkins,grafana,kibana,aws-s3,s3,springboot,actuator \
+              -etags ssl,tls,http-missing-headers,tech,info,dns,helpers,passive,js \
+              -exclude-id ssrf-via-oauth-misconfig,detect-drone-config,credentials-json,mobotix-default-credentials,zip-backup-files \
+              -severity medium,high,critical \
+              -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com" \
+              -H "X-Bug-Bounty: HackerOne-Oxidizer" \
+              -H "X-Bugcrowd-Research: Oxidizer" \
+              -H "X-Intigriti-Research: Oxidizer" \
+              -H "X-YesWeHack-Research: Oxidizer" \
+              -H "X-HackenProof-Research: Oxidizer" \
+              -H "X-HackerOne-DailyPay-Research: oxidizer" \
+              -H "X-hackerone: oxidizer" \
+              -H "HackerOne: oxidizer" \
+              -H "X-HackerOne: oxidizer" \
+              -silent -retries 0 -timeout 3 \
+              -bulk-size 5 -concurrency 5 \
+              -rate-limit 5 -fhr -max-host-error 30 \
+              -stats -si 30 \
+              -no-color -o "res_$c.txt" -je "fnd_$c.json" -irr
+            NUCLEI_EXIT=$?
+            [ -f "res_$c.txt" ] && cat "res_$c.txt" >> results.txt
+            if [ "$NUCLEI_EXIT" -eq 124 ]; then
+              echo "::warning::chunk $c hit the time budget - whole chunk goes to leftover"
+              cat "$c" >> leftover_hosts.txt
+            fi
+          done
+          echo "0" > nuclei_exit_code.txt
+          echo "[TIMING] leftover hosts: $(wc -l < leftover_hosts.txt)"
 
           SCAN_END=$(date +%s)
           echo "[TIMING] Scan end: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
@@ -351,12 +389,16 @@ jobs:
           from: BugBountyBot
 
       - name: Mark batch complete
-        if: success()
+        if: success() && needs.prepare.outputs.mode != 'leftover'
         run: |
           echo "${{ matrix.batch }}" > batch_marker.txt
 
+      - name: Mark leftover batch complete
+        if: success() && needs.prepare.outputs.mode == 'leftover'
+        run: echo "${{ matrix.batch }}" > batch_marker_left.txt
+
       - name: Upload batch completion marker
-        if: success()
+        if: success() && needs.prepare.outputs.mode != 'leftover'
         uses: actions/upload-artifact@v4
         with:
           name: batch-marker-nuclei-${{ matrix.batch }}
@@ -370,6 +412,23 @@ jobs:
           name: batch-findings-nuclei-${{ matrix.batch }}
           path: results.txt
           retention-days: 1
+
+      - name: Upload leftover batch completion marker
+        if: success() && needs.prepare.outputs.mode == 'leftover'
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch-marker-nucleileft-${{ matrix.batch }}
+          path: batch_marker_left.txt
+          retention-days: 1
+
+      - name: Upload leftover hosts for carry-over
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leftover-nuclei-${{ matrix.batch }}
+          path: leftover_hosts.txt
+          retention-days: 2
+          if-no-files-found: ignore
 
   finalize_nuclei:
     needs: [prepare, weekend_nuclei]
@@ -397,6 +456,20 @@ jobs:
           pattern: batch-findings-nuclei-*
         continue-on-error: true
 
+      - name: Download nuclei leftover hosts
+        uses: actions/download-artifact@v4
+        with:
+          path: leftover_in
+          pattern: leftover-nuclei-*
+        continue-on-error: true
+
+      - name: Download nuclei leftover-mode markers
+        uses: actions/download-artifact@v4
+        with:
+          path: left_markers
+          pattern: batch-marker-nucleileft-*
+        continue-on-error: true
+
       - name: Merge markers, findings, and advance offset
         run: |
           git config --global user.email "bugbountybot@github.com"
@@ -419,6 +492,8 @@ jobs:
           echo "Batches complete this run: $done_count"
 
           NUM_BATCHES="${{ needs.prepare.outputs.num_batches }}"
+          MODE="${{ needs.prepare.outputs.mode }}"
+          [ "$MODE" = "leftover" ] && NUM_BATCHES=""
           CHUNK_END="${{ needs.prepare.outputs.chunk_end }}"
           FULL_TOTAL="${{ needs.prepare.outputs.full_total }}"
 
@@ -461,6 +536,18 @@ jobs:
             fi
           fi
 
+          touch leftover_hosts_nuclei.txt
+          if [ "$MODE" = "leftover" ]; then
+            ls left_markers 2>/dev/null | sed -E 's/^batch-marker-nucleileft-([0-9]+)$/\1/' > done_left.txt
+            awk 'FILENAME==ARGV[1]{d[$1]=1;next} !((int((FNR-1)/25)+1) in d)' done_left.txt leftover_hosts_nuclei.txt > leftover_kept.txt
+            mv leftover_kept.txt leftover_hosts_nuclei.txt
+          fi
+          for d in leftover_in/leftover-nuclei-*; do
+            [ -f "$d/leftover_hosts.txt" ] && cat "$d/leftover_hosts.txt" >> leftover_hosts_nuclei.txt
+          done
+          awk '!s[$0]++' leftover_hosts_nuclei.txt > leftover_dedup.txt && mv leftover_dedup.txt leftover_hosts_nuclei.txt
+          echo "leftover_hosts_nuclei.txt: $(wc -l < leftover_hosts_nuclei.txt) hosts waiting"
+          git add leftover_hosts_nuclei.txt
           git add weekend_progress_nuclei.txt weekend_offset_nuclei.txt weekend_lasthash_nuclei.txt weekend_stall_count_nuclei.txt weekend_stuck_batches_nuclei.log seen_findings_nuclei.txt lap_done_nuclei.txt 2>/dev/null || git add weekend_progress_nuclei.txt weekend_offset_nuclei.txt weekend_lasthash_nuclei.txt weekend_stall_count_nuclei.txt seen_findings_nuclei.txt lap_done_nuclei.txt
           git diff --staged --quiet || git commit -m "Nuclei scan progress update $(date +'%Y-%m-%d')"
           for x in 1 2 3 4 5 6 7 8; do
@@ -476,7 +563,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ needs.prepare.outputs.has_hosts }}" != "true" ] || [ "$(cat lap_done_nuclei.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
+          if [ -s leftover_hosts_nuclei.txt ]; then
+            gh workflow run nuclei-scanner.yml -f runner=github
+          elif [ "${{ needs.prepare.outputs.has_hosts }}" != "true" ] || [ "$(cat lap_done_nuclei.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
             gh workflow run nuclei-takeover-scanner.yml -f runner=github
           else
             gh workflow run nuclei-scanner.yml -f runner=github
