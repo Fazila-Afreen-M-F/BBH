@@ -27,6 +27,7 @@ jobs:
       has_hosts: ${{ steps.split.outputs.has_hosts }}
       num_batches: ${{ steps.split.outputs.num_batches }}
       batches: ${{ steps.split.outputs.batches }}
+      mode: ${{ steps.split.outputs.mode }}
     steps:
       - name: Checkout domains branch
         uses: actions/checkout@v4
@@ -81,6 +82,19 @@ jobs:
           target_per_batch=25
           max_batches=256
           chunk_size=$(( target_per_batch * max_batches ))
+          touch leftover_hosts_subzy.txt
+          if [ -s leftover_hosts_subzy.txt ]; then
+            head -n "$chunk_size" leftover_hosts_subzy.txt > subzy_chunk.txt
+            lt=$(wc -l < subzy_chunk.txt)
+            nb=$(( (lt + target_per_batch - 1) / target_per_batch ))
+            echo "Leftover mode: $(wc -l < leftover_hosts_subzy.txt) hosts waiting, $lt this trigger, $nb batches of 25"
+            echo "mode=leftover" >> $GITHUB_OUTPUT
+            echo "has_hosts=true" >> $GITHUB_OUTPUT
+            echo "num_batches=$nb" >> $GITHUB_OUTPUT
+            echo "batches=$(seq 1 $nb | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          echo "mode=hosts" >> $GITHUB_OUTPUT
           full_total=$(wc -l < combined_full.txt)
           touch weekend_offset_subzy.txt weekend_progress_subzy.txt weekend_lasthash_subzy.txt weekend_total_subzy.txt
           if [ "$full_total" -eq 0 ]; then
@@ -201,7 +215,16 @@ jobs:
         with:
           name: subzy-chunk
 
+      - name: Slice leftover hosts for this batch
+        if: needs.prepare.outputs.mode == 'leftover'
+        run: |
+          start=$(( (${{ matrix.batch }} - 1) * 25 + 1 ))
+          end=$(( ${{ matrix.batch }} * 25 ))
+          sed -n "${start},${end}p" subzy_chunk.txt > input_subzy.txt
+          echo "Leftover batch ${{ matrix.batch }}: $(wc -l < input_subzy.txt) hosts"
+
       - name: Slice hosts for this batch
+        if: needs.prepare.outputs.mode != 'leftover'
         run: |
           total=$(wc -l < subzy_chunk.txt)
           num_batches=${{ needs.prepare.outputs.num_batches }}
@@ -238,12 +261,26 @@ jobs:
           touch subzy_results.txt
           if [ -s input_subzy.txt ]; then
             set +e
-            timeout 20700 subzy run --targets input_subzy.txt --hide_fails --concurrency 5 > subzy_raw.txt 2>&1
-            SUBZY_EXIT=$?
-            if [ "$SUBZY_EXIT" -eq 124 ]; then
-              echo "::error::Subzy timed out - batch will NOT be marked done"
-              exit 1
-            fi
+            split -l 5 -d -a 4 input_subzy.txt hchunk_
+            : > subzy_raw.txt
+            : > leftover_hosts.txt
+            BUDGET=20700
+            BUDGET_START=$(date +%s)
+            for c in hchunk_*; do
+              [ -e "$c" ] || continue
+              REMAIN=$(( BUDGET - ( $(date +%s) - BUDGET_START ) ))
+              if [ "$REMAIN" -lt 5400 ]; then
+                cat "$c" >> leftover_hosts.txt
+                continue
+              fi
+              timeout $REMAIN subzy run --targets "$c" --hide_fails --concurrency 5 >> subzy_raw.txt 2>&1
+              SUBZY_EXIT=$?
+              if [ "$SUBZY_EXIT" -eq 124 ]; then
+                echo "::warning::chunk $c hit the time budget - whole chunk goes to leftover"
+                cat "$c" >> leftover_hosts.txt
+              fi
+            done
+            echo "[TIMING] leftover hosts: $(wc -l < leftover_hosts.txt)"
             grep -E '^\[ VULNERABLE \]' subzy_raw.txt > subzy_results.txt || true
           fi
 
@@ -284,11 +321,15 @@ jobs:
           from: BugBountyBot
 
       - name: Mark batch complete
-        if: success()
+        if: success() && needs.prepare.outputs.mode != 'leftover'
         run: echo "${{ matrix.batch }}" > batch_marker.txt
 
+      - name: Mark leftover batch complete
+        if: success() && needs.prepare.outputs.mode == 'leftover'
+        run: echo "${{ matrix.batch }}" > batch_marker_left.txt
+
       - name: Upload batch completion marker
-        if: success()
+        if: success() && needs.prepare.outputs.mode != 'leftover'
         uses: actions/upload-artifact@v4
         with:
           name: batch-marker-subzy-${{ matrix.batch }}
@@ -302,6 +343,23 @@ jobs:
           name: batch-findings-subzy-${{ matrix.batch }}
           path: subzy_results.txt
           retention-days: 1
+
+      - name: Upload leftover batch completion marker
+        if: success() && needs.prepare.outputs.mode == 'leftover'
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch-marker-subzyleft-${{ matrix.batch }}
+          path: batch_marker_left.txt
+          retention-days: 1
+
+      - name: Upload leftover hosts for carry-over
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leftover-subzy-${{ matrix.batch }}
+          path: leftover_hosts.txt
+          retention-days: 2
+          if-no-files-found: ignore
 
   finalize:
     needs: [prepare, scan]
@@ -329,6 +387,20 @@ jobs:
           pattern: batch-findings-subzy-*
           continue-on-error: true
 
+      - name: Download subzy leftover hosts
+        uses: actions/download-artifact@v4
+        with:
+          path: leftover_in
+          pattern: leftover-subzy-*
+        continue-on-error: true
+
+      - name: Download subzy leftover-mode markers
+        uses: actions/download-artifact@v4
+        with:
+          path: left_markers
+          pattern: batch-marker-subzyleft-*
+        continue-on-error: true
+
       - name: Merge progress + seen findings
         run: |
           git config --global user.email "bugbountybot@github.com"
@@ -345,7 +417,19 @@ jobs:
           done
           sort -u seen_findings_subzy.txt -o seen_findings_subzy.txt
           echo "Done: $(wc -l < weekend_progress_subzy.txt) / ${{ needs.prepare.outputs.num_batches }}"
-          git add weekend_progress_subzy.txt weekend_offset_subzy.txt seen_findings_subzy.txt
+          MODE="${{ needs.prepare.outputs.mode }}"
+          touch leftover_hosts_subzy.txt
+          if [ "$MODE" = "leftover" ]; then
+            ls left_markers 2>/dev/null | sed -E 's/^batch-marker-subzyleft-([0-9]+)$/\1/' > done_left.txt
+            awk 'FILENAME==ARGV[1]{d[$1]=1;next} !((int((FNR-1)/25)+1) in d)' done_left.txt leftover_hosts_subzy.txt > leftover_kept.txt
+            mv leftover_kept.txt leftover_hosts_subzy.txt
+          fi
+          for d in leftover_in/leftover-subzy-*; do
+            [ -f "$d/leftover_hosts.txt" ] && cat "$d/leftover_hosts.txt" >> leftover_hosts_subzy.txt
+          done
+          awk '!s[$0]++' leftover_hosts_subzy.txt > leftover_dedup.txt && mv leftover_dedup.txt leftover_hosts_subzy.txt
+          echo "leftover_hosts_subzy.txt: $(wc -l < leftover_hosts_subzy.txt) hosts waiting"
+          git add weekend_progress_subzy.txt weekend_offset_subzy.txt seen_findings_subzy.txt leftover_hosts_subzy.txt
           git diff --staged --quiet || git commit -m "Subzy progress update $(date +'%Y-%m-%d %H:%M')"
           for x in 1 2 3 4 5 6 7 8; do
             git push origin data && break
@@ -360,7 +444,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ needs.prepare.outputs.has_hosts }}" = "true" ] && [ "$(cat lap_done_subzy_takeover.txt 2>/dev/null)" != "$(date +'%Y-%U')" ]; then
+          if [ -s leftover_hosts_subzy.txt ]; then
+            gh workflow run subzy-takeover-scanner.yml -f runner=github
+          elif [ "${{ needs.prepare.outputs.has_hosts }}" = "true" ] && [ "$(cat lap_done_subzy_takeover.txt 2>/dev/null)" != "$(date +'%Y-%U')" ]; then
             gh workflow run subzy-takeover-scanner.yml -f runner=github
           else
             echo "Full cycle done, restarting from vet"
