@@ -91,7 +91,7 @@ jobs:
             exit 0
           fi
 
-          target_per_batch=10
+          target_per_batch=25
           max_batches=256
           chunk_size=$(( target_per_batch * max_batches ))
 

@@ -70,7 +70,7 @@ jobs:
       - name: Compute window
         id: split
         run: |
-          target_per_batch=10
+          target_per_batch=25
           max_batches=256
           chunk_size=$(( target_per_batch * max_batches ))
           full_total=$(wc -l < live_hosts_403.txt)
