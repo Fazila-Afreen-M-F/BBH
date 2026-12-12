@@ -252,6 +252,21 @@ jobs:
             grep -vE '^[a-z0-9][a-z0-9-]*\.neoket\.net$' | \
             sort -u > all_subs_filtered.txt || true
 
+          # Scope filter BEFORE the cap (same builder as combine_and_probe): only in-scope hosts compete for the 500 slots
+          > scope_raw.txt
+          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt; do
+            [ -s "$f" ] && cat "$f" >> scope_raw.txt
+          done
+          awk '{line=$0; sub(/^IN: /,"IN:",line); sub(/^OUT: /,"OUT:",line); prefix=""; if (line ~ /^IN:/) {prefix="IN:"; sub(/^IN:/,"",line)} else if (line ~ /^OUT:/) {prefix="OUT:"; sub(/^OUT:/,"",line)} else next; gsub(/^https?:\/\//,"",line); sub(/\/.*$/,"",line); if (line ~ /^\*?[A-Za-z0-9.*()|_-]+\.[A-Za-z]{2,}$/) print prefix line}' scope_raw.txt | sort -u > scope_d.txt
+          grep "^IN:" scope_d.txt | sed 's/^IN://' > scope_in_d.txt || true
+          grep "^OUT:" scope_d.txt | sed 's/^OUT://' > scope_out_d.txt || true
+          bld() { awk '{ if (substr($0,1,2)=="*." && index(substr($0,3),"*")==0) { d=substr($0,3); gsub(/\./,"\\.",d); print "\\." d "$|^" d "$" } else if (index($0,"*")>0) { p=$0; gsub(/\./,"\\.",p); gsub(/\*/,".*",p); print "^" p "$" } else { e=$0; gsub(/\./,"\\.",e); print "^" e "$" } }' "$1"; }
+          bld scope_in_d.txt > in_grep_d.txt
+          bld scope_out_d.txt > out_grep_d.txt
+          grep -Ef in_grep_d.txt all_subs_filtered.txt > all_subs_in.txt || true
+          if [ -s out_grep_d.txt ]; then grep -vEf out_grep_d.txt all_subs_in.txt > all_subs_filtered.txt || true; else cp all_subs_in.txt all_subs_filtered.txt; fi
+          echo "After scope filter (before cap): $(wc -l < all_subs_filtered.txt)"
+
           echo "Filtered subdomains before cap: $(wc -l < all_subs_filtered.txt)"
 
           # Cap per root domain — max 500 subdomains each
