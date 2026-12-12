@@ -674,9 +674,7 @@ jobs:
             sort -u > httpx_full.txt || true
           echo "Total httpx results before wildcard dedup: $(wc -l < httpx_full.txt)"
 
-          cp main-branch/wildcard_dedup.py wildcard_dedup.py
-          pip install tldextract --break-system-packages --quiet
-          python3 wildcard_dedup.py
+          # wildcard dedup removed: every in-scope live host must reach the scanners
 
           grep -E '\[200\]|\[201\]|\[301\]|\[302\]|\[303\]|\[401\]|\[403\]' httpx_full.txt | \
             awk '{print $1}' | sort -u > live_hosts.txt || true
