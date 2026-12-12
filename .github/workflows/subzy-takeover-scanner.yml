@@ -238,12 +238,13 @@ jobs:
           touch subzy_results.txt
           if [ -s input_subzy.txt ]; then
             set +e
-            timeout 20700 subzy run --targets input_subzy.txt --hide_fails --concurrency 5 -o subzy_results.txt
+            timeout 20700 subzy run --targets input_subzy.txt --hide_fails --concurrency 5 > subzy_raw.txt 2>&1
             SUBZY_EXIT=$?
             if [ "$SUBZY_EXIT" -eq 124 ]; then
               echo "::error::Subzy timed out - batch will NOT be marked done"
               exit 1
             fi
+            grep -E '^\[ VULNERABLE \]' subzy_raw.txt > subzy_results.txt || true
           fi
 
       - name: Checkout domains branch (seen findings)
