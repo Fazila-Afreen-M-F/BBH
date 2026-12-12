@@ -275,8 +275,8 @@ jobs:
           > batch_subs_raw.txt
           if [ -s batch_domains.txt ]; then
             while IFS= read -r domain; do
-              grep -E "\.${domain}$|^${domain}$" all_subs_filtered.txt | \
-                head -500 >> batch_subs_raw.txt || true
+              grep -E "\.${domain}$|^${domain}$" all_subs_filtered.txt \
+                >> batch_subs_raw.txt || true
             done < batch_domains.txt
           fi
           sort -u batch_subs_raw.txt -o batch_subs_raw.txt
