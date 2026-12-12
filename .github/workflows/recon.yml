@@ -765,6 +765,10 @@ jobs:
               cat live_hosts.txt >> combined.txt
             fi
           fi
+          for f in live_hosts_404.txt live_hosts_405.txt live_hosts_500.txt; do
+            [ -s "$f" ] && cat "$f" >> combined.txt || true
+          done
+          awk '!seen[$0]++' combined.txt > combined.tmp && mv combined.tmp combined.txt
           echo "combined.txt: $(wc -l < combined.txt) hosts (new-first, deduped, already open-checked + in-scope filtered)"
 
       - name: Check for new hosts since last full scanner cycle
