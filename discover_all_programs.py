@@ -1049,7 +1049,11 @@ def vet_intigriti_program(program, token, results):
     time.sleep(0.3)
     if err:
         if "403" in err:
-            results["excluded"].append((pid, f"{name}: private/invite-gated program, no API access", 0))
+            _mb403 = (program.get("maxBounty") or {}).get("value")
+            if isinstance(_mb403, (int, float)) and _mb403 > 0:
+                results["excluded"].append((pid, f"{name}: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)", 0))
+            else:
+                results["skipped"].append((pid, f"{name}: 403 no API access, public program", 0))
         else:
             results["skipped"].append((pid, f"{name}: {err}", 0))
         return
