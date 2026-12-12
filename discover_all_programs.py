@@ -2315,7 +2315,7 @@ def _ai_post(prompt, max_tokens):
         print(f"[AI] Cloudflare failed ({e})", flush=True)
         raise (groq_error or e)
 
-_BAN_SOFT_LINE = re.compile(r"high[- ]volume|mass scan|significant (?:web )?traffic|large amount of (?:network )?traffic|impair|degrad|interrupt|excessive load|issues found|output from|reports? (?:from|generated)|without (?:a )?(?:poc|proof)|ssl/tls scan|narrow scope|per (?:second|minute)|req(?:uest)?s?/", re.I)
+_BAN_SOFT_LINE = re.compile(r"high[- ]volume|mass scan|significant (?:\w+ ){0,3}traffic|large amount of (?:network )?traffic|impair|degrad|interrupt|excessive load|issues found|output from|reports? (?:from|generated)|without (?:a )?(?:poc|proof)|ssl/tls scan|narrow scope|per (?:second|minute)|req(?:uest)?s?/|(?:high[- ]intensity|invasive|intrusive|destructive|aggressive)(?:[ ,-]+(?:or |and )?(?:high[- ]intensity|invasive|intrusive|destructive|aggressive))* scan", re.I)
 _BAN_HARD_LINE = re.compile(r"scann|automat|fuzz|brute|crawl|tool", re.I)
 
 
@@ -2480,7 +2480,7 @@ def ai_check_ban(snippet, program_name):
 def ai_check_automation_allowed(snippet, program_name):
     if re.search(r"unattended|unsupervised|(?:fully )?autonomous (?:testing|scanning|scanners?|tools?)|human (?:supervision|oversight)|supervised by a human", snippet, re.I):
         return False
-    if not re.search(r"scan|fuzz|ffuf|nuclei|burp|sqlmap|crawl|automated (?:tool|test|request|script)|automation|requests? (?:per|a|/) |rate.?limit|threads?|tools? to support security research", snippet, re.I):
+    if not re.search(r"scan|fuzz|ffuf|nuclei|burp|sqlmap|crawl|automated (?:tool|test|request|script)|automation|requests? (?:per|a|/) |rate.?limit|threads?|tools?(?:, [^,.]{1,30},)? to support security research", snippet, re.I):
         return False
     ver = "v2" if re.search(r"scan|automat|tooling|requests? (?:per|a) ", snippet, re.I) else "v1"
     if re.search(r"automation|threads|ffuf|gobuster|wfuzz|configured accordingly|welcome the use of tools", snippet, re.I):
