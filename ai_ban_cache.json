@@ -1501,7 +1501,7 @@
   },
   "0ce36e31dd4eb33f7070ac3664569be900107d841eb355afd1f3695d64ca38c6": {
     "implied_safe": false,
-    "reason": "Contains prohibitive language forbidding testing and exploitation"
+    "reason": "The policy explicitly prohibits testing and exploits, threatening legal action for unauthorized testing"
   },
   "0d18d7568ba21f5e8d6c0d435d5bf642bf58ed860e8c37869054e72c3b26535e": {
     "implied_id_required": false,
@@ -8107,6 +8107,10 @@
     "is_ban": false,
     "reason": "No personal identity documents or verification are required to participate or get paid"
   },
+  "48b9d8e337e646f0a9032771edefa35c48c50cbdf92d7443cbe6e2ac54528813": {
+    "implied_id_required": false,
+    "reason": "No identity verification is required, only optional social links"
+  },
   "48bd826b14d3abae6f232b864c74d8e0c2b32b5e2454dbc9b9837dbe63706438": {
     "is_ban": false,
     "reason": "No personal identity verification required"
@@ -12491,6 +12495,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission to use automated scanners/tools; it only mentions output from them in a submission rule."
   },
+  "7065a5b95a6854f2ae51f96a0f15f8211c4fa03532fd5f004030fdfcc02b4cd3": {
+    "is_ban": true,
+    "reason": "It explicitly forbids automating testing, banning the use of automated scanners/tools."
+  },
   "706afd40750a437992291d43376801b0b2869b4a3c941fc89d352401ebd576fa": {
     "is_ban": false,
     "reason": "No requirement for personal identity verification is mentioned"
@@ -13226,6 +13234,10 @@
   "76ad871ffb8334c933f81fe0ec08f70193aa0a191754b0cfc9b9d4e995ca78e8": {
     "is_ban": false,
     "reason": "The snippet restricts submissions from automated tools without verification, not the act of scanning itself."
+  },
+  "76bbcb21c50e7c8e4e9052bd949e5326e13c9c3c96cc8e35bd69805187574e23": {
+    "is_ban": false,
+    "reason": "No personal identity documents or verification are required"
   },
   "76bec746c60fcc97965266b81a12476598ce7156cf965d0006338945c62b18c9": {
     "is_ban": false,
@@ -14622,6 +14634,10 @@
   "830267d064a0cc85b9043d1cdf8b94917537568bd1fb00319b3deac1a628a343": {
     "is_ban": false,
     "reason": "The snippet contains no restriction on using automated scanning tools, only reporting and conduct rules."
+  },
+  "83054698e350dcfd15b36c9b7a5983f695b5c3bd1543ce5d4a9a5feb34d0ba81": {
+    "is_out": true,
+    "reason": "The text explicitly states the domain is outside production and not part of the attack surface"
   },
   "8307cf546622c1f212139da86b375784fb4060c47b3eb386cf141802367d5bd3": {
     "implied_safe": true,
@@ -19831,6 +19847,10 @@
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the policy text."
   },
+  "b18a133b40ecc83a08cb1ebfde6e995aa087501811337dfb35ddb1669ca015c2": {
+    "implied_safe": true,
+    "reason": "Welcoming language with clear rules and no legal threats"
+  },
   "b18bee6b0f55f9b69021ca1235683d8a01ec4fd5d3eac58f7535048f3fd95b26": {
     "is_ban": false,
     "reason": "The text does not require personal identity verification for participation or payment."
@@ -23523,6 +23543,10 @@
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it focuses on submission requirements and scope."
   },
+  "d2f389701adb7501e1e279a9979fa8f8da9c23c8f246429c1e5a18526ff8eaf4": {
+    "is_out": true,
+    "reason": "The domain is not mentioned as in scope in the provided text"
+  },
   "d2fca8bd463e5041aea9fba74d2613220374f8d3b7c860b830040997f535f486": {
     "is_out": true,
     "reason": "The domain is listed as a decommissioned or dangling sub-domain."
@@ -26942,6 +26966,10 @@
   "f2d0541a435287cb673dad2e5008fb5b751f7f07e4e148094719f737bb10ecad": {
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
+  },
+  "f2d0bef0e44adf2c0fee9166522c48cfc4c640aac97497dac67b06d67ad69f10": {
+    "has_safe_harbor": false,
+    "reason": "The policy does not mention any legal protection or safe harbor for researchers"
   },
   "f2d0fd4e51d7e13847b19ac8a5ed8409ab842e291553fae6370505131e903e76": {
     "rate": null,
