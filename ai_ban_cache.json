@@ -1503,6 +1503,10 @@
     "implied_safe": false,
     "reason": "The policy explicitly prohibits testing and exploits, threatening legal action for unauthorized testing"
   },
+  "0ce41af8dedcda7c56df2b3044af7d83bd3bd16c4b79eab10e6646f30be98ed4": {
+    "is_allowed": false,
+    "reason": "The snippet does not explicitly permit automated scanning tools."
+  },
   "0d18d7568ba21f5e8d6c0d435d5bf642bf58ed860e8c37869054e72c3b26535e": {
     "implied_id_required": false,
     "reason": "The policy does not require any identity verification for participation"
@@ -8735,6 +8739,10 @@
     "has_safe_harbor": false,
     "reason": "The policy does not explicitly grant legal safe harbor or promise not to pursue legal action against good-faith researchers."
   },
+  "4f41cb786ce6b7679a135aaa9aa66764dd298e27cd21c2312c7fd0183bcaa635": {
+    "is_ban": false,
+    "reason": "The snippet restricts report content and validation, not the act of running automated scanners"
+  },
   "4f4281af225d45d22da04006a49636972249783713824ecbea4e617fc575a719": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using automatic scanners."
@@ -11131,6 +11139,10 @@
     "is_ban": false,
     "reason": "No personal identity verification is required"
   },
+  "64fb9161916480bc95bf9cb4ead34459769f638a4146d41b194796c1c6cf0d7c": {
+    "is_ban": false,
+    "reason": "The snippet discusses data handling and automatic account creation, not scanning or testing tools."
+  },
   "65033348b7afd9515e81223ca8765305600aecd0b33ad7550058ef79a77d6c5d": {
     "is_ban": false,
     "reason": "The restriction is scoped to DoS/availability impact context, not general scanning."
@@ -11346,6 +11358,10 @@
   "66b48d3660c3d3ced9c1cb5084f1b8c8d654b73898fdb1d28b53b8350faf6a92": {
     "is_ban": true,
     "reason": "The policy explicitly tells testers to avoid using automated web application scanners, banning the act of scanning with such tools."
+  },
+  "66b511370cc54ca8b6640fedbaf4c915dc040a15ec526046d468f804a7338fd1": {
+    "is_allowed": false,
+    "reason": "No explicit permission to run automated scanning tools is granted"
   },
   "66be85f7cbd4bac3bef12da59c4b776c232750a3b056facd23bf74f473c2b5ee": {
     "is_allowed": false,

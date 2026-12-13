@@ -198,3 +198,4 @@ timestamp_utc,platform,total_discovered,included,excluded,skipped,excluded_domai
 2026-12-13T07:43:26Z,HackerOne,594,19,575,0,30080,0,49072882955
 2026-12-13T08:09:15Z,Intigriti,231,1,229,1,1569,0,49072882955
 2026-12-13T08:13:19Z,YesWeHack,48,0,48,0,552,0,49072882955
+2026-12-13T08:17:00Z,Bugcrowd,295,0,295,0,6,0,49072882955
