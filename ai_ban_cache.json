@@ -931,6 +931,10 @@
     "rate": null,
     "reason": "No explicit rate limit or scanning throttle is mentioned in the text."
   },
+  "08987c56e19bb2dc7d0c8af321f9a64c59d8ac08956a66dc48dbf0759c4ef51b": {
+    "is_allowed": false,
+    "reason": "Snippet only mentions automated reports as out of scope, not granting scanning permission"
+  },
   "089dc0eb15cfca1c1f52f874cf93f06a20de0a582b50c2fc608e1b2d59c299b3": {
     "is_ban": false,
     "reason": "The snippet restricts the rate of automated testing, not the act of using automated tools itself."
@@ -1463,6 +1467,10 @@
     "is_ban": false,
     "reason": "The snippet focuses on submission requirements and validation criteria, not restricting the act of using automated tools."
   },
+  "0d26242272a17bd058b3273e003b54e67d2b183315a840eca4c459c9630afaab": {
+    "is_ban": false,
+    "reason": "The snippet does not mention automated scanners or forbid their use, only references rate limiting or brute-force issues."
+  },
   "0d2b25d2cfe9037ed2e807216e4d549c52cb8dc33a629c911ea695429eae815c": {
     "implied_safe": true,
     "reason": "The text is welcoming, defines scope, and contains no hostile or threatening language."
@@ -1778,6 +1786,10 @@
   "0f8f4559773030c55e0372850e458bdfa55a3b64a1c3aecf65a6768867b53034": {
     "is_ban": false,
     "reason": "No personal identity documents or verification are required for participation or payment."
+  },
+  "0facf628a76af3dd2e266c04a54f38a22c9075a5f3c2c02bf707c957e56d93fb": {
+    "is_ban": false,
+    "reason": "It only imposes rate limits on automated testing, not a blanket prohibition."
   },
   "0fad1ffb93c2d033a1e9228e212b67d4f7dd52607c366afdba8010229fea31c7": {
     "is_ban": false,
@@ -2839,6 +2851,10 @@
     "has_safe_harbor": true,
     "reason": "The policy explicitly states it will not pursue legal action against researchers acting in good faith within the rules."
   },
+  "19d6f5690b250e88e0a5ee2ad76a4561b9089d981caa724bbd7d78848e3132b2": {
+    "is_ban": true,
+    "reason": "The snippet tells testers to refrain from automated scanning, directly banning the act."
+  },
   "19dbb887f05695d40f64b3c9195cbe3ee260d5d9b8a29b7fa49d1cceb389d4ec": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it only outlines general rules of engagement and submission requirements."
@@ -3215,6 +3231,10 @@
     "is_ban": false,
     "reason": "No personal identity verification or documents are required to participate or get paid."
   },
+  "1dd8eedcf3ac5f2cc7812ce57a2ce63c0667ed4f30f952e977e60da55e810269": {
+    "is_allowed": true,
+    "reason": "The snippet explicitly permits automated scanning, imposing a rate limit."
+  },
   "1deb223f304516c6f691862e15acacdca6e4de5b565e3f406bdb7b21417e5aea": {
     "is_ban": false,
     "reason": "The snippet restricts aggressive scanning but does not explicitly ban using automated scanners, focusing on impact rather than tool use"
@@ -3239,6 +3259,10 @@
     "is_ban": false,
     "reason": "The text does not require personal identity verification for participation or payment."
   },
+  "1e38f08400ae8683948f8a6ad5dd38a052a36cccbb2527b1b0242a8ec894a324": {
+    "is_ban": true,
+    "reason": "The snippet explicitly tells testers not to use automated scanning software, banning the act of scanning."
+  },
   "1e483e5b0f8db07b1ca65ded2d822aaef4ddba0c02bfa862c8d9a7fbcf728eff": {
     "implied_id_required": false,
     "reason": "The terms do not require any identity verification beyond basic participation"
@@ -3258,6 +3282,10 @@
   "1e6203f007d706de2c29272a5aabf247ea49828f98071b8a62288de861320d69": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using automatic scanners against their systems."
+  },
+  "1e79bf15f5e3a95834220bfd45d93e566bad4d417f38cb69468154502777c031": {
+    "is_ban": false,
+    "reason": "The snippet only discusses report handling and SPF settings, not restricting scanner use"
   },
   "1e8e31fcfa9186ab80003709514c344759e0567444b93ea3b8cd414ccf1c2d80": {
     "is_ban": false,
@@ -3438,6 +3466,10 @@
   "204915958e17f53d9c58351092dbc054321ab8ece3ceaa55dd794af00c11ee72": {
     "is_ban": false,
     "reason": "No personal identity verification is required"
+  },
+  "2050ee7cd870ca6daa44c7f856fe49e256ddfa12b7ddeb4f5ce1556a0a299508": {
+    "is_ban": false,
+    "reason": "The snippet only references issue types, not prohibiting use of automated scanners"
   },
   "2054322abe1c48120385482db50b53490fa83e37db36e64fbb843b87af3bc173": {
     "implied_id_required": false,
@@ -3698,6 +3730,10 @@
   "22cfb19ad8118e09cc92b04fb185fde89da5f0a092519ca89abc977a49f44df6": {
     "is_out": true,
     "reason": "The domain 'login.decathlon.net' is explicitly listed as a third-party asset linked from their products."
+  },
+  "22d0f74cbb86c967948bd23bc80c497ef053f6c3b4d40a3de7a121b9e647c767": {
+    "is_ban": false,
+    "reason": "The snippet merely mentions tools without prohibiting their use"
   },
   "22e43de0b04ab05f93ca43be60ad1f39818a0977d88f9ed66d419975af50684b": {
     "is_out": false,
@@ -4879,6 +4915,10 @@
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using automated scanners or tools that generate large amounts of network traffic."
   },
+  "2c72dbf30608168cb8f2684ff4bebd24dc8b0e39f2cc2714c871e79f7955138e": {
+    "is_ban": true,
+    "reason": "The snippet explicitly forbids the tester from using any automated scanning or penetration testing tools."
+  },
   "2c77a20798536dac7beb6b9e6d5bf2f0a1d60815e5c78c2821876ef2c160a207": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners/tools."
@@ -5639,6 +5679,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners/tools."
   },
+  "34dec9153bcacb8b8a4be29e283339091b9968ff7adc74f2539471fca7946a63": {
+    "is_ban": false,
+    "reason": "The snippet does not prohibit using automated scanners, only discusses disclosure and harm avoidance"
+  },
   "34e430cd2b183829e8a0fbbf6892ccf78feba6e22e7b2ea58966f245fb5a85ac": {
     "is_ban": false,
     "reason": "No requirement for personal identity documents or verification is mentioned."
@@ -6246,6 +6290,10 @@
   "3b108f200a8d5267b2a3a69234213b8f08d459e1b8d6262608c6e31f807a4ebb": {
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payment."
+  },
+  "3b1919ec5a6b900647b3fb42250ae596622ffe4ee8ee3bd545f219f88c2acbaa": {
+    "is_ban": false,
+    "reason": "The restriction targets scanner-generated reports, not the act of using scanners"
   },
   "3b224b05673281eaed9128dec7517da0fa7f6b785a739044823ecb121187c60f": {
     "is_ban": false,
@@ -8187,6 +8235,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
   },
+  "4dcfd92b00c0f7540573fc0d346c164d027b255c6e56a4f1f983351b19d9178d": {
+    "is_allowed": false,
+    "reason": "The snippet does not explicitly permit running automated scanners or tools against the target."
+  },
   "4deb1ae23b7ec111de4e6e3f4b65d2280e0d59784284b08f721527c69f42b09b": {
     "is_ban": false,
     "reason": "The snippet restricts scanner-generated reports/submissions, not the act of using automated tools."
@@ -8402,6 +8454,10 @@
   "5018649b00e5af4192a7772a49997c7b158a9e58815cb0663c1b9f86c5cee728": {
     "is_ban": false,
     "reason": "No personal identity verification is required"
+  },
+  "501988dcb83b9dae4e9dab18ad54e68776d7250db07d759fbd05d3fb1fa8c9c3": {
+    "is_ban": false,
+    "reason": "Snippet does not prohibit using automated scanners, only mentions rate limiting or brute-force issues"
   },
   "501f66ce3704a505a14316f918dd0a5ac7ba87dd58b670565a08ab252577bccb": {
     "is_allowed": false,
@@ -9187,6 +9243,10 @@
     "has_safe_harbor": false,
     "reason": "The text is incomplete and does not explicitly promise legal protection or safe harbor."
   },
+  "5885f33c83bfb6c25765fa0097295291ed14b966172c19092c635f8dda9d1233": {
+    "is_ban": false,
+    "reason": "The policy does not require personal identity documents or verification."
+  },
   "588be53390c0902e1c6f03848e7f0105192424daf63f2a83ea04e1f884f92997": {
     "rate": null,
     "reason": "No numeric rate limit is mentioned, only a prohibition on automated scanners."
@@ -9739,6 +9799,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
   },
+  "5c843f4e8651d0af3f2ce7456005d5588679091e8d41bc197c8a2bea7b72492f": {
+    "is_allowed": false,
+    "reason": "Snippet only bans reports from automated tools, no explicit permission to run them"
+  },
   "5c9ce6578ad9f6d3e5f70d53079793b06564b29149e39f2f6c2e2db09675e02a": {
     "is_ban": false,
     "reason": "The text does not require personal identity verification for participation or payment."
@@ -10119,6 +10183,10 @@
     "rate": null,
     "reason": "No explicit rate limit or scanning throttle is mentioned in the text."
   },
+  "5ff3122d4ba3f892cd7584222c328effaf8da3a15b9354afc4c0c69fdbb1a785": {
+    "is_allowed": false,
+    "reason": "The snippet explicitly restricts automated scanners, not granting permission"
+  },
   "5ff52531c75e6c720dac202cdc4a0592cbb17dd273b99b25783d202b2c28020d": {
     "has_safe_harbor": false,
     "reason": "Policy lacks any explicit safe harbor or legal protection language"
@@ -10146,6 +10214,10 @@
   "6026d5f9530b5096d4b2e8c9737b0b0a780b6b61fc8c8a8585876dd499eafa58": {
     "rate": null,
     "reason": "No numeric rate limit or scanning throttle is mentioned, only a prohibition on automatic scanners."
+  },
+  "602ab4528d6080f66d14918c3d0e554682f4b1012d49b5003c0ec86c1ae5e27a": {
+    "is_ban": false,
+    "reason": "The snippet only restricts submitting unverified scanner output, not the act of using scanners"
   },
   "603c1daafb3611930ec5a7c6a1e06e84dad8f5cfcb515c965c52ab6ae064aa0d": {
     "is_ban": false,
@@ -10238,6 +10310,10 @@
   "615163c0e7c67807f680f4e42a5d60d3f6dba8f031ee83abb73b9567237b0aad": {
     "rate": null,
     "reason": "No explicit rate limit or scanning throttle is mentioned in the text."
+  },
+  "61529ed7b7a1cd42b7134f8cb75b9dd54b201cbb848303a80362a8f60c6c5797": {
+    "is_ban": false,
+    "reason": "The snippet only restricts submission of automated tool data, not the act of using scanners"
   },
   "615405a7258988f836e96e7920bdc3ef82de14f494d21fd27004d67ac55be044": {
     "rate": 1.6666666666666667,
@@ -10386,6 +10462,10 @@
   "6295fccb722a5e325d0613a701af21ba3dd937ba707b0c0eb5a30300677063d7": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners or tools."
+  },
+  "629ab200e459dae4808fb95ed3f719b9cb4ac0d89efeb1df5866326acfd65de2": {
+    "is_allowed": true,
+    "reason": "The policy explicitly permits automated testing/scanning with rate\u2011limit conditions."
   },
   "62a4eed9d3b0eb1dfa61ec9e7293e2545cf13b47a7fd7a6283690bee61f4f167": {
     "is_ban": false,
@@ -11411,6 +11491,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
   },
+  "6c06cf839bed0159b32b6a48ca6b8ec08b7f6f684d84f4da53115ed9588a334c": {
+    "is_ban": false,
+    "reason": "The snippet only restricts pivoting and brute-forcing, not the use of automated scanners"
+  },
   "6c19f068dd06d1f55043f1f9ac37d5f858b34f53df7d7e792d7f1f11ff23a608": {
     "implied_id_required": false,
     "reason": "The policy only restricts location and affiliation, without requiring any identity proof."
@@ -11994,6 +12078,10 @@
   "710f271fd1a13da470fe23a2fcd8a1500450744d7d4a112e13ab3e628f86c3d2": {
     "implied_id_required": false,
     "reason": "The text only requires a HackerOne username for identification and does not imply real-world identity verification."
+  },
+  "71196c5c06c849febdfd4d8005c0694f5298112a76b7e35ba6468f4a6fcb2179": {
+    "is_ban": false,
+    "reason": "It only requires a header when using scanners, not prohibiting their use"
   },
   "7128b0b5c75adb5d9a94139f73e1768534bad2f3dccf7ad0b4915716838c7586": {
     "is_out": true,
@@ -12591,6 +12679,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners or tools."
   },
+  "7685ac058655c5289ae844387313d480962d86329b0ba9cbefc59eba8038fe8e": {
+    "is_allowed": true,
+    "reason": "The policy explicitly permits automated scanning, subject to a rate limit."
+  },
   "768ce5f52983989b3fc5b5b3930c79d4a1882d2f6a0a35168f6bc2df86d08acd": {
     "has_safe_harbor": false,
     "reason": "The policy text only discusses rewards and scope without any legal protection or safe harbor language."
@@ -13078,6 +13170,10 @@
   "7b112e33364a5c52498ecc97dcee520f971a1b71a7f10bc12b91393c785b9e4e": {
     "is_ban": false,
     "reason": "The snippet restricts the submission of automated scanner output, not the act of using automated tools."
+  },
+  "7b1a6600a05e657767e03c00751ba0880611209872913e31cd078a9dde43c871": {
+    "is_ban": true,
+    "reason": "Prohibits performing automated scans on their servers"
   },
   "7b1cad0d5e259252bffbbc59277ef54dc5e34f8efe78aaab0a8a6de25c4fb68d": {
     "is_out": false,
@@ -14287,9 +14383,17 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
   },
+  "863fdc6e53429a874741da4e6d19807b6f76b35d1b5caedea7c4039636199478": {
+    "is_ban": false,
+    "reason": "The snippet only restricts account interaction and brute-force actions, not the use of automated scanning tools."
+  },
   "864ae788d07b3b8f3d0b9845b03617c51d361cc19b490a0d7b7a905a3c11147a": {
     "implied_id_required": false,
     "reason": "The text does not require proof of real-world identity, only mentions a username header."
+  },
+  "864cd174925c2d35316e465b5615e6bc05dafa13a3dd3d2a1a7492864ec77c57": {
+    "is_ban": false,
+    "reason": "No real personal identity verification is required, only dummy information is requested"
   },
   "8663f50171ec593b3886aefb1d0ee0b0f99c107fcb20a965f6852933a781cf0f": {
     "has_safe_harbor": true,
@@ -14994,6 +15098,10 @@
   "8cef34a468d11fcd1ba56cafc45512d5c567e429d2858fd8b7aefb8d73f4d1e6": {
     "rate": null,
     "reason": "No explicit numeric rate limit or time unit is mentioned, only a general warning against automated tools generating large traffic."
+  },
+  "8cfb2378f3211ccac2b49a479ff59827034b42e3f4ba7f3ee020bee5ce0de081": {
+    "is_ban": true,
+    "reason": "Prohibits running automated scans without prior permission"
   },
   "8cfb2a5f11060f7e2fc5ce5fc416c873b98f05fb92cc9ceab5c49faa75f3549a": {
     "rate": null,
@@ -16783,6 +16891,10 @@
     "is_ban": false,
     "reason": "No personal identity verification is required"
   },
+  "9c706603da66639de9f756455c06de6822ceb7bc9633ce626b2902d600cf6fde": {
+    "is_ban": false,
+    "reason": "The snippet only defines scope for rate limiting/brute-force issues, not a prohibition on using automated scanners"
+  },
   "9c7206d63ae4719fb4895a5cac482f54f7eb4a2cd5f24f3a34615e0fa8c100f3": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
@@ -17047,6 +17159,10 @@
     "is_ban": true,
     "reason": "The snippet explicitly tells testers to avoid using automated scanners, banning the act of scanning."
   },
+  "9ed12de4cbfde0dca8e353815bd470bf6c5c67f8099b4fb77b7b410f4f24de6c": {
+    "is_ban": false,
+    "reason": "The snippet does not forbid using automated scanners, it only describes allowed script execution and rate\u2011limit issues"
+  },
   "9ed2f383bb8f940ce97244e2b03a676ea4eab0f4b3c474699f85f281f3feb511": {
     "is_ban": false,
     "reason": "No restriction on using automated tools, only submission guidelines"
@@ -17246,6 +17362,10 @@
   "a0cf3ec374c85deed67de727ee95226999a2d0da6f503c2025190abf4873f7a3": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it outlines scope and submission rules."
+  },
+  "a0e169688920a98b00efc521642ba57f820bd9b03eb2a3efd06403a5352934bf": {
+    "is_allowed": false,
+    "reason": "The snippet bans reports from automated scanners, indicating no permission to run them"
   },
   "a0efd75f97ac45266cdaf974b1b69e61b32071da6e703885fbc8ff0d148f739f": {
     "is_ban": true,
@@ -20063,6 +20183,10 @@
     "is_ban": false,
     "reason": "The text does not require personal identity verification for participation or payment."
   },
+  "bd1ec86115af0c7e9a256767aa7bc1c988f31bd82f48eb07062aed4cbc2adf58": {
+    "is_ban": false,
+    "reason": "Snippet does not mention automated scanning tools or forbid their use"
+  },
   "bd230fe4ee5bd79c0b35e3f3943ab4691f569390a6d2b6bf68367f6ee29d2494": {
     "is_ban": false,
     "reason": "No requirement for personal identity documents or verification is mentioned"
@@ -20447,6 +20571,10 @@
     "is_ban": false,
     "reason": "No requirement for personal identity documents or verification is mentioned."
   },
+  "c0ffc152b6ed90e722090a506337ca2669bfa782f6f0ed1cb18beb63645adf2a": {
+    "is_ban": true,
+    "reason": "Explicitly tells testers not to use automated scanning tools"
+  },
   "c10f059ca90740f93b7b8a065be26e6ce2974ed3e42a75d3abfebfe9ccbbec05": {
     "has_safe_harbor": false,
     "reason": "The text is incomplete and does not explicitly grant legal safe harbor or promise protection from legal action."
@@ -20634,6 +20762,10 @@
   "c26afa4f8439f85e1036912bc4c5924751a42997357d5b00c3f910f97d6c3e50": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using vulnerability scanners on the program."
+  },
+  "c276ec58efb0bd75caa89322c905d15c330565f1beb883bd8f90af9dea927188": {
+    "is_allowed": false,
+    "reason": "No explicit permission to run automated scanning tools is given"
   },
   "c294cd98e680708d406a290d828f3427b39cab35d419871a9e8f6f499720c147": {
     "has_safe_harbor": true,
@@ -21839,6 +21971,10 @@
     "is_ban": false,
     "reason": "The snippet does not mention or restrict the use of automated scanners/tools against systems."
   },
+  "cd75995a65d2cac28859cf505a7b64cc3d874da30d56d7f092b2e1ebb1ba7b32": {
+    "is_allowed": false,
+    "reason": "The policy excludes issues found through automated testing, denying permission."
+  },
   "cd8d84f2c5d58e2fe97b6e4afd5824731dd79c403f60e9e6ab83c4428a920223": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the act of using automated scanners/tools."
@@ -22487,6 +22623,10 @@
     "implied_safe": true,
     "reason": "The text is welcoming and lacks hostile language, despite no explicit legal safe harbor."
   },
+  "d36d634847c88f6e9b138845b74da79edce2485793eaca7e3e361caacc56e48a": {
+    "is_allowed": true,
+    "reason": "The policy explicitly mentions using automated scanners and provides guidance, indicating permission to run them."
+  },
   "d373b8b616ec32fcf9e8e2df7574a417e01406c8f974677edb83e1722c136433": {
     "is_ban": false,
     "reason": "No restriction on using automated scanning tools is mentioned"
@@ -22938,6 +23078,10 @@
   "d6fc28df82ef5c8259002158be851c9de8153a0aac6f1496d92f8b0cbd6a8136": {
     "has_safe_harbor": true,
     "reason": "The policy explicitly states that activities conducted in strict conformance with the policy will be considered authorized conduct."
+  },
+  "d71b41b33ed5109d0556c59f37bb0dbe899c14dacfb6f69e6a244ce65336648e": {
+    "is_ban": true,
+    "reason": "The snippet explicitly forbids automated testing, banning the act of using automated tools."
   },
   "d7243ccf52023bb6483c09c3fd5a81bf7d3bf02fb85d56d108e5f05bcfce3411": {
     "rate": null,
@@ -23482,6 +23626,10 @@
   "dce0eb5ff6007447aa5ce3c24bdbc54dfe10ea80d2ea5c2527cc30cd0191fbd0": {
     "has_safe_harbor": true,
     "reason": "The policy explicitly states safe harbor and promises no legal action for good faith violations"
+  },
+  "dce97afb174de5d207f5c00f8176b9e91f9a5c92579bca1b4078ab9e6df4c2a6": {
+    "is_allowed": false,
+    "reason": "No explicit permission to run automated scanners is given; only a submission rule mentions automated tool data"
   },
   "dce98c7472180bc59f18f1530c121d8172a991528e19f311044e062dadf9e8ed": {
     "has_safe_harbor": false,
@@ -24811,6 +24959,10 @@
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payout."
   },
+  "ea6128847ac8bc8ab908385a0595ae9a5a4f489bcd31c80d234927c04439a68e": {
+    "is_ban": true,
+    "reason": "The snippet directly prohibits the tester from performing automated scanning or testing."
+  },
   "ea73924f4c88da78869dea92def071caf43682ed6fe8abcb09933b68f0659775": {
     "implied_safe": true,
     "reason": "The text is welcoming, defines scope/rewards, and contains no hostile or threatening language."
@@ -25939,6 +26091,10 @@
     "implied_safe": true,
     "reason": "The program text is welcoming and contains no hostile or threatening language."
   },
+  "f5178a9225fa56bdf5434e918471f85dbcce5a528a85c6ee9f879abc56db1b4e": {
+    "is_allowed": false,
+    "reason": "No explicit permission to run automated scanners/tools is stated"
+  },
   "f519bf7662050ad05237667eb47f982db9696334d924c43b59d1cbce613abaae": {
     "has_safe_harbor": true,
     "reason": "The policy explicitly pledges not to initiate legal action against researchers who adhere to the program's rules."
@@ -26439,6 +26595,10 @@
     "is_ban": false,
     "reason": "The snippet restricts the rate of automated scanning but does not ban the act of using automated tools."
   },
+  "f9a09c9ee74ab5a75f381d979df0be0a1fc40052573d7f192175507ddc3a41a5": {
+    "is_ban": false,
+    "reason": "The snippet does not prohibit using automated scanners, only mentions pivoting and exploitation actions"
+  },
   "f9a99a8b0a1c1e4d1a39e9352721012832e1d7ca70725ea7b93e96165621d2bd": {
     "is_out": false,
     "reason": "The version number '6.0.29' is likely part of an in-scope domain or asset, not explicitly excluded."
@@ -26590,6 +26750,10 @@
   "fb1b2a56b1d5b25ab1c7aeb72fd87e96633bf5e8fa59ea02291671231c1e7377": {
     "is_ban": false,
     "reason": "The text does not require personal identity verification for participation or payment."
+  },
+  "fb1c9d0dc192a6b25486fae8051fa3bd2d3c39c5568aacaca5e8118016724777": {
+    "is_ban": false,
+    "reason": "No requirement for personal identity documents or verification is stated"
   },
   "fb2548bf0e91ac09607accea6e1b0256f5694c4eb5055c554db2912da530606b": {
     "rate": 2.0,
@@ -26910,6 +27074,10 @@
   "fe37a4dddafb7d03302697847dcfb2508bcbbe87e419a5da40ff2b9dd6d764a5": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using automated scanners/tools."
+  },
+  "fe3995c57b49760104b5ff32edc11a0d45769e3aa5ddca4f3dea6a000d910b8e": {
+    "is_allowed": false,
+    "reason": "Snippet bans reports from automated tools, indicating no permission to run scanners"
   },
   "fe424369875be53eac702cacca9567d9adb90dac8ceba6e3f974886126bb7a1e": {
     "is_allowed": false,
