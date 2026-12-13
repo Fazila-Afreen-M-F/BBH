@@ -10,7 +10,7 @@ linkedin	requires ID verification (HackerOne: ID verification required to submit
 priceline	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
 concretecms	no in-scope domains (scope unknown/empty)	0
 spacexsi	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	21
-basecamp	not open (submission_state=paused)	5
+basecamp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
 slack	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	12
 tinder	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 publitas	not open (submission_state=paused)	0
@@ -59,7 +59,7 @@ github	requires ID verification (HackerOne: ID verification required to submit t
 paypal	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	31
 matomo	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 badoo	not open (submission_state=paused)	0
-trellix	automation ban: [AI-confirmed ban, no regex match]	2
+trellix	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 starbucks	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 spotify	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	14
 ibm	no in-scope domains (scope unknown/empty)	0
@@ -77,10 +77,10 @@ versioncake	no in-scope domains (scope unknown/empty)	0
 homebargains	not open (submission_state=paused)	2
 quora	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 codeigniter	not open (submission_state=paused)	1
-equifax	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	231
+equifax	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	236
 bestbuy	no in-scope domains (scope unknown/empty)	0
 goldmansachs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	22
-msd	automation ban: [AI-confirmed ban, no regex match]	2
+msd	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 fetlife	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 bime	not open (submission_state=paused)	0
 gm	no in-scope domains (scope unknown/empty)	0
@@ -92,7 +92,7 @@ rubygems	automation ban: [AI-confirmed ban, no regex match]	2
 paragonie	not open (submission_state=paused)	0
 kiwicom	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 bitaccess	not open (submission_state=paused)	0
-mariadb	automation ban: [AI-confirmed ban, no regex match]	1
+mariadb	not open (submission_state=paused)	1
 mainwp	not open (submission_state=paused)	0
 phpbb	no in-scope domains (scope unknown/empty)	0
 dyson	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	61
@@ -130,20 +130,18 @@ alvosec	not open (submission_state=paused)	5
 sony	no in-scope domains (scope unknown/empty)	0
 nintendo	no in-scope domains (scope unknown/empty)	0
 mapsmarker_com_e_u	not open (submission_state=paused)	0
-nutanix	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
 discourse	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 rbkmoney	not open (submission_state=paused)	0
 oportun_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	44
 homebrew	not open (submission_state=paused)	0
-weblate	not open (submission_state=paused)	1
+weblate	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 roblox	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 rocket_chat	not open (submission_state=paused)	2
-autodesk	automation ban: [AI-confirmed ban, no regex match]	1
+autodesk	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 teradici	not open (submission_state=paused)	0
-stellar	not open (submission_state=paused)	0
+stellar	no in-scope domains (scope unknown/empty)	0
 parrot_sec	not open (submission_state=paused)	1
-bitwarden	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
-omise	not open (submission_state=paused)	6
+omise	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 wink_jq3al	not open (submission_state=paused)	0
 bumble	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	39
 infogram	not open (submission_state=paused)	1
@@ -184,7 +182,7 @@ s-pankki	requires ID verification (HackerOne: ID verification required to submit
 hannob	not open (submission_state=paused)	0
 chaturbate	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
 cfptime	not open (submission_state=paused)	1
-marriott	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	57
+marriott	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	58
 nisc	no in-scope domains (scope unknown/empty)	0
 chainlink	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 eslint	not open (submission_state=paused)	1
@@ -194,7 +192,7 @@ flickr	requires ID verification (HackerOne: ID verification required to submit t
 defectdojo	no in-scope domains (scope unknown/empty)	0
 mercadolibre	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	66
 creditkarma	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
-urbancompany	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
+urbancompany	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 expediagroup_bbp	not open (submission_state=paused)	51
 sweatco_ltd	not open (submission_state=paused)	0
 fanduel	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
@@ -226,7 +224,7 @@ gocardless_bbp	requires ID verification (HackerOne: ID verification required to 
 raivo	not open (submission_state=paused)	0
 replyify	not open (submission_state=paused)	5
 mailtime_technology_inc	not open (submission_state=paused)	0
-worklytics	rate limit below 5/s (found: 1.0)	1
+worklytics	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 amitree_inc	not open (submission_state=paused)	1
 lark_technologies	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	13
 solidus	no in-scope domains (scope unknown/empty)	0
@@ -241,7 +239,7 @@ mtn_group	automation ban: [AI-confirmed ban, no regex match]	447
 box_private	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	8
 investnext	not open (submission_state=paused)	4
 uphabit	not open (submission_state=paused)	2
-palo_alto_software	automation ban: [AI-confirmed ban, no regex match]	4
+palo_alto_software	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 stripo	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 overloop	not open (submission_state=paused)	1
 jnj_mobile	not open (submission_state=paused)	0
@@ -255,7 +253,7 @@ exodus	requires ID verification (HackerOne: ID verification required to submit t
 thomsonreuters-public	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 hcl_software	no in-scope domains (scope unknown/empty)	0
 amazonvrp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	29
-lemlist	not open (submission_state=paused)	5
+lemlist	automation ban: [AI-confirmed ban] , Not Applicable or Spam are not disclosed. A duplicate may b	5
 picsart	automation ban: [AI-confirmed ban, no regex match]	15
 usps	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	17
 earny	not open (submission_state=paused)	3
@@ -270,14 +268,14 @@ simple_poll	automation ban: [AI-confirmed ban, no regex match]	2
 standard_notes	not open (submission_state=paused)	0
 hostinger	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	8
 aiven_ltd	not open (submission_state=paused)	5
-td-bank	automation ban: [AI-confirmed ban, no regex match]	19
+td-bank	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	19
 faraday_inc	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	8
 r3	no in-scope domains (scope unknown/empty)	0
 btfs	not open (submission_state=paused)	0
 stagingdoteverydotorg	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 cirrusinsight	not open (submission_state=paused)	2
 gener8	not open (submission_state=paused)	1
-flexport_vdp	automation ban: [AI-confirmed ban, no regex match]	2
+flexport_vdp	automation ban: [human supervision required] Unattended	2
 cedars-sinai	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	39
 logsnitch	not open (submission_state=paused)	8
 shein	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
@@ -294,9 +292,7 @@ cs_money	requires ID verification (HackerOne: ID verification required to submit
 vendasta	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	11
 figma	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 launchdarkly	not open (submission_state=paused)	5
-zebra_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	55
 blackrock	automation ban: [AI-confirmed ban] , and immediately contact BlackRock. This step protects any p	2
-finra	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 polygon-technology	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 callsign	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 estee-lauder	not open (submission_state=paused)	471
@@ -304,7 +300,7 @@ rebellion-defense	not open (submission_state=paused)	6
 aig	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
 dropcontact	not open (submission_state=paused)	1
 tiktok	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	23
-john-deere	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2063
+john-deere	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2077
 8x8-bounty	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	91
 hudapp	not open (submission_state=paused)	5
 cbre	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8657
@@ -325,7 +321,7 @@ judgeme	requires ID verification (HackerOne: ID verification required to submit 
 on	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 stripe	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	17
 paystack-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
-costco	automation ban: [AI-confirmed ban, no regex match]	12
+costco	automation ban: [human supervision required] fully autonomous testing	12
 fiserv	automation ban: [AI-confirmed ban, no regex match]	847
 pfizer	no in-scope domains (scope unknown/empty)	0
 hypr-corp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
@@ -336,7 +332,7 @@ jetblue	no explicit automation permission (silent): [No automation ban found, bu
 glovo	not open (submission_state=paused)	0
 global-payments	not open (submission_state=paused)	9
 dib-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	733
-mtb	automation ban: [AI-confirmed ban, no regex match]	4
+mtb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 compass-bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 trendyol	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 fastify	not open (submission_state=paused)	0
@@ -356,7 +352,7 @@ zooplus	requires ID verification (HackerOne: ID verification required to submit 
 krisp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
 servicenow-disclosure	automation ban: [AI-confirmed ban, no regex match]	3
 tesco	automation ban: [AI-confirmed ban, no regex match]	14
-newegg	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
+newegg	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
 semtech	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	35
 octopus-energy	no in-scope domains (scope unknown/empty)	0
 hy-vee	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
@@ -371,7 +367,7 @@ caterpillar	no in-scope domains (scope unknown/empty)	0
 blend-labs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 apnic	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	14
 pagerduty	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	9
-redis-vdp	automation ban: [AI-confirmed ban, no regex match]	6
+redis-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	6
 moonpay	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	18
 veeam	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 godaddy-vdp	no in-scope domains (scope unknown/empty)	0
@@ -411,13 +407,13 @@ modern_treasury	requires ID verification (HackerOne: ID verification required to
 notion	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 wisdomtree	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 productboard	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-yuga_labs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
+yuga_labs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 abercrombie_fitch_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 kkr_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	60
 abercrombie_fitch	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 abb	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1062
 zabbix	not open (submission_state=paused)	0
-fifth_third_bank_vdp	automation ban: [AI-confirmed ban, no regex match]	68
+fifth_third_bank_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	68
 arkose_labs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	8
 mergify	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 rei_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
@@ -433,13 +429,12 @@ magic-eden	requires ID verification (HackerOne: ID verification required to subm
 greenfly	not open (submission_state=paused)	2
 pornbox	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 abn_amro_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	18
-superbet	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	22
+superbet	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	23
 okg	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 redox_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
 tron_dao	no in-scope domains (scope unknown/empty)	0
 stripchat	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 mozilla	not open (submission_state=paused)	21
-fertitta_entertainment	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	21
 truist_financial	automation ban: [AI-confirmed ban] ms reside, (ii) data traffic is routed or (iii) the researche	14
 eero	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 anker	no in-scope domains (scope unknown/empty)	0
@@ -448,9 +443,8 @@ six-group	requires ID verification (HackerOne: ID verification required to submi
 ring	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 toolsforhumanity	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
 alshaya	automation ban: [AI-confirmed ban] ibited. You must notify Alshaya immediately if you access, mo	161
-visa	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	172
+visa	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	176
 oaknorth_bank	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-aven_response	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 bykea	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	13
 aon	automation ban: [AI-confirmed ban] name> * Execute: id, hostname, pwd (though, technically cat a	250
 inditex	no in-scope domains (scope unknown/empty)	0
@@ -468,38 +462,37 @@ temu	requires ID verification (HackerOne: ID verification required to submit to 
 banco_bmg	not open (submission_state=paused)	3
 netflix	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	17
 wellhive	automation ban: [AI-confirmed ban] ny connected services, fall outside this policy and should be	4
-corebridge_financial	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	20
+corebridge_financial	automation ban: [AI-confirmed ban, no regex match]	20
 unico_idtech	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	8
 interco_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	20
 chia_network	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 lowes	automation ban: [AI-confirmed ban, no regex match]	5
 singlestore	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	12
 nimiq	not open (submission_state=paused)	0
-tomtom	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
+tomtom	automation ban: [AI-confirmed ban, no regex match]	3
 ion	automation ban: [AI-confirmed ban, no regex match]	1444
 walt_io	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
 klarna	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 agoda-public	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
-mintel	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	23
+mintel	rate limit below 5/s (found: 2.0)	23
 hpe_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	203
-finnair_vdp	automation ban: [AI-confirmed ban, no regex match]	26
+finnair_vdp	automation ban: [human supervision required] unattended	26
 6sense-vdp	automation ban: [AI-confirmed ban, no regex match]	1
 peloton	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-lpl_financial-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+lpl_financial-vdp	automation ban: [AI-confirmed ban, no regex match]	2
 bumba_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 circle-bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 varonis	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 aws_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-itau_unibanco	automation ban: [AI-confirmed ban, no regex match]	111
+itau_unibanco	not open (submission_state=paused)	111
 liverpool_victoria	no in-scope domains (scope unknown/empty)	0
 starbucks_china	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 starbucks_japan	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
 bill_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-supabase	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	7
-nba-public	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	458
+supabase	automation ban: [AI-confirmed ban, no regex match]	7
+nba-public	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	451
 pepsico_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	169
 recreation_gov_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
-qinetiq	automation ban: [AI-confirmed ban, no regex match]	15
 syfe_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 verily_life_sciences	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 adevinta_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	19
@@ -508,7 +501,6 @@ oppo_bbp	requires ID verification (HackerOne: ID verification required to submit
 kaseya	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	36
 penn_entertainment	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	8
 neon_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
-vf-corporation-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 bcny	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 kraken-tech	no in-scope domains (scope unknown/empty)	0
 hemi_labs_vdp	not open (submission_state=paused)	6
@@ -517,7 +509,7 @@ northerntechhq	not open (submission_state=paused)	1
 baird_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 whoop_bug_bounty	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 hyland_software	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-hex	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
+hex	not open (submission_state=paused)	3
 hotmartvdp	automation ban: [AI-confirmed ban] * No Data deletion / alter is allowed * Minimize the mayhem. 	1
 coupang	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	57
 dust	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
@@ -528,7 +520,7 @@ experian	no in-scope domains (scope unknown/empty)	0
 hertz	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 worldpay	not open (submission_state=paused)	3
 citi_group	no in-scope domains (scope unknown/empty)	0
-tbs-sct	automation ban: [AI-confirmed ban, no regex match]	20
+tbs-sct	rate limit below 5/s (found: 1.1574074074074073e-05)	20
 tucows_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	11
 meesho_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
 braze_inc	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
@@ -538,7 +530,7 @@ lovable-vdp	automation ban: [AI-confirmed ban, no regex match]	5
 netscaler_public_program	no in-scope domains (scope unknown/empty)	0
 1win_com	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
 vercel-open-source	not open (submission_state=paused)	0
-regions_financial	automation ban: [AI-confirmed ban] oS/Spam) *Do NOT attack, in any way, our end users, or engage	19
+regions_financial	automation ban: [AI-confirmed ban] /Spam) - Do NOT attack, in any way, our end users, or engage 	18
 british_airways_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 robinhood_markets	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	16
 robinhood	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
@@ -546,7 +538,7 @@ bankunited	no explicit automation permission (silent): [No automation ban found,
 docusign	no in-scope domains (scope unknown/empty)	0
 mufg-vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 vueling_vdp	not open (submission_state=paused)	1
-henkel_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	275
+henkel_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	279
 mueller_water_products_vdp	no in-scope domains (scope unknown/empty)	0
 doordash	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 twilio	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	19
@@ -557,6 +549,7 @@ mod_supply_chain_vdp	no explicit automation permission (silent): [No automation 
 cognition	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	5
 luminor	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 tines_automation_vdp	requires ID verification: [AI-implied ID requirement, no explicit language]	2
+taxwell-vdp	automation ban: [human supervision required] Human Oversight	6
 discover-vdp	automation ban: [AI-confirmed ban] tems reside, (ii) data traffic is routed or (iii) the researc	2
 essity	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	449
 coupang_tw	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	45
@@ -575,8 +568,8 @@ xp_inc_vdp	no explicit automation permission (silent): [No automation ban found,
 nebius_ai_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	16
 assa_abloy_americas	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	21
 verisk_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
-coindcx_vdp	automation ban: [AI-confirmed ban] e strictly forbidden. * Avoid tests that could cause degradat	2
+coindcx_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 vercel_sandbox	not open (submission_state=paused)	0
-common_codes	no in-scope domains (scope unknown/empty)	0
-gcash_vdp	automation ban: [AI-confirmed ban, no regex match]	4
+common_codes	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
+gcash_vdp	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	4
 omarchy	no in-scope domains (scope unknown/empty)	0

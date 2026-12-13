@@ -948,6 +948,7 @@
 *uat.marriott.com
 *vc.logitech.com
 *vintedpay.com
+1040.com
 10bis.co.il
 10x.redoxengine.com
 1w.cash
@@ -1975,6 +1976,7 @@ download.krisp.ai
 download.opera.com
 dr-cf.*.aws.indriverapp.com
 dr-gw-cf.euce1.indriverapp.com
+drakesoftware.com
 dropbox.com
 dropbox.com/paper
 dxc.episerver.net
@@ -3502,6 +3504,7 @@ secure.newegg.com
 secure.thefork.com
 secure.tumblr.com
 secure.unico.io
+securefilepro.com
 securemail.usaa.com
 securesignin.neogov.com
 securesignin.powerdms.com
@@ -3748,9 +3751,12 @@ takeaway.com
 tapi-demo.etoro.com
 tapi-real.etoro.com
 tax.audible.com
+taxact.com
 taxi.booking.com
 taxify.eu
 taxis.booking.com
+taxwell.com
+taxwell.org
 teammate.indriver.io
 teams.krisp.ai
 technik.autobild.de
