@@ -117,6 +117,7 @@
 *.as-nmt.de
 *.asadcdn.com
 *.asana.biz
+*.aspirafocus.com
 *.assurancewireless.com
 *.atairbnb.com
 *.atg.se
@@ -167,6 +168,7 @@
 *.bykea.net
 *.byspotify.com
 *.bz-berlin.de
+*.c1nacloud.com
 *.call-control.ie
 *.canva-apps.cn
 *.canva-apps.com
@@ -204,7 +206,9 @@
 *.cognitiveperformer.com
 *.coinbase-corp.com
 *.coinbase.com
+*.cokeonena.com
 *.computerbild.de
+*.conaservices.com
 *.connect.coca-cola.com
 *.consumer.worldcoin.org
 *.cornershop.io/*
@@ -225,6 +229,7 @@
 *.dash.ai
 *.dashlane.com
 *.dcfgateway.marriott.com
+*.delphidisplay.com
 *.demo.bp.mortgagechoice.com.au
 *.deriv.cloud
 *.deriv.com
@@ -290,6 +295,7 @@
 *.epicgames.com
 *.epicgames.dev
 *.estccdn.com
+*.estratex.com
 *.etoro.com
 *.etsy.com
 *.eu.floqast.app
@@ -325,6 +331,7 @@
 *.germany.politico.eu
 *.gesundheitsverbund.at
 *.gethypr.com
+*.getsling.com
 *.github.net
 *.githubapp.com
 *.githubusercontent.com
@@ -388,6 +395,7 @@
 *.humio.com
 *.hypermint.com
 *.hypr.com
+*.ibizdna.com
 *.iciparisxl.be
 *.iciparisxl.lu
 *.iciparisxl.nl
@@ -549,6 +557,7 @@
 *.mysqueezebox.com
 *.myteksi.com
 *.myteksi.net
+*.nestle.com
 *.network-auth.com
 *.nexuzhealth.pro
 *.nflxext.com
@@ -609,6 +618,7 @@
 *.people.vinted.*
 *.petbook-magazine.com/
 *.petbook.de
+*.phrasingpro3.com
 *.pipopay.com
 *.platacard.mx
 *.platformservices.io
@@ -642,6 +652,10 @@
 *.qaglobal-liquidity.gs.com
 *.quixel.com
 *.ra.roblox.com
+*.rallyforestaurants.com
+*.rallyforrestaurant.com
+*.rallyforrestaurants.com
+*.rallyforrestaurants.org
 *.rbx.com
 *.realestate.com.au
 *.recko.io
@@ -657,6 +671,7 @@
 *.rentalcars.com
 *.report.uat.proptrack.com
 *.reposify.com
+*.reserveamerica.com
 *.rgfstaffing.be
 *.rivian.com
 *.roblox.com
@@ -791,6 +806,9 @@
 *.tinderops.net
 *.tinderwebstaging.com
 *.tmall.com
+*.toast.org
+*.toasttab.com
+*.toasttakeout.com
 *.tomorrowland.com
 *.tools.thefork.tech
 *.toolsforhumanity.com
@@ -914,6 +932,7 @@
 *.xiaomiprint.com
 *.xiaomiwear.com
 *.xiaomiyoupin.com
+*.xtrachef.com
 *.xunkid.com
 *.xunkids.com
 *.yadifa.eu
@@ -1053,6 +1072,7 @@ aiassistant.stage.vismaonline.com
 aiven.io
 aivencloud.com
 akismet.com
+albertarelm.com
 alert.logitech.com
 alertmanager.fr.cloud.gov
 alerts.ninjakiwi.com
@@ -1301,6 +1321,7 @@ app.drogas.lv
 app.ecwid.com
 app.faraday.ai
 app.fing.com
+app.fireflyreservations.com
 app.frontapp.com
 app.geneva-staging.chat
 app.geneva-staging.com
@@ -1620,6 +1641,8 @@ campaign.theperfumeshop.com
 campaign.trekpleister.nl
 campaign.watsons.com.tr
 campaigns.theperfumeshop.com
+campitks.com
+campitks.gov
 cancellation.prod.ps.welt.de
 candle-src.etoro.com
 candle.etoro.com
@@ -2369,6 +2392,7 @@ https://c.realme.com/global/
 https://c.realme.com/id/
 https://c.realme.com/in/
 https://c.realme.com/ru/
+https://can-psapi-rest.reserveamerica.com/ps-api-rest-service/
 https://cas-cf.euce1.indriverapp.com/api/passkey
 https://cloud.oppo.com/
 https://collabora.stg.inspectorio.com
@@ -2452,6 +2476,7 @@ https://platform.nexo.com/api/trading/advanced/facade/api/v1/withdraw
 https://play.google.com/store/apps/details?id=com.flipkart.android
 https://portal.3cx.com
 https://portal.exoscale.com/
+https://psapi-rest.reserveamerica.com/ps-api-rest-service/
 https://pt-runner.app.ridewithvia.com
 https://radio.api.soundtrackyourbrand.com/
 https://raptor*.bykea.net
@@ -2702,6 +2727,7 @@ labs.data.gov
 landing.ryadom.kz
 lando.services.mozilla.com
 lapi.yellowblocks.me
+larimercamping.com
 lark-frontier.byteoversea.com
 larksuite.com
 lastpass.com
@@ -2717,6 +2743,7 @@ learningmanagerstage4.adobe.com
 legacy-blockexplorer.electroneum.com
 lego.me
 library.elementor.com
+licenses.wildlife.ca.gov
 lieferando.de
 life.pulsepoint.com
 lifeapi.pulsepoint.com
@@ -3162,6 +3189,7 @@ paasportal.episerver.net
 packages.cortexpowered.com
 pages.indriverapp.com
 pages.tw.coupang.com
+parks.saskatchewan.ca
 parse.ly
 partner-webhook.remitly.io
 partner.apps.monash.edu
@@ -3216,6 +3244,7 @@ payoneer.com.cn
 pc-cf.*.aws.indriverapp.com
 pc-gw-cf.*.aws.indriverapp.com
 pc-gw-scf.sa.apse1.aws.indriverapp.com
+peiprovincialparks.ca
 pentest-app.onetrust.com
 peopleview.naspers.com
 perforce.embark.net
@@ -3472,6 +3501,7 @@ sandbox-api.fireblocks.io
 sandbox-royal.securegateway.com
 sandbox.fireblocks.io
 sandbox.securegateway.com
+saskatchewanhal.ca
 sb-console-api.fireblocks.io
 sb-mobile-api.fireblocks.io
 sc-cf.*.aws.indriverapp.com
@@ -3562,6 +3592,7 @@ share.portswigger.net
 shared-services-prod.redteclab.de
 shop-id.tokopedia.com
 shop-pay-app-api.truelayer.com
+shop.albertaparks.ca
 shop.app
 shop.dyson.co.za
 shop.dyson.tw
@@ -3873,6 +3904,7 @@ usercontent.koho.ca
 userprofile-acc.landmarkcinemas.com
 userprofile-ui.landmarkcinemas.com
 users-api.truelayer.com
+utahdraws.com
 utils.ukrn.io
 utv.usaa.com
 v.utv.usaa.com
@@ -3915,6 +3947,7 @@ volans.tech
 vpe-us.underarmour.com
 vpn.mozilla.org
 vroid.com
+vtstateparks-visit.com
 vtxapp9d.underarmour.com
 vtxapp9p.underarmour.com
 vtxapp9q.underarmour.com
