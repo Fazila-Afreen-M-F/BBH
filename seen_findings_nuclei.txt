@@ -18,6 +18,7 @@
 [config-json-exposure-fuzz:api_credentials] [http] [critical] https://music.amazon.in/config.json [""token":"yFp9JUXZR70eLlY/vUL0IubrMsvsX5snDvUZ6kVJFL0=""] [path="/config.json"]
 [config-json-exposure-fuzz:api_credentials] [http] [critical] https://music.amazon.it/config.json [""token":"Q3XIuWVP1J9HxJr/2MYiENg5ok6ygjzVA6KO1Fkn2NU=""] [path="/config.json"]
 [mobotix-default-credentials] [http] [high] https://platform.development.blis.com/control/userimage.html
+[node-express-dev-env] [http] [medium] https://mnt-ordersmart.c1nacloud.com
 [openbmcs-ssrf] [http] [medium] https://bi-ap-southeast-1.alibabacloud.com/php/query.php
 [openbmcs-ssrf] [http] [medium] https://bi-ap-southeast-5.alibabacloud.com/php/query.php
 [openbmcs-ssrf] [http] [medium] https://bi-cn-hongkong.alibabacloud.com/php/query.php
