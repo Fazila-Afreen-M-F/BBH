@@ -195,3 +195,4 @@ timestamp_utc,platform,total_discovered,included,excluded,skipped,excluded_domai
 2026-12-07T12:53:06Z,YesWeHack,50,0,50,0,555,0,47820603052
 2026-12-07T12:55:48Z,Bugcrowd,296,0,296,0,6,0,47820603052
 2026-12-07T13:01:36Z,HackenProof,334,1,333,0,183,0,47820603052
+2026-12-13T07:43:26Z,HackerOne,594,19,575,0,30080,0,49072882955
