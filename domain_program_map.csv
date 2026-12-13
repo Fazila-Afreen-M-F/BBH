@@ -1,5 +1,4 @@
 domain,platform,keyword
-nicehash.com,hackenproof,nicehash-mining-platform
 appsecfa.tfaforms.net,hackerone,formassembly
 app.formassembly.com,hackerone,formassembly
 formassembly.com,hackerone,formassembly
@@ -298,3 +297,4 @@ https://*.belvilla.com,hackerone,prism_vdp
 https://*.dancenter.dk,hackerone,prism_vdp
 https://*.g6hospitality.com,hackerone,prism_vdp
 kilo.ai,intigriti,e0ac2c7c-c509-4afd-9c1b-ad8254e2d705
+nicehash.com,hackenproof,nicehash-mining-platform

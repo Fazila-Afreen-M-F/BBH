@@ -16,7 +16,7 @@ allbridge	not open (state=paused)	0
 alphasec-web-and-smart-contracts	not active (status=Completed)	0
 alphax-exchange	not active (status=Completed)	0
 amlbot-kyt-web	automation ban: [AI-confirmed ban, no regex match]	1
-amlbot-web	safe harbor not confirmed: no safe-harbor language found in full policy text	1
+amlbot-web	automation ban: [AI-confirmed ban, no regex match]	1
 ample-smart-contracts	automation ban: [AI-confirmed ban, no regex match]	4
 aptos-function-values	not active (status=Completed)	0
 aptos-network	no in-scope domains (scope unknown/empty)	0
@@ -31,41 +31,41 @@ asymetrix-protocol	not active (status=Completed)	0
 asymetrix-web	not active (status=Completed)	0
 atomone	requires ID verification: [structured API kyc_required=true]	1
 aurora-smart-contract	requires ID verification: [structured API kyc_required=true]	2
-aurora-web	automation ban: [AI-confirmed ban, no regex match]	1
+aurora-web	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 avalanche-bridge	not active (status=Completed)	0
 avalanche-protocol	not active (status=Completed)	0
 avalanche-websites-and-apis	not active (status=Completed)	0
-backpack-web-and-api	no in-scope domains (scope unknown/empty)	0
+backpack-web-and-api	automation ban: [AI-confirmed ban, no regex match]	1
 bag-labs-web	not active (status=Completed)	0
 biconomy-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
 bigone-global-exchange	automation ban: [AI-confirmed ban, no regex match]	2
 bigone-hack-bounty-program	not active (status=Completed)	0
-bingx-exchange	safe harbor not confirmed: no safe-harbor language found in full policy text	1
+bingx-exchange	automation ban: [AI-confirmed ban, no regex match]	2
 bit-dot-com	not active (status=Completed)	0
 bitcastle-web	not active (status=Completed)	0
 bitdelta	requires ID verification: [structured API kyc_required=true]	1
 bitexen-smart-contracts	not open (state=paused)	0
 bitexen-web-and-app	not open (state=paused)	0
 bitforex	not active (status=Completed)	0
-bitkan-web-and-mobile	safe harbor not confirmed: no safe-harbor language found in full policy text	1
+bitkan-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
 bitkub	automation ban: [AI-confirmed ban, no regex match]	1
 bitkub-blockchain-technology	automation ban: [AI-confirmed ban, no regex match]	4
-bitkub-capital-group-holdings	automation ban: [AI-confirmed ban, no regex match]	4
+bitkub-capital-group-holdings	automation ban: [AI-confirmed ban, no regex match]	5
 bitmart-exchange	not open (state=paused)	0
 bitmart-post-incident-forensics-bounty-hunt	not open (state=paused)	0
 bitrue	automation ban: [AI-confirmed ban, no regex match]	2
 bitstorage-web-and-api	not active (status=Completed)	0
 bittrex	not active (status=Completed)	0
-bitunix-web	no in-scope domains (scope unknown/empty)	0
+bitunix-web	automation ban: [AI-confirmed ban, no regex match]	1
 bkex	not active (status=Completed)	0
-blockchain-dot-com	requires ID verification: [structured API kyc_required=true]	1
+blockchain-dot-com	requires ID verification: [structured API kyc_required=true]	2
 blofin-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
 bluefin-coin-contracts	requires ID verification: [structured API kyc_required=true]	1
 bluefin-dex-contracts	requires ID verification: [structured API kyc_required=true]	1
 bluefin-spot-contracts	requires ID verification: [structured API kyc_required=true]	1
 bluefin-web	automation ban: [AI-confirmed ban, no regex match]	1
 btcturk-hack-recovery-program	not active (status=Completed)	0
-btse-bug-bounty-program	no in-scope domains (scope unknown/empty)	0
+btse-bug-bounty-program	no explicit automation permission (silent): 	1
 bucket-protocol-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 bullbit-qa-testing	not active (status=Completed)	0
 bunicorn-1	not active (status=Completed)	0
@@ -74,17 +74,17 @@ camino-network-protocol	not active (status=Completed)	0
 celestia	no in-scope domains (scope unknown/empty)	0
 cetus-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 cetus-web	automation ban: [AI-confirmed ban, no regex match]	1
-cex-dot-io-web-and-mobile	no in-scope domains (scope unknown/empty)	0
+cex-dot-io-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
 chainstack	automation ban: [AI-confirmed ban] - Do not use automated web scanners that generate excessive t	2
 citex-web-and-api	not active (status=Completed)	0
 citrea-protocol-and-smart-contracts	requires ID verification: [structured API kyc_required=true]	5
-citrea-web-and-apps	no in-scope domains (scope unknown/empty)	0
+citrea-web-and-apps	requires ID verification: [structured API kyc_required=true]	1
 civic-smart-contracts	not active (status=Completed)	0
 codex-exchange	not active (status=Completed)	0
-coin98	no in-scope domains (scope unknown/empty)	0
+coin98	automation ban: [AI-confirmed ban, no regex match]	1
 coindcx-recovery-bounty-program	not active (status=Completed)	0
 coinex-web-and-mobile	not active (status=Completed)	0
-coingecko	automation ban: [AI-confirmed ban, no regex match]	1
+coingecko	automation ban: [AI-confirmed ban, no regex match]	2
 coinmetro-exchange	not active (status=Completed)	0
 coinsbit	not active (status=Completed)	0
 coinstore	automation ban: [AI-confirmed ban, no regex match]	2
@@ -113,8 +113,8 @@ dexe-protocol-smart-contracts	requires ID verification: [structured API kyc_requ
 dexx-web-and-mobile	not active (status=Completed)	0
 dione-protocol	not active (status=Completed)	0
 dodo-v3	not active (status=Completed)	0
-dodofeerouteproxy-smart-contract	automation ban: [AI-confirmed ban, no regex match]	1
-dodolimitorder-smart-contract	automation ban: [AI-confirmed ban, no regex match]	1
+dodofeerouteproxy-smart-contract	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
+dodolimitorder-smart-contract	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 dop-protocol	not active (status=Completed)	0
 doubleup-smart-contracts	not active (status=Completed)	0
 doubleup-web	not active (status=Completed)	0
@@ -122,7 +122,7 @@ dragon-king	not active (status=Completed)	0
 ember-evm-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 ember-vaults-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 emojicoin-dot-fun-frontend	not active (status=Completed)	0
-enkrypt-wallet	safe harbor not confirmed: no safe-harbor language found in full policy text	1
+enkrypt-wallet	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 envelop-smart-contracts	not active (status=Completed)	0
 evaa-smart-contracts	not open (state=paused)	0
 evaa-web	automation ban: [AI-confirmed ban, no regex match]	1
@@ -135,10 +135,10 @@ filmio-smart-contracts	not active (status=Completed)	0
 filmio-web-and-api	not active (status=Completed)	0
 fitburn-smart-contracts	not active (status=Completed)	0
 fitburn-web-and-mobile	not active (status=Completed)	0
-flipster-web-and-mobile	no in-scope domains (scope unknown/empty)	0
+flipster-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
 flow-protocol	automation ban: [AI-confirmed ban, no regex match]	1
 flow-wallet	not open (state=paused)	0
-flow-web	automation ban: [AI-confirmed ban] ause denial-of-service to the network, hosts, applications, o	1
+flow-web	automation ban: [AI-confirmed ban] ause denial-of-service to the network, hosts, applications, o	2
 flowx-clmm-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 fmcpay-web-and-mobile	not active (status=Completed)	0
 gate	automation ban: [AI-confirmed ban, no regex match]	1
@@ -156,10 +156,10 @@ haedal-smart-contracts	requires ID verification: [structured API kyc_required=tr
 hinkal-bug-bounty	requires ID verification: [structured API kyc_required=true]	1
 horizon-protocol-smart-contracts	not active (status=Completed)	0
 hotbit	not active (status=Completed)	0
-hotcoin-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
+hotcoin-web-and-mobile	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 htx	not active (status=Completed)	0
 humanode-competitive-developer-initiative-program	not active (status=Completed)	0
-hyperbridge-protocol	safe harbor not confirmed: no safe-harbor language found in full policy text	1
+hyperbridge-protocol	automation ban: [AI-confirmed ban, no regex match]	1
 idos-apps-and-sc-1	automation ban: [AI-confirmed ban, no regex match]	2
 impermax-finance-smart-contracts	not active (status=Completed)	0
 inceptionlrt-smart-contracts	not active (status=Completed)	0
@@ -195,9 +195,9 @@ metamask-validator-staking-smart-contracts	not active (status=Completed)	0
 momentum-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 monday-trade-web	automation ban: [AI-confirmed ban, no regex match]	1
 multipli-smart-contracts	automation ban: [AI-confirmed ban] * Do NOT use automated scanners that generate massive traffic	2
-multipli-web	no in-scope domains (scope unknown/empty)	0
+multipli-web	automation ban: [AI-confirmed ban, no regex match]	1
 mybucks-dot-online-wallet-cracking-challenge	not active (status=Completed)	0
-myetherwallet	safe harbor not confirmed: no safe-harbor language found in full policy text	2
+myetherwallet	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
 nado-smart-contracts	automation ban: [AI-confirmed ban, no regex match]	1
 nado-web	automation ban: [AI-confirmed ban, no regex match]	1
 navi-protocol	no in-scope domains (scope unknown/empty)	0
@@ -208,17 +208,17 @@ near-intents-sdk	requires ID verification: [structured API kyc_required=true]	1
 near-intents-smart-contracts	no in-scope domains (scope unknown/empty)	0
 near-protocol	requires ID verification: [structured API kyc_required=true]	1
 near-smart-contracts-1	requires ID verification: [structured API kyc_required=true]	1
-near-web	no in-scope domains (scope unknown/empty)	0
+near-web	requires ID verification: [structured API kyc_required=true]	1
 neverdie-smart-contract	not active (status=Completed)	0
 neverdie-web	not active (status=Completed)	0
 nimbus	not active (status=Completed)	0
 noirwallet	requires ID verification: [structured API kyc_required=true]	1
-nonkyc-dot-io	safe harbor not confirmed: no safe-harbor language found in full policy text	1
+nonkyc-dot-io	automation ban: [AI-confirmed ban, no regex match]	1
 noones-web-and-mobile	not active (status=Completed)	0
 noya-dot-ai-smart-contracts	not active (status=Completed)	0
 nxt-permission-smart-contract	not active (status=Completed)	0
 ofza-web	automation ban: [AI-confirmed ban, no regex match]	1
-okx	no in-scope domains (scope unknown/empty)	0
+okx	automation ban: [AI-confirmed ban, no regex match]	1
 oort-protocol	not active (status=Completed)	0
 openware	not active (status=Completed)	0
 p2b-exchange	automation ban: [AI-confirmed ban, no regex match]	1
@@ -228,7 +228,7 @@ pandora-web	not active (status=Completed)	0
 parity-polkadot-release-infrastructure	no in-scope domains (scope unknown/empty)	0
 payhub-web	not active (status=Completed)	0
 phemex-web-and-mobile	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
-pionex-app-and-api	automation ban: [AI-confirmed ban, no regex match]	1
+pionex-app-and-api	automation ban: [AI-confirmed ban, no regex match]	2
 pointpay-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
 polkadot-bridge	not open (state=paused)	0
 polkadot-sdk-runtime-by-parity	requires ID verification: [structured API kyc_required=true]	1
@@ -241,7 +241,7 @@ quantova	automation ban: [AI-confirmed ban, no regex match]	1
 raiffeisen-web-and-mobile	not active (status=Completed)	0
 redstone-settle-smart-contracts-api-webapp	automation ban: [AI-confirmed ban] ts, services or infrastructure, compromise personal data, or 	1
 redstone-smart-contracts	automation ban: [AI-confirmed ban, no regex match]	2
-redstone-web	automation ban: [AI-confirmed ban, no regex match]	1
+redstone-web	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 rhea-finance-smart-contracts	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 risc-zero-blockchain-verifiers	not open (state=paused)	0
 risc-zero-zkvm	not open (state=paused)	0
@@ -264,13 +264,13 @@ solv-web-and-infrastructure	not open (state=paused)	0
 starknet-blockchain-slash-dlt	requires ID verification: [structured API kyc_required=true]	1
 starknet-staking	requires ID verification: [structured API kyc_required=true]	1
 starknet-web-and-sc	requires ID verification: [structured API kyc_required=true]	2
-status	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	2
+status	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	3
 stbl-smart-contracts	not open (state=paused)	0
 stbl-web	not open (state=paused)	0
 ston-dot-fi-dex-smart-contracts-v2	requires ID verification: [structured API kyc_required=true]	1
 sui-protocol	no in-scope domains (scope unknown/empty)	0
 superearn-web-and-smart-contracts	not open (state=paused)	0
-superposition-finance-web	not open (state=paused)	0
+superposition-finance-web	not active (status=Completed)	0
 swap-dot-io-smart-contracts	not active (status=Completed)	0
 sweed-web	automation ban: [AI-confirmed ban] /DDoS vulnerabilities, perform social engineering attacks, or	2
 swisstronik-blockchain-stability	not active (status=Completed)	0
@@ -285,23 +285,22 @@ ternoa-web-and-apps	not active (status=Completed)	0
 tetu-smart-contracts	not active (status=Completed)	0
 the-flipcash-reserve-contract-bug-bounty	not active (status=Completed)	0
 tickets-travel-network-slash-mobile	no in-scope domains (scope unknown/empty)	0
-tickets-travel-network-slash-updated-ui	automation ban: [AI-confirmed ban, no regex match]	2
+tickets-travel-network-slash-updated-ui	automation ban: [AI-confirmed ban, no regex match]	3
+ticko-testnet-web	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 tidex-exchange	not active (status=Completed)	0
 tokenize-xchange-web-and-mobile	not active (status=Completed)	0
 ton	not active (status=Completed)	0
 ton-diamonds-web	not active (status=Completed)	0
 toobit-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
-tothemoon-web	no in-scope domains (scope unknown/empty)	0
+tothemoon-web	automation ban: [AI-confirmed ban, no regex match]	1
 treehouse-smart-contracts	automation ban: [AI-confirmed ban, no regex match]	1
-treehouse-web	no in-scope domains (scope unknown/empty)	0
-trustee-plus-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
+treehouse-web	automation ban: [AI-confirmed ban, no regex match]	1
+trustee-plus-web-and-mobile	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 ttc-mobile	not active (status=Completed)	0
 ttc-protocol	not active (status=Completed)	0
 ttc-sdk	not active (status=Completed)	0
 turbos-finance-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 u2staking-web	not active (status=Completed)	0
-uacatsdivision-smart-contracts	automation ban: [AI-confirmed ban, no regex match]	1
-uacatsdivision-web	automation ban: [AI-confirmed ban, no regex match]	1
 ult-trade-stocks-and-crypto	requires ID verification: [structured API kyc_required=true]	1
 unistake-smart-contracts	not active (status=Completed)	0
 unitus-v2-smart-contracts	automation ban: [AI-confirmed ban, no regex match]	1
@@ -326,7 +325,7 @@ zest-protocol-smart-contracts	automation ban: [AI-confirmed ban, no regex match]
 zetachain-blockchain-software	not open (state=paused)	0
 zetachain-smart-contracts	not open (state=paused)	0
 zetachain-web-apps	not active (status=Completed)	0
-zmo-exchange	automation ban: [AI-confirmed ban, no regex match]	1
+zmo-exchange	no explicit automation permission (silent): [No automation ban found, but no explicit allow language found either - conditio	1
 zo-finance-smart-contracts	not open (state=paused)	0
 zo-finance-web	not open (state=paused)	0
 zoomex-web-and-mobile	automation ban: [AI-confirmed ban, no regex match]	1
