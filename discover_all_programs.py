@@ -954,6 +954,9 @@ def vet_hackerone_program(handle, auth, results):
         if not scope_attrs:
             results["skipped"].append((handle, f"scope fetch failed: {scope_err}", 0))
             return
+    if not scope_attrs:
+        scope_attrs = [s.get("attributes", {}) for s in data.get("relationships", {}).get("structured_scopes", {}).get("data", [])]
+        print(f"[H1-DEBUG] {handle}: dedicated scopes empty, embedded count={len(scope_attrs)}", flush=True)
     for sa in scope_attrs:
         if sa.get("asset_type") not in ("URL", "WILDCARD"):
             continue
@@ -973,6 +976,7 @@ def vet_hackerone_program(handle, auth, results):
         return
     sh_override = True if a.get("gold_standard_safe_harbor") is True else None
     if domain_count == 0:
+        print(f"[H1-DEBUG] {handle}: no domains, scopes={len(scope_attrs)}, types={sorted(set(str(x.get('asset_type')) for x in scope_attrs))}, eligible={[x.get('eligible_for_submission') for x in scope_attrs][:5]}", flush=True)
         results["excluded"].append((handle, "no in-scope domains (scope unknown/empty)", 0))
         return
     if a.get("offers_bounties") is True:
