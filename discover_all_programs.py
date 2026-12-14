@@ -2644,6 +2644,9 @@ def check_automation_ban_two_layer(text, program_name):
     bp = re.search(r"avoid using web application scanners", text or "", re.I)
     if bp:
         return "banned", f"[scanner boilerplate ban] {bp[0]}"
+    rb = re.search(r"refrain from using automated (?:tools?|scann\w+)", text or "", re.I)
+    if rb:
+        return "banned", f"[explicit automated tools ban] {rb[0]}"
     banned, ban_snippet = check_automation_ban(text)
     if banned:
         result = ai_check_ban(ban_snippet, program_name)
