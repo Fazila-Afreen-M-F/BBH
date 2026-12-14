@@ -2653,6 +2653,9 @@ def check_automation_ban_two_layer(text, program_name):
     rb2 = re.search(r"(?:do not|don't|dont|no|never) use (?:of )?automated (?:scann\w+|tools?|testing)|no automated (?:scann\w+|tools?|testing)|refrain from (?:conducting|using|running) automated scan\w*", text or "", re.I)
     if rb2:
         return "banned", f"[explicit automated scanning ban] {rb2[0]}"
+    rb3 = re.search(r"(?:do not|don't|dont|never) use (?:high[- ]volume|large[- ]scale|mass) (?:\w+ ){0,2}(?:scann\w+|tools?)|avoid (?:using )?automated scann\w+ tools? that generate (?:large|massive|significant|high)", text or "", re.I)
+    if rb3:
+        return "banned", f"[explicit high-volume scanner ban] {rb3[0]}"
     banned, ban_snippet = check_automation_ban(text)
     if banned:
         result = ai_check_ban(ban_snippet, program_name)
