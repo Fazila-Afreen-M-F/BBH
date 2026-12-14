@@ -687,7 +687,10 @@ def ai_check_rate_limit(text, program_name):
             elif unit == "hour":
                 rate = value / 3600
             elif unit == "day":
-                rate = value / 86400
+                log_ai_call(program_name, text[:200], False, "[per-day figure ignored] " + reason, error=None)
+                _AI_CACHE[cache_key] = {"rate": None, "reason": "[per-day figure ignored] " + reason}
+                _AI_CALLS_SINCE_SAVE += 1
+                return None
             else:
                 rate = value
             log_ai_call(program_name, text[:200], True, reason, error=None)
