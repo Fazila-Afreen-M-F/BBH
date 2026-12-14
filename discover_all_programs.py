@@ -911,10 +911,9 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
     if automation_status == "review":
         any_review = True
         reasons.append(f"automation: review - {auto_snippet}")
-    elif automation_status != "allowed":
+    elif automation_status == "banned":
         hard_fail = True
-        reason = "automation ban" if automation_status == "banned" else "no explicit automation permission (silent)"
-        reasons.append(f"{reason}: {(auto_snippet or '')[:80]}")
+        reasons.append(f"automation ban: {(auto_snippet or '')[:80]}")
     if hard_fail or any_review:
         return result()
 
