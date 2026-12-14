@@ -2322,7 +2322,7 @@ def _ai_post(prompt, max_tokens):
         print(f"[AI] Cloudflare failed ({e})", flush=True)
         raise (groq_error or e)
 
-_BAN_SOFT_LINE = re.compile(r"high[- ]volume|mass scan|significant (?:\w+ ){0,3}traffic|large amount of (?:network )?traffic|impair|degrad|interrupt|excessive load|issues found|output from|reports? (?:from|generated)|without (?:a )?(?:poc|proof)|ssl/tls scan|narrow scope|per (?:second|minute)|req(?:uest)?s?/|(?:high[- ]intensity|invasive|intrusive|destructive|aggressive)(?:[ ,-]+(?:or |and )?(?:high[- ]intensity|invasive|intrusive|destructive|aggressive))* scan", re.I)
+_BAN_SOFT_LINE = re.compile(r"high[- ]volume|mass scan|significant (?:\w+ ){0,3}traffic|large amount of (?:network )?traffic|impair|degrad|interrupt|excessive load|issues found|output from|reports? (?:from|generated)|without (?:a )?(?:poc|proof)|ssl/tls scan|narrow scope|per (?:second|minute)|brute[- ]?forc|scraping|enumerat\w* (?:user|usernames|emails?|ids)\b|req(?:uest)?s?/|(?:high[- ]intensity|invasive|intrusive|destructive|aggressive)(?:[ ,-]+(?:or |and )?(?:high[- ]intensity|invasive|intrusive|destructive|aggressive))* scan", re.I)
 _BAN_HARD_LINE = re.compile(r"scann|automat|fuzz|brute|crawl|tool", re.I)
 
 
