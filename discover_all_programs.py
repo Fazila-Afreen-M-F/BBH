@@ -2641,6 +2641,9 @@ def check_automation_ban_two_layer(text, program_name):
     sup = re.search(r"unattended|unsupervised|(?:fully )?autonomous (?:testing|scanning|scanners?|tools?)|human (?:supervision|oversight)|supervised by a human", text or "", re.I)
     if sup:
         return "banned", f"[human supervision required] {sup[0]}"
+    bp = re.search(r"avoid using web application scanners", text or "", re.I)
+    if bp:
+        return "banned", f"[scanner boilerplate ban] {bp[0]}"
     banned, ban_snippet = check_automation_ban(text)
     if banned:
         result = ai_check_ban(ban_snippet, program_name)
