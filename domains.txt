@@ -21,6 +21,7 @@ ausloc.com
 aven.com
 axasecurity.com
 axelspringer.com
+barracuda.com
 belvilla.com
 biotechnology-citymesh.com
 bitvavo.com
@@ -52,6 +53,7 @@ capitalinvestment.dk
 career.be
 carrentals.com
 cascadiamotion.com
+cdn-code.org
 cheaptickets.com
 checkin.life
 chefsdinners.com
@@ -76,6 +78,8 @@ cohortgo.com
 cohortgoapp.com
 cohortpay.com
 cokeonena.com
+comcast.com
+comcast.net
 conaservices.com
 connectingsenses.be
 connectingsenses.com
@@ -551,6 +555,7 @@ wpm-pay.co.uk
 wpm-pay.com
 wpm-payment.co.uk
 wpm-payment.com
+xfinity.com
 xtrachef.com
 yonomi.co
 yonomi.com
