@@ -61,6 +61,26 @@ def bare_host(host):
     h = re.sub(r"^[a-z]+://", "", host.strip(), flags=re.I)
     return h.split("/")[0].split(":")[0]
 
+def load_exact_sets():
+    ex_in = set()
+    ex_out = set()
+    for path in SCOPE_FILES:
+        try:
+            with open(path) as f:
+                for line in f:
+                    line = line.strip()
+                    if line.startswith("IN:"):
+                        r = re.sub(r"^https?://", "", line[3:].strip(), flags=re.I)
+                        if "/" not in r.rstrip("/") and "*" not in r:
+                            ex_in.add(r.rstrip("/").split(":")[0].lower())
+                    elif line.startswith("OUT:"):
+                        o = re.sub(r"^[a-z]+://", "", line[4:].strip(), flags=re.I).split("/")[0].split(":")[0].lower()
+                        if o and "*" not in o:
+                            ex_out.add(o)
+        except FileNotFoundError:
+            continue
+    return ex_in, ex_out
+
 def load_out_of_scope_pattern():
     patterns = []
     files_found = 0
@@ -92,6 +112,7 @@ def main():
               f"refusing to filter (would wipe all host files). Aborting without writing.")
         sys.exit(1)
     out_pattern = load_out_of_scope_pattern()
+    exact_in, exact_out = load_exact_sets()
     out_count = out_pattern.pattern.count("|") + 1 if out_pattern else 0
     print(f"[FILTER] Loaded {out_count} OUT-of-scope patterns from scope files")
     for fname in FILES_TO_FILTER:
@@ -108,8 +129,10 @@ def main():
                 dropped_no_root += 1
                 continue
             if out_pattern and out_pattern.search(bare_host(h)):
-                dropped_out_scope += 1
-                continue
+                _bh = bare_host(h).lower()
+                if not (_bh in exact_in and _bh not in exact_out):
+                    dropped_out_scope += 1
+                    continue
             kept.append(h)
         tmp_fname = f"{fname}.tmp"
         with open(tmp_fname, "w") as f:

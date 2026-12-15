@@ -44,6 +44,8 @@ def out_to_regex(raw):
 def load_patterns():
     in_patterns = []
     out_patterns = []
+    exact_in = set()
+    exact_out = set()
     for path in SCOPE_FILES:
         if not os.path.exists(path):
             continue
@@ -56,11 +58,17 @@ def load_patterns():
                     rest = line[3:]
                     if rest:
                         in_patterns.append(pattern_to_regex(rest))
+                        _r = re.sub(r"^https?://", "", rest.strip(), flags=re.I)
+                        if "/" not in _r.rstrip("/") and "*" not in _r:
+                            exact_in.add(_r.rstrip("/").split(":")[0].lower())
                 elif line.startswith("OUT:"):
                     rest = line[4:]
                     if rest:
                         out_patterns.append(re.compile(out_to_regex(rest), re.I))
-    return in_patterns, out_patterns
+                        _o = re.sub(r"^[a-z]+://", "", rest.strip(), flags=re.I).split("/")[0].split(":")[0].lower()
+                        if "*" not in _o:
+                            exact_out.add(_o)
+    return in_patterns, out_patterns, exact_in, exact_out
 
 
 def bare_host(host):
@@ -73,7 +81,7 @@ def main():
         print(f"[SCOPE FILTER] {INPUT_PATH} not found, nothing to filter")
         return
 
-    in_patterns, out_patterns = load_patterns()
+    in_patterns, out_patterns, exact_in, exact_out = load_patterns()
     if not in_patterns:
         print("[SCOPE FILTER] ERROR: No IN scope patterns loaded (scope files missing/empty) - refusing to filter. Aborting without writing.")
         sys.exit(1)
@@ -90,8 +98,9 @@ def main():
             dropped_not_in_scope += 1
             continue
         if any(p.match(h) for p in out_patterns):
-            dropped_out_scope += 1
-            continue
+            if not (h.lower() in exact_in and h.lower() not in exact_out):
+                dropped_out_scope += 1
+                continue
         kept.append(host)
 
     tmp_path = f"{OUTPUT_PATH}.tmp"
