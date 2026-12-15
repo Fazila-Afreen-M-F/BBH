@@ -266,7 +266,13 @@ jobs:
           bld scope_in_d.txt > in_grep_d.txt
           bld scope_out_d.txt > out_grep_d.txt
           grep -Ef in_grep_d.txt all_subs_filtered.txt > all_subs_in.txt || true
-          if [ -s out_grep_d.txt ]; then grep -vEf out_grep_d.txt all_subs_in.txt > all_subs_filtered.txt || true; else cp all_subs_in.txt all_subs_filtered.txt; fi
+          grep -v '\*' scope_in_d.txt | sort -u > ex_in_d.txt || true
+          grep -v '\*' scope_out_d.txt | sort -u > ex_out_d.txt || true
+          if [ -s out_grep_d.txt ]; then
+            grep -vEf out_grep_d.txt all_subs_in.txt > all_subs_filtered.txt || true
+            grep -Ef out_grep_d.txt all_subs_in.txt | grep -Fxf ex_in_d.txt | grep -vFxf ex_out_d.txt >> all_subs_filtered.txt || true
+            sort -u all_subs_filtered.txt -o all_subs_filtered.txt
+          else cp all_subs_in.txt all_subs_filtered.txt; fi
           echo "After scope filter (before cap): $(wc -l < all_subs_filtered.txt)"
 
           echo "Filtered subdomains before cap: $(wc -l < all_subs_filtered.txt)"
@@ -409,8 +415,12 @@ jobs:
             grep -Ef in_grep.txt all_subdomains_raw.txt > all_subdomains_inscope.txt || true
             echo "After IN filter: $(wc -l < all_subdomains_inscope.txt)"
 
+            grep -v '\*' scope_in.txt | sort -u > ex_in.txt || true
+            grep -v '\*' scope_out.txt | sort -u > ex_out.txt || true
             if [ -s out_grep.txt ]; then
               grep -vEf out_grep.txt all_subdomains_inscope.txt > all_subdomains_new.txt || true
+              grep -Ef out_grep.txt all_subdomains_inscope.txt | grep -Fxf ex_in.txt | grep -vFxf ex_out.txt >> all_subdomains_new.txt || true
+              sort -u all_subdomains_new.txt -o all_subdomains_new.txt
             else
               cp all_subdomains_inscope.txt all_subdomains_new.txt
             fi
