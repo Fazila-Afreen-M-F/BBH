@@ -1,8 +1,9 @@
+telenor-sweden-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	18
 infomaniak-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
-dojo	automation ban: [AI-confirmed ban, no regex match]	1
+kiteworks-public-bug-bounty-program-1	no in-scope domains (scope unknown/empty)	0
+tencent-bug-bounty-program	no in-scope domains (scope unknown/empty)	0
 vidaxl-services-open-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
 grw-trading-fze-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
-telenor-sweden-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	18
 swapcard	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	10
 programmes-de-primes-aux-bogues-du-gouvernement-du-quebec-cgcd	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
 decathlon	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	21
@@ -27,13 +28,11 @@ ezviz-bug-bounty-program	requires ID verification (YesWeHack: KYC required to su
 onedoc-sa-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 pine-labs-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	20
 swiss-post	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
-kiteworks-public-bug-bounty-program-1	no in-scope domains (scope unknown/empty)	0
 datadome-bot-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
 swiss-post-evoting	no in-scope domains (scope unknown/empty)	0
 atg-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 bookbeat	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 private-internet-access-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
-tencent-bug-bounty-program	no in-scope domains (scope unknown/empty)	0
 teamviewer-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 moneybox-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	3
 mon-espace-sante-mes	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	33
