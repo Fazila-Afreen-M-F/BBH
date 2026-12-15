@@ -8119,6 +8119,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners/tools."
   },
+  "46039670423e83f9ebb66bed4687f9d14bf3172fd2fb11ab0f58d74d08a5f6e8": {
+    "rate": null,
+    "reason": "No maximum request rate or scanning throttle is specified"
+  },
   "460e14806097c050f8caf0246b3a5120844114e50961ec3209df3f8f0dfe61c5": {
     "is_ban": false,
     "reason": "The snippet provides only a heading without prohibiting scanner use"
@@ -16015,6 +16019,10 @@
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
   },
+  "89acc73e5c0413ebb5d8b62b7a0cb8efbcca68cac9c6c417492d1408624abec2": {
+    "rate": null,
+    "reason": "No maximum request rate or scanning throttle is specified"
+  },
   "89bb0ef26d2d634bb82f23118d892ef8ccb6b06feee66cd3209c708c286a7901": {
     "is_ban": false,
     "reason": "No personal identity documents or verification are required"
@@ -17630,6 +17638,10 @@
   "970c143780133d282b66c5f2b49bdc24195c8dcb3f08d99b7783900687e2c3fb": {
     "has_safe_harbor": false,
     "reason": "The policy lacks any explicit promise not to pursue legal action or safe harbor language."
+  },
+  "9713fbbd83331739929235aae2ee3d97469b61dc4270ab73730934f6652e064e": {
+    "is_ban": false,
+    "reason": "The snippet restricts submission of automated scan reports without proof of concept, not the act of running scanners."
   },
   "9714c51d0f89ba03d27d7ba2ed086a159dbbe110f137dd8addd3054a4b40ea00": {
     "is_allowed": false,
@@ -19938,6 +19950,10 @@
   "ab2392e98c0e272be14ea1f96a490f3ca97ceede284a4c616933845d20e85329": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
+  },
+  "ab24d6581ddd2fecd02e47316b92295c8b3270fa2d55bc08863e00d4802fc559": {
+    "rate": null,
+    "reason": "No specific numeric request rate or scanning throttle is stated"
   },
   "ab259d66b695fcb95c96bb2273dda052689772b9c88dbc8b4a2bf9ff0b4eb4cf": {
     "is_allowed": true,
@@ -22498,6 +22514,10 @@
   "c22fda62fddbaa0f17624b3b52b4c94945617d76f67e15c60b38b77724d4fda4": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for automated scanning; it only allows such testing with prior approval."
+  },
+  "c241b53d1562ea33b8ccf4c0c0e71ecb1836d21c461bed56bc4d0436e9c58b51": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle mentioned"
   },
   "c245bc5878c77bd8c9b92cf44474b556aac8024b2bc29612501825a8f7a46bd3": {
     "is_ban": false,
