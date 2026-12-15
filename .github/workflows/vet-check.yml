@@ -1,0 +1,54 @@
+name: vet-check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install tldextract --break-system-packages
+      - env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
+          GROQ_API_KEY_6: ${{ secrets.GROQ_API_KEY_6 }}
+          GROQ_API_KEY_7: ${{ secrets.GROQ_API_KEY_7 }}
+          GROQ_API_KEY_8: ${{ secrets.GROQ_API_KEY_8 }}
+          GROQ_API_KEY_9: ${{ secrets.GROQ_API_KEY_9 }}
+          GROQ_API_KEY_10: ${{ secrets.GROQ_API_KEY_10 }}
+          HACKENPROOF_AUTH: ${{ secrets.HACKENPROOF_AUTH }}
+          HACKERONE_TOKEN: ${{ secrets.HACKERONE_TOKEN }}
+          OUTPUT_DIR: ${{ github.workspace }}
+        run: |
+          python3 - <<'PY' 2>&1 | tee vet-check.log
+          import os, base64
+          import discover_all_programs as d
+          auth = base64.b64encode(f"oxidizer:{os.environ['HACKERONE_TOKEN']}".encode()).decode()
+          def run(tag, key, fn):
+              r = d.new_results()
+              try:
+                  fn(r)
+              except Exception as e:
+                  print(f"[RESULT] {tag} {key} EXCEPTION {type(e).__name__}: {e}", flush=True)
+                  return
+              for k in ("included", "excluded", "skipped"):
+                  for x in r[k]:
+                      why = f"domains={len(x['domains'])}" if k == "included" else f"{x[1]} domains={x[2]}"
+                      print(f"[RESULT] {tag} {key} {k.upper()} {why}", flush=True)
+          for h in "concretecms ips ibm bestbuy nisc defectdojo r3 tenable godaddy-vdp liverpool_victoria kraken-tech citi_group tbs-sct".split():
+              run("H1", h, lambda r: d.vet_hackerone_program(h, auth, r))
+          for s in "1inch-business 1inch-infrastructure 1inch-web aurora-web dodofeerouteproxy-smart-contract dodolimitorder-smart-contract enkrypt-wallet myetherwallet phemex-web-and-mobile poloniex-web-and-api rhea-finance-smart-contracts ticko-testnet-web".split():
+              run("HP", s, lambda r: d.vet_hackenproof_program({"slug": s}, r))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vet-check
+          path: |
+            vet-check.log
+            ai_review_log.txt
