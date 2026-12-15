@@ -1712,3 +1712,14 @@
 - OUT:website.theforkmanager.com
 - OUT:www.myfourchette.com
 - OUT:www.zendesk.com
+
+=== 2026-12-15T20:22:05.686783 ===
++ IN:*.sys.comcast.net
++ IN:adhoc-bugcrowd-studio.cdn-code.org
++ IN:adhoc-bugcrowd.cdn-code.org
++ IN:business.comcast.com
++ IN:www.barracuda.com
++ IN:www.xfinity.com
++ OUT:advocacy.code.org
++ OUT:hourofcode.com
++ OUT:www.comcastbiz.net

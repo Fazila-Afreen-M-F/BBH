@@ -1,0 +1,9 @@
+IN:*.sys.comcast.net
+IN:adhoc-bugcrowd-studio.cdn-code.org
+IN:adhoc-bugcrowd.cdn-code.org
+IN:business.comcast.com
+IN:www.barracuda.com
+IN:www.xfinity.com
+OUT:advocacy.code.org
+OUT:hourofcode.com
+OUT:www.comcastbiz.net
