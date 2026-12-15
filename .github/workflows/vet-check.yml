@@ -40,6 +40,17 @@ jobs:
                   for x in r[k]:
                       why = f"domains={len(x['domains'])}" if k == "included" else f"{x[1]} domains={x[2]}"
                       print(f"[RESULT] {tag} {key} {k.upper()} {why}", flush=True)
+          for h in "nisc r3 ibm".split():
+              hd = {"Authorization": f"Basic {auth}", "Accept": "application/json"}
+              sc, err = d.fetch_hackerone_structured_scopes(h, hd)
+              print(f"[RAW] {h} dedicated count={None if sc is None else len(sc)} err={err}", flush=True)
+              for x in (sc or []):
+                  print(f"[RAW] {h} D {x.get('asset_type')} {x.get('asset_identifier')} eligible={x.get('eligible_for_submission')}", flush=True)
+              pd, perr = d.fetch_json(f"https://api.hackerone.com/v1/hackers/programs/{h}", hd)
+              emb = [s2.get("attributes", {}) for s2 in ((pd or {}).get("relationships", {}).get("structured_scopes", {}).get("data", []))]
+              print(f"[RAW] {h} embedded count={len(emb)} err={perr}", flush=True)
+              for x in emb:
+                  print(f"[RAW] {h} E {x.get('asset_type')} {x.get('asset_identifier')} eligible={x.get('eligible_for_submission')}", flush=True)
           for h in "concretecms ips ibm bestbuy nisc defectdojo r3 tenable godaddy-vdp liverpool_victoria kraken-tech citi_group tbs-sct".split():
               run("H1", h, lambda r: d.vet_hackerone_program(h, auth, r))
           for s in "1inch-business 1inch-infrastructure 1inch-web aurora-web dodofeerouteproxy-smart-contract dodolimitorder-smart-contract enkrypt-wallet myetherwallet phemex-web-and-mobile poloniex-web-and-api rhea-finance-smart-contracts ticko-testnet-web".split():
