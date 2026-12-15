@@ -2375,6 +2375,10 @@
     "is_ban": false,
     "reason": "The snippet does not explicitly ban the act of using automated scanners; it only references testing requirements without restricting tool use."
   },
+  "13eca83925fc211de791ce68fe40ef3668359c436ec4b1e98b663d3870f53feb": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle mentioned"
+  },
   "13f1e72d9e475f436a12c7f5fb42ff7252af0a008aaaf9eb34d6094141b7d89c": {
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the provided text."
@@ -2742,6 +2746,10 @@
   "173cac0ce40a0ce70a159c6853888e857395a7ad9d45062da5a26ba46be4eb20": {
     "is_ban": false,
     "reason": "The snippet only restricts submission of automated tool-only reports, not the act of using scanners."
+  },
+  "173fc52fd82f6969d9bf6e62e7f75d98bc20e834c304d82984995d39692ee63f": {
+    "rate": null,
+    "reason": "No maximum request rate or scanning throttle is specified"
   },
   "173ff6a576400b62278c6380938319e18a478dbf57527b517a5573731aafef9b": {
     "rate": null,
@@ -3559,6 +3567,10 @@
     "implied_id_required": false,
     "reason": "The policy does not mention any identity verification or registration requirements"
   },
+  "1faa69080422e397c860505f8365c8c4f33d8908662c088f2aa95255766e37bc": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
+  },
   "1fb56902325608b85f099be358d03c24b324db82027163c3b643dc15454e84f0": {
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payment."
@@ -3955,6 +3967,10 @@
     "rate": 100.0,
     "reason": "explicit numeric rate limit stated"
   },
+  "235437fb7b36217afd232c8ed6c963322a810f6955b03afb1779977040a2e84d": {
+    "rate": null,
+    "reason": "No explicit request rate or scanning throttle is stated"
+  },
   "235d3ea366cf18278134f49cd7551d20187453a707d0baec2f6b13438f427008": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of running aggressive automated scans."
@@ -4194,6 +4210,10 @@
   "24d5f87d111e305a91c9560b82cada7f1674ca452830a33ad6a78a2597cc64b6": {
     "is_allowed": false,
     "reason": "The snippet explicitly lists 'Reports from automated tools or scans' as out of scope, which implies scanning is not permitted."
+  },
+  "24d7a869772d10129d8020b8adb01b01aa0f62d38ddcda73bb04fa0f2ba638dc": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
   },
   "24db4d527a02ff2da4b1d3106ffaa807688e9f7658d4f0791fa2633153f67e0b": {
     "has_safe_harbor": true,
@@ -6779,6 +6799,10 @@
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
   },
+  "3c6f9792ab89f0ab40c0ec00c52c1913cf625e4dedfe12d25c5beabfb03e5292": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
+  },
   "3c7cd0eda88679966091654c0f649e6eb9fe04fa2e6bd50f7d685b583c9561e5": {
     "is_allowed": false,
     "reason": "The snippet explicitly prohibits the use of automated tools/scanners."
@@ -7098,6 +7122,10 @@
   "3f07549a1b970adc65f16cc3b8e8da2c52089776c63b0a5c48b59c360cac2bc0": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
+  },
+  "3f1ceed5843c91fa53bf78de2e93498ab6b0c9d2de66fedf7cbfcc8a3a8f6364": {
+    "rate": null,
+    "reason": "No explicit request rate or scanning throttle is stated"
   },
   "3f1f7b3ac4653c5c1c66b44dae7e57419784bb9278e49dddee7de21c985dbfcf": {
     "is_ban": false,
@@ -7847,6 +7875,10 @@
     "is_ban": false,
     "reason": "The snippet restricts the rate of automated scanning but does not ban the act itself."
   },
+  "45388bfda3694dfd5f4b0ac9fd12086bbca7959b2fc69aa9459def631bbfab33": {
+    "is_ban": false,
+    "reason": "It only requires reporting tools used, not prohibiting their use"
+  },
   "45388e0de2c986e9c2fa9ced5fb6fde2cccb8b87a0ce69820db80ff9173e02d0": {
     "implied_id_required": false,
     "reason": "The program only requires a username/email, no real-world identity verification is implied."
@@ -7962,6 +7994,10 @@
   "462025b02569411b9d914b68677fa5f057fa3d6920d036864e261d9c5f5deacf": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners/tools."
+  },
+  "462f45cb1442eafa0ed29b8a364f6dae8f7f37c946b046dce0638a9be2b1aa56": {
+    "rate": null,
+    "reason": "No explicit request rate or scanning throttle is stated"
   },
   "4639728a0d9b53012346d25c18be67e3d43cf11e5437175815c6de6ee4a3715c": {
     "has_safe_harbor": true,
@@ -11119,6 +11155,10 @@
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
   },
+  "6376d8885811bbaafaf8fe43bf0fd2813bc91f437c3034e3980e4f5ab8fce177": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is mentioned"
+  },
   "6386aaea33ce6e0f571428d5fd88c9bfa2193bd13aba7abdb4759169bc7593b3": {
     "is_ban": false,
     "reason": "The text does not require personal identity verification for participation or payment."
@@ -13015,6 +13055,10 @@
     "is_allowed": false,
     "reason": "No explicit permission for automated scanning tools is stated"
   },
+  "734fd1d04c61e936e99e1eed7d1cfb926fe0874909dfc07890c1abf36babc49f": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
+  },
   "73515ca0146943c8d87333affb8755e75fc64e5e292a0e4f5aa283056cf3c6fb": {
     "implied_safe": true,
     "reason": "The text is welcoming and lacks hostile language, while explicitly defining authorized conduct under legal frameworks."
@@ -14439,6 +14483,10 @@
     "rate": null,
     "reason": "No explicit numeric rate limit or time unit is mentioned, only informal guidance to limit requests per second."
   },
+  "8017097f596101d0e15699b64eed20cd6114771e6bbc363e855db56a97d11cb2": {
+    "rate": null,
+    "reason": "No rate limit or scanning throttle is mentioned"
+  },
   "802151b8b8dfd0f20a76662757d38119cc5eab5c5dcab16ba409c9ae730e63c0": {
     "is_ban": false,
     "reason": "The policy only requests email, user ID, and IP info, not personal identity documents."
@@ -14642,6 +14690,10 @@
   "81c704010bae1eb77d37b9875a5d802ec5d1437996a3bc132bdc5033de7d7caa": {
     "rate": null,
     "reason": "No specific request rate or scanning throttle is mentioned"
+  },
+  "81c9d177a6f22d78bc72003a174b0a6c90250946321aa3089a68390b472f4761": {
+    "is_ban": false,
+    "reason": "The snippet only imposes rate limits on automated testing, not a blanket prohibition on using automated scanners"
   },
   "81ca98cdf16c83caacf0e42876beea58d9f1b778e29f21661c264240e12a01a6": {
     "rate": 10.0,
@@ -15267,6 +15319,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners or tools."
   },
+  "8740b7e0675fa51c2fabe8c1419653fbdc896a1d3dd60e4a413a4164348e7250": {
+    "rate": null,
+    "reason": "No explicit request rate or scanning throttle is stated"
+  },
   "87492984b491fa1ac802271e6f9ac6c4886ee61c89b3666ba9780948b2f98a1e": {
     "has_safe_harbor": false,
     "reason": "The policy does not explicitly grant legal safe harbor or promise protection from legal action for good-faith research."
@@ -15503,6 +15559,10 @@
     "rate": 10.0,
     "reason": "explicit numeric rate limit provided"
   },
+  "892dd5dcde85be90b70e1c734fbced24d7be4a97ee19ec07bcbbf6a832ae1281": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
+  },
   "893306d1576c423309e6754c2f6dcbff76137cee8c26e9f3e3ce2ec5a25842fb": {
     "rate": null,
     "reason": "No numeric rate limit or scanning throttle is mentioned."
@@ -15514,6 +15574,10 @@
   "893b8800c7ba608b16e2815194131ff7623aa6a07855359ecef4dc222658739d": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it focuses on scope, exclusions, and report quality."
+  },
+  "893c7e30f29bf550ad6fac89032c9dd3076bdda377194da32f4bda5d33981867": {
+    "rate": null,
+    "reason": "No specific numeric request rate or scanning throttle is stated"
   },
   "893d3c786fcc136b3e7d19f0c1cb7d83c8dd6fead70f05df800026af326557b5": {
     "implied_safe": true,
@@ -16838,6 +16902,10 @@
   "948655b2051e65e7e58b1bc465cd9bd1dda0041da5f03de6030c47397df75086": {
     "rate": 100.0,
     "reason": "explicit numeric rate limit stated"
+  },
+  "949d080383833884ffd0a95d43f403ba7642f72bc9b0fa79211d5328daa6ef9a": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
   },
   "949dd9d7417a76a990cc68af0de64ea98d56888b9fc3053f9421c19d0e83ce23": {
     "has_safe_harbor": false,
@@ -18235,6 +18303,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners/tools."
   },
+  "a08209804ea995768170df630a630137af8d581aef6e4f528cb6bc41ba9b55d1": {
+    "is_ban": false,
+    "reason": "The snippet only restricts submission of unverified scanner output, not the use of scanners"
+  },
   "a084436cae694a1c2e74c78f53c149d257ba21a5b1d6c8ae48d95aeceecd4903": {
     "implied_id_required": false,
     "reason": "The text does not mention any identity verification steps or requirements."
@@ -19459,6 +19531,10 @@
     "is_ban": false,
     "reason": "No personal identity documents or verification are required"
   },
+  "abc57928f55dc543e4c5758982789de6e751f29e139b131ed411d68e971a2059": {
+    "rate": null,
+    "reason": "No maximum request rate or scanning throttle is specified"
+  },
   "abc863bff68dcd9b31ea54d4b21a53eae4394cd94ea48c38466177bbe39659b2": {
     "is_allowed": false,
     "reason": "No explicit permission for automated scanning is granted; only a mention that such findings are out of scope"
@@ -20463,6 +20539,10 @@
     "is_ban": false,
     "reason": "No personal identity verification (e.g. government ID, KYC) is required to participate or get paid."
   },
+  "b5b3ce4fe3691310440a5b551558724076aee57ed76971fa7cb2a63ce6e6236c": {
+    "is_ban": true,
+    "reason": "Prohibits performing automated scans on their servers"
+  },
   "b5ba456f734c8d655f7853ff7c37fb6ae61d16f03368bb245c6254cd9899d218": {
     "implied_id_required": false,
     "reason": "The text does not mention any identity verification or registration requirements"
@@ -20778,6 +20858,10 @@
   "b8b742ebbd916f7ae3d217df5d309cb2e87ef174cbdf0a298a14df2476b74b23": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for automated scanning tools."
+  },
+  "b8b9e3ef6ceb58c3e6b876075c866b230e9029fbf145714911fa121e17fa2255": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
   },
   "b8c1194d27874d287560be2694b949cd38d1b0aa3b0725dffdb638ab24041b08": {
     "has_safe_harbor": true,
@@ -24403,6 +24487,10 @@
     "implied_safe": true,
     "reason": "No hostile or threatening language is present"
   },
+  "d7e15eadbd18288b3a759c8ab8a2c08318dc64fd87c638e3b13035e001305e83": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
+  },
   "d7e526091b8cc4cd3663c78f53d91448c1233fad929ab5dabe7dbacdc50d0890": {
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
@@ -26771,6 +26859,10 @@
     "implied_safe": false,
     "reason": "Contains hostile language prohibiting vulnerability disclosure"
   },
+  "eeb9017c03563311dd2552f2875cbfcf53f491e39589fadbaba83449a60c86a5": {
+    "rate": null,
+    "reason": "No explicit request rate or scanning throttle is stated"
+  },
   "eebaaffb9a368d25e098fd1ece97d242b7022822b375a8745f2cd0f6d257cdbd": {
     "is_ban": false,
     "reason": "The policy does not restrict using automated scanning tools, only outlines reporting and scope rules."
@@ -27331,6 +27423,10 @@
     "is_ban": false,
     "reason": "The snippet defines 'Good Faith Security Research' and safe harbor protections but does not restrict the act of using automated tools."
   },
+  "f341137a438524f7623f06cac457178832f0f6e491b40eb77171d47e7e07d352": {
+    "rate": null,
+    "reason": "No explicit request rate or scanning throttle is stated"
+  },
   "f349d30652d2035de959ac1e5c81f2fdd91a25e7b737f7df3aa82a285ced717f": {
     "is_ban": false,
     "reason": "The policy does not require personal identity verification or submission of government ID for participation or payment."
@@ -27471,6 +27567,10 @@
     "implied_safe": true,
     "reason": "Welcoming language with clear scope and no threatening statements"
   },
+  "f4a1d8c38beb69ec414ddd9dc78f82f93f67949fa631623fa0824001fb708575": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
+  },
   "f4a1e8642e23fb40d2a27ceab70ba3c072d8e3378eb5a174e4496673c9a48d61": {
     "is_ban": false,
     "reason": "No personal identity documents or verification required"
@@ -27570,6 +27670,10 @@
   "f551a8935ad04615a42752aac1a6abcf7e45021296b78178f00f615646c8a353": {
     "has_safe_harbor": false,
     "reason": "The policy does not explicitly grant legal safe harbor or promise not to pursue legal action against good-faith researchers."
+  },
+  "f556b405e43d129a050997b0f8efda8bb5d4374d469986c0753ed5f61aa92463": {
+    "rate": null,
+    "reason": "No rate limit or scanning throttle mentioned"
   },
   "f56d66367fc81d7469f30fc57419cb7c1da17c81005640b9236eefbd8d692e3d": {
     "has_safe_harbor": false,
@@ -28522,6 +28626,10 @@
   "fdbd7df58281f6c61e050975ecf6adb04d6b4f4ac1038bf9c0714cf3f7711ef0": {
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
+  },
+  "fdc57428d757bc29f4bbc387449e2267829da3fcb7e15f8e6e904c6049235e14": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
   },
   "fdcd43ed0c00c3ca58b5d8ddda705a11b5b85babd032d6929873a2079a4e51b6": {
     "is_ban": false,
