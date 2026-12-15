@@ -4755,6 +4755,10 @@
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payment."
   },
+  "285de214f8f95f7cd053972cdfdd365fed68ddf471a74cd6cfe732095ed30255": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle is specified"
+  },
   "285e7c1ab0d714639254f660b979ffc25555f209524c4925fd2b51b0ec737c90": {
     "is_ban": false,
     "reason": "No requirement for personal identity documents or verification is mentioned."
@@ -5874,6 +5878,10 @@
   "31df9c522ca66a5c28b12a78410de9895af65e6960c86c41a3e5f9eee4d61be8": {
     "has_safe_harbor": false,
     "reason": "The policy does not mention legal protection or safe harbor for researchers."
+  },
+  "31ecfefa33b42598538714a5e767cb26d523f4b9ad6c83ab698e2bc15d463997": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle specified"
   },
   "321a73a72a2eb6236c6c8436caa5c27f102995c74b933fa66431f355f7372be6": {
     "implied_id_required": false,
@@ -13882,6 +13890,10 @@
   "77a35c5a772a32d731fa3dff4c2327b967cc244313c3532c871de3ec2d4f49cc": {
     "is_out": false,
     "reason": "The wildcard pattern suggests storage subdomains are in scope unless explicitly excluded elsewhere."
+  },
+  "77b6be3abb338fd55bbecd59438493aaae50df1fe3682a518d15d0671b328b8b": {
+    "rate": null,
+    "reason": "No request rate or scanning throttle specified"
   },
   "77b979deacadbcd3ee25f55b0cbd534c7dc6493304118ac8c20631893ddb0201": {
     "rate": null,
@@ -24066,6 +24078,10 @@
   "cf1b1b2ecaf41fd5bbc6a4f1a332dfcbbc26f1932f8187bba5774ebe70598f68": {
     "rate": null,
     "reason": "No rate limit or scanning throttle is mentioned in the text."
+  },
+  "cf21d54430f9464750d00868fd9ba5bb022b5a9b939bb7250ee7e556c6cc2fb0": {
+    "is_ban": false,
+    "reason": "Snippet only mandates physical debugging, no mention of automated scanning tools."
   },
   "cf384a326d78aaefcde06413a55dc1dbc3ebc9cd9f579c79a99f5ed26160ae3d": {
     "is_ban": false,
