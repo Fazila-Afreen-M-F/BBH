@@ -758,7 +758,6 @@
 *.superpal.com/*
 *.superpal.io/*
 *.swiftype.com
-*.sys.comcast.net
 *.taobao.com
 *.tdl.sh
 *.teams.cloudflare.com
@@ -1012,8 +1011,6 @@ activitylog.io
 adayevrak.watsons.com.tr
 addons.allizom.org
 addons.mozilla.org
-adhoc-bugcrowd-studio.cdn-code.org
-adhoc-bugcrowd.cdn-code.org
 adm.cloud.com
 admin-catalog-bsp.data.gov
 admin-resolve.8x8.com
@@ -1563,7 +1560,6 @@ bullsheet.me
 bulten.watsons.com.tr
 business-resources.truecaller.com
 business-staging.getmoneytree.com
-business.comcast.com
 business.kinepolis.be
 business.kinepolis.lu
 business.kinepolis.nl
@@ -4020,7 +4016,6 @@ www.assurancewireless.com
 www.astrogaming.com
 www.atg.se
 www.atlassian.com
-www.barracuda.com
 www.binance.com
 www.binance.us
 www.bitmoji.com
@@ -4439,7 +4434,6 @@ www.wickr.com
 www.wien.gv.at
 www.wotif.com
 www.wyze.com
-www.xfinity.com
 www.xnxx.com
 www.xnxx.gold
 www.xvideos.com
