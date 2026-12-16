@@ -35,6 +35,8 @@
 1790.org
 1800bserve.com
 1houstoncenter.com
+1inch.com
+1inch.network
 1integrations.com
 1northbroadway.com
 1st2file.com
@@ -403,6 +405,7 @@ aurekaontap.com
 aurigin.com
 aurigin.net
 auriginonline.com
+aurora.plus
 ausloc.com
 aussiecreditscore.com.au
 australianbusinessresearch.com.au
@@ -720,6 +723,7 @@ brtws.com
 brweb.au
 brweb.com.au
 bsmmfungalregistry.co.uk
+btse.com
 bubly.com
 budget-impact-models.co.uk
 budget-impact-models.com
@@ -2548,6 +2552,7 @@ digitaldissertations.com
 digitaldissertations.net
 digitaldissertations.org
 digitallearningsource.com
+digitaloceanspaces.com
 digitalriskreduction.com
 dingtalk.com
 diovan.ca
@@ -5249,6 +5254,7 @@ myeczema.ca
 myendnoteweb.com
 myendoteweb.com
 myepros.com
+myetherwallet.com
 myfortic.ca
 myglaucomasupport.ca
 myheartfailure.ca
@@ -5786,6 +5792,7 @@ pharmacy-connect.com
 pharmacyconnect.com
 pharmanovartis.ca
 phcait.ca
+phemex.com
 phenion.com
 phishphace.com
 phonepe.com
@@ -5820,6 +5827,8 @@ poddercentral.com
 polarislibrary.com
 policyfile.com
 politicsinview.com
+polo-static.com
+poloniex.com
 polycysticovariandiseasetreatment.com
 ponal.sk
 pontosmultiplus.com
@@ -6863,6 +6872,8 @@ stateofinnovation.com
 stateofinnovation.solutions
 stateofinnovation.technology
 stateofinnovations.com
+status.app
+status.im
 statuspage.fr
 stayz.com.au
 steelsipaffordablehomes.com
@@ -7189,6 +7200,7 @@ thorntontomasetti.com
 thorntontomasetti.us
 thorpe.com.au
 thrifty.com
+ticko.xyz
 tikkie.me
 tilmanfertitta.com
 tilpazan.ca
