@@ -936,6 +936,25 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
     return result()
 
 
+def _is_third_party(asset, name):
+    from validate_pipeline import THIRD_PARTY_BRANDS
+    dom = re.sub(r"^[a-z]+://", "", (asset or "").strip().lower())
+    dom = dom.lstrip("*.").split("/")[0].split(":")[0]
+    labels = dom.split(".")[-3:]
+    kw = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    for brand, aliases in THIRD_PARTY_BRANDS.items():
+        if brand in labels and brand not in kw and not any(a in kw for a in aliases) \
+            and not (brand == "amazonaws" and len(dom.split(".")) > 3):
+            return True
+    return False
+
+
+def _include(results, entry):
+    name = entry.get("handle") or entry.get("slug")
+    entry["domains"] = [d for d in entry.get("domains", []) if not _is_third_party(d, name)]
+    results["included"].append(entry)
+
+
 def vet_hackerone_program(handle, auth, results):
     headers = {"Authorization": f"Basic {auth}", "Accept": "application/json"}
     data, err = fetch_json(f"https://api.hackerone.com/v1/hackers/programs/{handle}", headers)
@@ -991,7 +1010,7 @@ def vet_hackerone_program(handle, auth, results):
     if ev["needs_review"]:
         results["skipped"].append((handle, " | ".join(ev["reasons"]), domain_count))
         return
-    results["included"].append({
+    _include(results, {
         "handle": handle,
         "offers_bounties": a.get("offers_bounties"),
         "safe_harbor": True,
@@ -1108,7 +1127,7 @@ def vet_intigriti_program(program, token, results):
     if ev["needs_review"]:
         results["skipped"].append((pid, f"{name}: " + " | ".join(ev["reasons"]), domain_count))
         return
-    results["included"].append({
+    _include(results, {
         "handle": pid,
         "safe_harbor": True,
         "rate_limit": ev["rate_limit"][0],
@@ -1327,7 +1346,7 @@ def vet_yeswehack_program(program, results):
     if ev["needs_review"]:
         results["skipped"].append((slug, " | ".join(ev["reasons"]), domain_count))
         return
-    results["included"].append({
+    _include(results, {
         "slug": slug,
         "bounty": program.get("bounty"),
         "safe_harbor": True,
@@ -1448,7 +1467,7 @@ def vet_hackenproof_program(program, results):
     if ev["needs_review"]:
         results["skipped"].append((slug, " | ".join(ev["reasons"]), domain_count))
         return
-    results["included"].append({
+    _include(results, {
         "slug": slug,
         "bounty": True,
         "safe_harbor": True,
@@ -1574,7 +1593,7 @@ def vet_bugcrowd_program(program, results):
         results["skipped"].append((slug, " | ".join(ev["reasons"]), domain_count))
         return
     rate = ev["rate_limit"][0]
-    results["included"].append({
+    _include(results, {
         "slug": slug,
         "safe_harbor": True,
         "rate_limit": rate,
