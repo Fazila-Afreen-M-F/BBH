@@ -1,4 +1,6 @@
 telenor-sweden-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	18
+fdj-united-online-betting-gaming-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	32
+ezviz-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	11
 infomaniak-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
 kiteworks-public-bug-bounty-program-1	no in-scope domains (scope unknown/empty)	0
 tencent-bug-bounty-program	no in-scope domains (scope unknown/empty)	0
@@ -24,7 +26,6 @@ cyberghost-bug-bounty-program	requires ID verification (YesWeHack: KYC required 
 otto-de-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	7
 vincisa-public-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	17
 bug-bounty-program-blablacar	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	57
-ezviz-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	11
 onedoc-sa-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 pine-labs-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	20
 swiss-post	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
