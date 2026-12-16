@@ -1,0 +1,622 @@
+############ weekend-recon.yml ############
+1:name: Weekend Recon
+13:  workflow_dispatch:
+14:  schedule:
+21:  prepare:
+30:      - name: Checkout domains branch
+35:      - name: Checkout status checker from main
+41:      - name: Install tldextract
+42:        run: |
+45:      - name: Use pre-vetted scope and exclusions from main (no API call, file-based only)
+46:        run: |
+62:      - name: Live-check program open/blocked status before recon
+63:        run: |
+69:      - name: Upload vetting results
+72:          name: vetting-results
+80:      - name: Calculate batch count
+82:        run: |
+106:  discover:
+111:    needs: prepare
+112:    strategy:
+115:      matrix:
+118:      - name: Checkout domains branch
+123:      - name: Install tools
+124:        run: |
+127:      - name: Download vetting results
+130:          name: vetting-results
+131:      - name: Prepare batch domains
+132:        run: |
+161:      - name: Run subfinder
+162:        run: |
+178:      - name: Run dnsx bruteforce
+179:        run: |
+204:      - name: Merge and clean
+205:        run: |
+248:      - name: Upload batch results as artifact
+251:          name: batch-subs-${{ matrix.batch }}
+256:  combine_and_probe:
+257:    needs: discover
+258:    if: always() && needs.discover.result != 'cancelled'
+264:      - name: Checkout domains branch
+271:      - name: Install tools
+272:        run: |
+275:      - name: Download all batch artifacts
+281:      - name: Download vetting results
+284:          name: vetting-results
+286:      - name: Build and normalize scope.txt from platform scope files
+287:        run: |
+314:      - name: Combine all batch files + apply scope filter
+316:        run: |
+428:      - name: Upload chunks for parallel httpx
+431:          name: httpx-chunks
+435:      - name: Split new_subdomains for parallel probing
+436:        run: |
+449:      - name: Upload new_subdomains chunks for parallel probing
+452:          name: new-subdomains-chunks
+456:      - name: Commit interim results
+457:        run: |
+467:  httpx_parallel:
+468:    needs: combine_and_probe
+469:    if: needs.combine_and_probe.result == 'success'
+474:    strategy:
+477:      matrix:
+480:      - name: Download httpx chunks
+483:          name: httpx-chunks
+485:      - name: Install httpx
+488:      - name: Run httpx on chunk ${{ matrix.chunk }}
+489:        run: |
+517:      - name: Upload httpx results
+520:          name: httpx-results-${{ matrix.chunk }}
+525:  probe_new_subdomains_parallel:
+526:    needs: combine_and_probe
+527:    if: needs.combine_and_probe.result == 'success'
+532:    strategy:
+535:      matrix:
+538:      - name: Download new_subdomains chunks
+541:          name: new-subdomains-chunks
+543:      - name: Install httpx
+546:      - name: Probe new_sub chunk ${{ matrix.chunk }}
+547:        run: |
+573:      - name: Upload new-sub probe results
+576:          name: new-live-results-${{ matrix.chunk }}
+581:  finalize:
+582:    needs: [combine_and_probe, httpx_parallel, probe_new_subdomains_parallel]
+583:    if: needs.combine_and_probe.result == 'success' && needs.httpx_parallel.result != 'cancelled' && needs.probe_new_subdomains_parallel.result != 'cancelled'
+589:      - name: Checkout domains branch
+596:      - name: Checkout main branch (for filter_scope.py + CSV)
+603:      - name: Download all httpx results
+609:      - name: Download new-sub probe results
+615:      - name: Merge httpx results + build live_hosts
+616:        run: |
+647:      - name: Merge new-sub probe results
+648:        run: |
+653:      - name: Install tldextract
+654:        run: |
+657:      - name: Download vetting results (live open/blocked check from before recon)
+660:          name: vetting-results
+662:      - name: Exclude hosts belonging to blocked/closed programs
+663:        run: |
+680:      - name: Filter out-of-scope hosts
+681:        run: |
+689:      - name: Filter to declared in-scope hosts
+690:        run: |
+699:      - name: Build combined.txt (new-first, deduped, post-filter)
+700:        run: |
+715:      - name: Commit final results
+716:        run: |
+
+############ weekend-vet.yml ############
+1:name: Weekend Vet
+8:  workflow_dispatch:
+9:  schedule:
+28:  vet_hackerone:
+44:        run: python3 discover_all_programs.py --platform hackerone
+47:        run: python3 validate_pipeline.py --platform hackerone
+48:      - name: Commit mistral cache and stats (always, even on validation failure)
+49:        if: always()
+50:        run: |
+58:      - name: Commit scope/domain output (only if discover+validate succeeded)
+59:        if: success()
+60:        run: |
+69:      - name: Commit domains branch
+70:        if: success()
+71:        run: |
+78:      - if: always()
+81:          name: weekend-vet-logs-hackerone
+88:  vet_intigriti:
+89:    needs: vet_hackerone
+90:    if: always()
+106:        run: python3 discover_all_programs.py --platform intigriti
+109:        run: python3 validate_pipeline.py --platform intigriti
+110:      - name: Commit mistral cache and stats (always, even on validation failure)
+111:        if: always()
+112:        run: |
+120:      - name: Commit scope/domain output (only if discover+validate succeeded)
+121:        if: success()
+122:        run: |
+131:      - name: Commit domains branch
+132:        if: success()
+133:        run: |
+140:      - if: always()
+143:          name: weekend-vet-logs-intigriti
+150:  vet_yeswehack:
+151:    needs: vet_intigriti
+152:    if: always()
+168:        run: python3 discover_all_programs.py --platform yeswehack
+171:        run: python3 validate_pipeline.py --platform yeswehack
+172:      - name: Commit mistral cache and stats (always, even on validation failure)
+173:        if: always()
+174:        run: |
+182:      - name: Commit scope/domain output (only if discover+validate succeeded)
+183:        if: success()
+184:        run: |
+193:      - name: Commit domains branch
+194:        if: success()
+195:        run: |
+202:      - if: always()
+205:          name: weekend-vet-logs-yeswehack
+212:  vet_bugcrowd:
+213:    needs: vet_yeswehack
+214:    if: always()
+230:        run: python3 discover_all_programs.py --platform bugcrowd
+233:        run: python3 validate_pipeline.py --platform bugcrowd
+234:      - name: Commit mistral cache and stats (always, even on validation failure)
+235:        if: always()
+236:        run: |
+244:      - name: Commit scope/domain output (only if discover+validate succeeded)
+245:        if: success()
+246:        run: |
+255:      - name: Commit domains branch
+256:        if: success()
+257:        run: |
+264:      - if: always()
+267:          name: weekend-vet-logs-bugcrowd
+
+############ cve-scanner.yml ############
+1:name: CVE Scanner
+3:  workflow_dispatch:
+18:  prepare:
+27:      - name: Checkout domains branch
+33:      - name: Checkout status checker from main
+40:      - name: Build full host list
+41:        run: |
+73:      - name: Compute window
+75:        run: |
+119:      - name: Upload chunk host list
+122:          name: cve-chunk
+126:  scan:
+127:    needs: prepare
+128:    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+133:    strategy:
+136:      matrix:
+139:      - name: Checkout main branch script
+146:      - name: Download chunk host list
+149:          name: cve-chunk
+151:      - name: Slice hosts for this batch
+152:        run: |
+162:      - name: Pre-filter dead hosts
+163:        run: |
+167:      - name: Get week number
+171:      - name: Cache Go tools
+178:      - name: Install nuclei
+179:        if: steps.cache-go.outputs.cache-hit != 'true'
+182:      - name: Ensure nuclei installed
+183:        run: |
+187:      - name: Cache nuclei templates
+195:      - name: Download nuclei templates
+196:        if: steps.cache-templates.outputs.cache-hit != 'true'
+197:        run: |
+201:      - name: Run nuclei
+202:        run: |
+236:      - name: Checkout domains branch (seen findings)
+243:      - name: Filter against previously seen findings
+244:        run: |
+249:      - name: Check for results
+251:        run: |
+260:      - name: Build detailed email body
+261:        if: steps.check.outputs.found == 'true'
+262:        run: python3 main_scripts/build_email_body.py || cp new_results.txt new_results_detailed.txt
+264:      - name: Send email alert
+265:        if: steps.check.outputs.found == 'true'
+270:          username: ${{ secrets.EMAIL_USER }}
+277:      - name: Mark batch complete
+278:        if: success()
+281:      - name: Upload batch completion marker
+282:        if: success()
+285:          name: batch-marker-cve-${{ matrix.batch }}
+289:      - name: Upload batch findings
+290:        if: success()
+293:          name: batch-findings-cve-${{ matrix.batch }}
+297:  finalize:
+298:    needs: [prepare, scan]
+299:    if: always()
+302:      - name: Checkout domains branch
+309:      - name: Download markers
+316:      - name: Download findings
+323:      - name: Merge progress + seen findings
+324:        run: |
+
+############ custom-scanner.yml ############
+1:name: Custom Scanner
+4:  workflow_dispatch:
+19:  prepare:
+20:    if: github.event_name == 'workflow_dispatch'
+31:      - name: Checkout domains branch
+37:      - name: Checkout status checker from main
+44:      - name: Build host list + calculate splits
+46:        run: |
+132:      - name: Upload host list
+135:          name: custom-hosts
+139:  weekend_custom_batched:
+140:    needs: prepare
+141:    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+146:    strategy:
+149:      matrix:
+152:      - name: Checkout main branch (custom-templates live here)
+158:      - name: Checkout domains branch (for seen_findings_custom.txt)
+165:      - name: Copy seen findings from domains branch
+168:      - name: Download host list
+171:          name: custom-hosts
+173:      - name: Slice hosts for this batch
+174:        run: |
+184:      - name: Pre-filter dead hosts (liveness check)
+185:        run: |
+191:      - name: Get week number
+195:      - name: Cache Go tools
+202:      - name: Install nuclei
+203:        if: steps.cache-go.outputs.cache-hit != 'true'
+206:      - name: Ensure nuclei installed
+207:        run: |
+213:      - name: Run nuclei (custom templates only)
+214:        run: |
+260:      - name: Refresh seen-findings list before dedup
+261:        run: |
+265:      - name: Filter against previously seen findings
+266:        run: |
+271:      - name: Show results
+272:        if: always()
+273:        run: |
+278:      - name: Check for results
+280:        run: |
+289:      - name: Build detailed email body
+290:        if: steps.check.outputs.found == 'true'
+291:        run: |
+294:      - name: Send email alert
+295:        if: steps.check.outputs.found == 'true'
+300:          username: ${{ secrets.EMAIL_USER }}
+307:      - name: Mark batch complete
+308:        if: success()
+309:        run: |
+312:      - name: Upload batch completion marker
+313:        if: success()
+316:          name: batch-marker-custom-${{ matrix.batch }}
+320:      - name: Upload batch findings for seen-list merge
+321:        if: success()
+324:          name: batch-findings-custom-${{ matrix.batch }}
+328:  finalize_custom:
+329:    needs: [prepare, weekend_custom_batched]
+330:    if: always()
+333:      - name: Checkout domains branch
+340:      - name: Download custom batch markers
+347:      - name: Download custom batch findings
+354:      - name: Merge markers, findings, and advance offset
+355:        run: |
+
+############ nuclei-scanner.yml ############
+1:name: Nuclei Scanner
+4:  workflow_dispatch:
+19:  prepare:
+20:    if: github.event_name == 'workflow_dispatch'
+31:      - name: Checkout domains branch
+37:      - name: Checkout status checker from main
+44:      - name: Build host list + calculate splits
+46:        run: |
+132:      - name: Upload host list
+135:          name: nuclei-hosts
+139:  weekend_combined:
+140:    needs: prepare
+141:    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+146:    strategy:
+149:      matrix:
+152:      - name: Checkout domains branch
+159:      - name: Checkout main branch script (build_email_body.py)
+166:      - name: Download host list
+169:          name: nuclei-hosts
+171:      - name: Slice hosts for this batch
+172:        run: |
+182:      - name: Pre-filter dead hosts (liveness check)
+183:        run: |
+194:      - name: Get week number
+198:      - name: Cache Go tools
+205:      - name: Install nuclei
+206:        if: steps.cache-go.outputs.cache-hit != 'true'
+209:      - name: Ensure nuclei installed
+210:        run: |
+216:      - name: Cache nuclei templates
+224:      - name: Download nuclei templates
+225:        if: steps.cache-templates.outputs.cache-hit != 'true'
+226:        run: |
+231:      - name: Run nuclei
+232:        run: |
+279:      - name: Refresh seen-findings list before dedup
+280:        run: |
+283:      - name: Filter against previously seen findings
+284:        run: |
+289:      - name: Show results
+290:        if: always()
+291:        run: |
+296:      - name: Check for results
+298:        run: |
+307:      - name: Build detailed email body
+308:        if: steps.check.outputs.found == 'true'
+309:        run: |
+312:      - name: Send email alert
+313:        if: steps.check.outputs.found == 'true'
+318:          username: ${{ secrets.EMAIL_USER }}
+325:      - name: Mark batch complete
+326:        if: success()
+327:        run: |
+330:      - name: Upload batch completion marker
+331:        if: success()
+334:          name: batch-marker-combined-${{ matrix.batch }}
+338:      - name: Upload batch findings for seen-list merge
+339:        if: success()
+342:          name: batch-findings-combined-${{ matrix.batch }}
+346:  finalize_combined:
+347:    needs: [prepare, weekend_combined]
+348:    if: always()
+351:      - name: Checkout domains branch
+358:      - name: Download combined batch markers
+365:      - name: Download combined batch findings
+372:      - name: Merge markers, findings, and advance offset
+373:        run: |
+
+############ bypass-scanner.yml ############
+1:name: Bypass Scanner
+3:  workflow_dispatch:
+18:  prepare:
+27:      - name: Checkout domains branch
+33:      - name: Checkout status checker from main
+40:      - name: Build 403 host list
+41:        run: |
+65:      - name: Compute window
+67:        run: |
+111:      - name: Upload chunk host list
+114:          name: bypass-chunk
+118:  scan:
+119:    needs: prepare
+120:    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+125:    strategy:
+128:      matrix:
+131:      - name: Checkout main branch script
+138:      - name: Download chunk host list
+141:          name: bypass-chunk
+143:      - name: Slice hosts for this batch
+144:        run: |
+154:      - name: Pre-filter dead hosts
+155:        run: |
+159:      - name: Get week number
+163:      - name: Cache Go tools
+170:      - name: Install nuclei
+171:        if: steps.cache-go.outputs.cache-hit != 'true'
+174:      - name: Ensure nuclei installed
+175:        run: |
+179:      - name: Cache nuclei templates
+187:      - name: Download nuclei templates
+188:        run: |
+194:      - name: Run 403 bypass scan
+195:        run: |
+222:      - name: Checkout domains branch (seen findings)
+229:      - name: Filter against previously seen findings
+230:        run: |
+234:      - name: Check for results
+236:        run: |
+245:      - name: Build detailed email body
+246:        if: steps.check.outputs.found == 'true'
+247:        run: python3 main_scripts/build_email_body.py || cp new_results.txt new_results_detailed.txt
+249:      - name: Send email alert
+250:        if: steps.check.outputs.found == 'true'
+255:          username: ${{ secrets.EMAIL_USER }}
+262:      - name: Mark batch complete
+263:        if: success()
+266:      - name: Upload batch completion marker
+267:        if: success()
+270:          name: batch-marker-bypass-${{ matrix.batch }}
+274:      - name: Upload batch findings
+275:        if: success()
+278:          name: batch-findings-bypass-${{ matrix.batch }}
+282:  finalize:
+283:    needs: [prepare, scan]
+284:    if: always()
+287:      - name: Checkout domains branch
+294:      - name: Download markers
+301:      - name: Download findings
+308:      - name: Merge progress + seen findings
+309:        run: |
+
+############ nuclei-takeover-scanner.yml ############
+1:name: Nuclei Takeover Scanner
+3:  workflow_dispatch:
+18:  prepare:
+27:      - name: Checkout domains branch
+33:      - name: Checkout status checker from main
+40:      - name: Build 404 host list
+41:        run: |
+65:      - name: Compute window
+67:        run: |
+111:      - name: Upload chunk host list
+114:          name: takeover-chunk
+118:  scan:
+119:    needs: prepare
+120:    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+125:    strategy:
+128:      matrix:
+131:      - name: Checkout main branch script
+138:      - name: Download chunk host list
+141:          name: takeover-chunk
+143:      - name: Slice hosts for this batch
+144:        run: |
+154:      - name: Get week number
+158:      - name: Cache Go tools
+165:      - name: Install nuclei
+166:        if: steps.cache-go.outputs.cache-hit != 'true'
+169:      - name: Ensure nuclei installed
+170:        run: |
+174:      - name: Cache nuclei templates
+181:      - name: Download nuclei templates
+182:        run: |
+188:      - name: Run takeover scan
+189:        run: |
+216:      - name: Checkout domains branch (seen findings)
+223:      - name: Filter against previously seen findings
+224:        run: |
+228:      - name: Check for results
+230:        run: |
+239:      - name: Build detailed email body
+240:        if: steps.check.outputs.found == 'true'
+241:        run: python3 main_scripts/build_email_body.py || cp new_results.txt new_results_detailed.txt
+243:      - name: Send email alert
+244:        if: steps.check.outputs.found == 'true'
+249:          username: ${{ secrets.EMAIL_USER }}
+256:      - name: Mark batch complete
+257:        if: success()
+260:      - name: Upload batch completion marker
+261:        if: success()
+264:          name: batch-marker-takeover-${{ matrix.batch }}
+268:      - name: Upload batch findings
+269:        if: success()
+272:          name: batch-findings-takeover-${{ matrix.batch }}
+276:  finalize:
+277:    needs: [prepare, scan]
+278:    if: always()
+281:      - name: Checkout domains branch
+288:      - name: Download markers
+295:      - name: Download findings
+302:      - name: Merge progress + seen findings
+303:        run: |
+
+############ subzy-takeover-scanner.yml ############
+1:name: Subzy Takeover Scanner
+3:  workflow_dispatch:
+18:  prepare:
+27:      - name: Checkout domains branch
+33:      - name: Checkout status checker from main
+40:      - name: Build full host list
+41:        run: |
+73:      - name: Compute window
+75:        run: |
+119:      - name: Upload chunk host list
+122:          name: subzy-chunk
+126:  scan:
+127:    needs: prepare
+128:    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+131:    strategy:
+134:      matrix:
+137:      - name: Download chunk host list
+140:          name: subzy-chunk
+142:      - name: Slice hosts for this batch
+143:        run: |
+152:      - name: Cache Go tools
+159:      - name: Install subzy
+160:        if: steps.cache-go-subzy.outputs.cache-hit != 'true'
+163:      - name: Ensure subzy installed
+164:        run: |
+168:      - name: Run subzy takeover scan
+169:        run: |
+182:      - name: Checkout domains branch (seen findings)
+189:      - name: Filter against previously seen findings
+190:        run: |
+194:      - name: Check for results
+196:        run: |
+205:      - name: Send email alert
+206:        if: steps.check.outputs.found == 'true'
+211:          username: ${{ secrets.EMAIL_USER }}
+218:      - name: Mark batch complete
+219:        if: success()
+222:      - name: Upload batch completion marker
+223:        if: success()
+226:          name: batch-marker-subzy-${{ matrix.batch }}
+230:      - name: Upload batch findings
+231:        if: success()
+234:          name: batch-findings-subzy-${{ matrix.batch }}
+238:  finalize:
+239:    needs: [prepare, scan]
+240:    if: always()
+243:      - name: Checkout domains branch
+250:      - name: Download markers
+257:      - name: Download findings
+264:      - name: Merge progress + seen findings
+265:        run: |
+
+############ js-secrets-scanner.yml ############
+1:name: JS Secrets Scanner
+4:  workflow_dispatch:
+19:  prepare:
+20:    if: github.event_name == 'workflow_dispatch'
+31:      - name: Checkout domains branch
+37:      - name: Checkout status checker from main
+44:      - name: Build host list + calculate splits
+46:        run: |
+132:      - name: Upload host list
+135:          name: jssecrets-hosts
+139:  weekend_js_secrets_batched:
+140:    needs: prepare
+141:    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+146:    strategy:
+149:      matrix:
+152:      - name: Checkout domains branch
+159:      - name: Checkout main branch script (build_email_body.py)
+166:      - name: Download host list
+169:          name: jssecrets-hosts
+171:      - name: Slice hosts for this batch
+172:        run: |
+182:      - name: Pre-filter dead hosts (liveness check)
+183:        run: |
+189:      - name: Get week number
+193:      - name: Cache Go tools
+200:      - name: Install nuclei and katana
+201:        if: steps.cache-go.outputs.cache-hit != 'true'
+202:        run: |
+206:      - name: Ensure nuclei and katana installed
+207:        run: |
+216:      - name: Cache nuclei templates
+224:      - name: Download nuclei templates
+225:        if: steps.cache-templates.outputs.cache-hit != 'true'
+226:        run: |
+231:      - name: Run katana
+232:        run: |
+268:      - name: Run nuclei (JS secrets)
+269:        run: |
+320:      - name: Refresh seen-findings list before dedup
+321:        run: |
+324:      - name: Filter against previously seen findings
+325:        run: |
+330:      - name: Show results
+331:        if: always()
+332:        run: |
+337:      - name: Check for results
+339:        run: |
+348:      - name: Build detailed email body
+349:        if: steps.check.outputs.found == 'true'
+350:        run: |
+353:      - name: Send email alert
+354:        if: steps.check.outputs.found == 'true'
+359:          username: ${{ secrets.EMAIL_USER }}
+366:      - name: Mark batch complete
+367:        if: success()
+368:        run: |
+371:      - name: Upload batch completion marker
+372:        if: success()
+375:          name: batch-marker-jssecrets-${{ matrix.batch }}
+379:      - name: Upload batch findings for seen-list merge
+380:        if: success()
+383:          name: batch-findings-jssecrets-${{ matrix.batch }}
+387:  finalize_jssecrets:
+388:    needs: [prepare, weekend_js_secrets_batched]
+389:    if: always()
+392:      - name: Checkout domains branch
+399:      - name: Download jssecrets batch markers
+406:      - name: Download jssecrets batch findings
+413:      - name: Merge markers, findings, and advance offset
+414:        run: |
+

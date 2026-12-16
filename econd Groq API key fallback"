@@ -1,0 +1,60 @@
+[1mdiff --git a/.github/workflows/vet.yml b/.github/workflows/vet.yml[m
+[1mindex 66c7279..ec57d96 100644[m
+[1m--- a/.github/workflows/vet.yml[m
+[1m+++ b/.github/workflows/vet.yml[m
+[36m@@ -20,6 +20,7 @@[m [menv:[m
+   INTIGRITI_TOKEN: ${{ secrets.INTIGRITI_TOKEN }}[m
+   HACKENPROOF_AUTH: ${{ secrets.HACKENPROOF_AUTH }}[m
+   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}[m
+[32m+[m[32m  GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}[m
+   CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}[m
+   CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}[m
+   OUTPUT_DIR: ${{ github.workspace }}[m
+[1mdiff --git a/discover_all_programs.py b/discover_all_programs.py[m
+[1mindex b9370c9..0ba83b5 100644[m
+[1m--- a/discover_all_programs.py[m
+[1m+++ b/discover_all_programs.py[m
+[36m@@ -2217,6 +2217,8 @@[m [mdef _chat_call(url, key, payload):[m
+     with urllib.request.urlopen(req, timeout=60) as resp:[m
+         return json.loads(resp.read().decode())[m
+ [m
+[32m+[m[32m_GROQ_KEY_SKIP = {}[m
+[32m+[m
+ def _ai_post(prompt, max_tokens):[m
+     payload = {[m
+         "model": GROQ_MODEL,[m
+[36m@@ -2226,15 +2228,17 @@[m [mdef _ai_post(prompt, max_tokens):[m
+     }[m
+     acct = os.environ.get("CF_ACCOUNT_ID")[m
+     token = os.environ.get("CF_API_TOKEN")[m
+[32m+[m[32m    names = [n for n in ("GROQ_API_KEY", "GROQ_API_KEY_2") if os.environ.get(n)][m
+[32m+[m[32m    ready = [n for n in names if time.time() >= _GROQ_KEY_SKIP.get(n, 0)][m
+[32m+[m[32m    if not ready and not (acct and token):[m
+[32m+[m[32m        ready = names[m
+     groq_error = None[m
+[31m-    if time.time() >= _GROQ_SKIP_UNTIL[0] or not (acct and token):[m
+[32m+[m[32m    for name in ready:[m
+         _groq_pace(int(len(prompt) / 3) + max_tokens)[m
+         try:[m
+[31m-            return _chat_call(GROQ_URL, os.environ.get("GROQ_API_KEY"),[m
+[32m+[m[32m            return _chat_call(GROQ_URL, os.environ[name],[m
+                               dict(payload, reasoning_effort="low"))[m
+         except Exception as e:[m
+[31m-            if not (acct and token):[m
+[31m-                raise[m
+             groq_error = e[m
+             if getattr(e, "code", None) == 429:[m
+                 try:[m
+[36m@@ -2242,8 +2246,10 @@[m [mdef _ai_post(prompt, max_tokens):[m
+                 except (TypeError, ValueError):[m
+                     wait = 0[m
+                 if wait > 60:[m
+[31m-                    _GROQ_SKIP_UNTIL[0] = time.time() + wait[m
+[31m-            print(f"[AI] Groq failed ({e}), trying Cloudflare", flush=True)[m
+[32m+[m[32m                    _GROQ_KEY_SKIP[name] = time.time() + wait[m
+[32m+[m[32m            print(f"[AI] Groq {name} failed ({e})", flush=True)[m
+[32m+[m[32m    if not (acct and token):[m
+[32m+[m[32m        raise groq_error or RuntimeError("no Groq key set")[m
+     try:[m
+         return _chat_call([m
+             f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions",[m
