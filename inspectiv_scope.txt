@@ -1,0 +1,3 @@
+IN:scribd.com
+IN:*.scribd.com
+OUT:*.everand.com

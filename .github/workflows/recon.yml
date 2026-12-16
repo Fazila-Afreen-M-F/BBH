@@ -63,9 +63,9 @@ jobs:
 
       - name: Use pre-vetted scope and exclusions from main (no API call, file-based only)
         run: |
-          touch excluded_domains.txt hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt
+          touch excluded_domains.txt hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt inspectiv_scope.txt
           grep -vEi "^#|^$" domains.txt | grep -v '^\*\.' | sort -u > domains_clean.txt
-          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt; do
+          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt inspectiv_scope.txt; do
             if [ -s "checker/$f" ]; then
               cp "checker/$f" "$f"
               echo "Using vetted $f from main ($(wc -l < $f) entries)"
@@ -96,6 +96,7 @@ jobs:
             yeswehack_scope.txt
             bugcrowd_scope.txt
             hackenproof_scope.txt
+            inspectiv_scope.txt
           retention-days: 7
       - name: Calculate batch count
         id: calc
@@ -256,7 +257,7 @@ jobs:
 
           # Scope filter BEFORE the cap (same builder as combine_and_probe): only in-scope hosts compete for the 500 slots
           > scope_raw.txt
-          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt; do
+          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt inspectiv_scope.txt; do
             [ -s "$f" ] && cat "$f" >> scope_raw.txt
           done
           awk '{line=$0; sub(/^IN: /,"IN:",line); sub(/^OUT: /,"OUT:",line); prefix=""; if (line ~ /^IN:/) {prefix="IN:"; sub(/^IN:/,"",line)} else if (line ~ /^OUT:/) {prefix="OUT:"; sub(/^OUT:/,"",line)} else next; gsub(/^https?:\/\//,"",line); sub(/\/.*$/,"",line); if (line ~ /^\*?[A-Za-z0-9.*()|_-]+\.[A-Za-z]{2,}$/) print prefix line}' scope_raw.txt | sort -u > scope_d.txt
@@ -329,7 +330,7 @@ jobs:
       - name: Build and normalize scope.txt from platform scope files
         run: |
           > scope_raw.txt
-          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt; do
+          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt inspectiv_scope.txt; do
             if [ -s "$f" ]; then
               cat "$f" >> scope_raw.txt
             fi
@@ -746,7 +747,7 @@ jobs:
         run: |
           cp main-branch/domain_program_map.csv domain_program_map.csv 2>/dev/null || touch domain_program_map.csv
           cp main-branch/filter_scope.py filter_scope.py
-          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt; do
+          for f in hackerone_scope.txt intigriti_scope.txt yeswehack_scope.txt bugcrowd_scope.txt hackenproof_scope.txt inspectiv_scope.txt; do
             cp "main-branch/$f" "$f" 2>/dev/null || true
           done
           python3 filter_scope.py

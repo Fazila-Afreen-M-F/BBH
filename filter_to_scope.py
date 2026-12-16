@@ -21,6 +21,7 @@ SCOPE_FILES = [
     os.environ.get("YESWEHACK_SCOPE_OUTPUT_PATH", "yeswehack_scope.txt"),
     os.environ.get("BUGCROWD_SCOPE_OUTPUT_PATH", "bugcrowd_scope.txt"),
     os.environ.get("HACKENPROOF_SCOPE_OUTPUT_PATH", "hackenproof_scope.txt"),
+    os.environ.get("INSPECTIV_SCOPE_OUTPUT_PATH", "inspectiv_scope.txt"),
 ]
 
 
