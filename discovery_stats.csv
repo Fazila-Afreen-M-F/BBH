@@ -207,3 +207,4 @@ timestamp_utc,platform,total_discovered,included,excluded,skipped,excluded_domai
 2026-12-15T20:36:19Z,HackenProof,333,16,317,0,180,0,49618734280
 2026-12-16T14:11:35Z,HackerOne,593,138,455,0,9208,0,49811302164
 2026-12-16T14:13:53Z,Intigriti,237,41,195,1,1039,0,49811302164
+2026-12-16T14:15:02Z,YesWeHack,49,1,48,0,583,0,49811302164
