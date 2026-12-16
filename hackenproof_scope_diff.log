@@ -8,3 +8,25 @@
 === 2026-12-07T13:01:36.520709 ===
 - IN:apple.com
 - IN:google.com
+
+=== 2026-12-16T14:20:21.627476 ===
++ IN:1inch.com
++ IN:1inch.network
++ IN:aurora.plus
++ IN:btse.com
++ IN:digitaloceanspaces.com
++ IN:myetherwallet.com
++ IN:phemex.com
++ IN:polo-static.com
++ IN:poloniex.com
++ IN:status.app
++ IN:status.im
++ IN:ticko.xyz
++ OUT:*.staging.status.im
++ OUT:blog.btse.com
++ OUT:dev.*.status.im
++ OUT:discuss.status.im
++ OUT:support.btse.com
++ OUT:test.*.status.im
++ OUT:www.enkrypt.com
++ OUT:www.mewwallet.com
