@@ -117,18 +117,15 @@
 *.as-nmt.de
 *.asadcdn.com
 *.asana.biz
-*.aspirafocus.com
 *.assurancewireless.com
 *.atairbnb.com
 *.atg.se
 *.atlastunnel.com
 *.atspotify.com
-*.attentia.be
 *.audicagame.com
 *.auth.bild.de
 *.autobild.de
 *.avecspotify.com
-*.axelspringer.com
 *.ayco.com
 *.backblazeb2.com
 *.backend-capital.com
@@ -168,7 +165,6 @@
 *.bykea.net
 *.byspotify.com
 *.bz-berlin.de
-*.c1nacloud.com
 *.call-control.ie
 *.canva-apps.cn
 *.canva-apps.com
@@ -206,9 +202,7 @@
 *.cognitiveperformer.com
 *.coinbase-corp.com
 *.coinbase.com
-*.cokeonena.com
 *.computerbild.de
-*.conaservices.com
 *.connect.coca-cola.com
 *.consumer.worldcoin.org
 *.cornershop.io/*
@@ -227,9 +221,7 @@
 *.daraz.com
 *.das.eu
 *.dash.ai
-*.dashlane.com
 *.dcfgateway.marriott.com
-*.delphidisplay.com
 *.demo.bp.mortgagechoice.com.au
 *.deriv.cloud
 *.deriv.com
@@ -295,7 +287,6 @@
 *.epicgames.com
 *.epicgames.dev
 *.estccdn.com
-*.estratex.com
 *.etoro.com
 *.etsy.com
 *.eu.floqast.app
@@ -331,7 +322,6 @@
 *.germany.politico.eu
 *.gesundheitsverbund.at
 *.gethypr.com
-*.getsling.com
 *.github.net
 *.githubapp.com
 *.githubusercontent.com
@@ -395,7 +385,6 @@
 *.humio.com
 *.hypermint.com
 *.hypr.com
-*.ibizdna.com
 *.iciparisxl.be
 *.iciparisxl.lu
 *.iciparisxl.nl
@@ -442,7 +431,6 @@
 *.kruidvatkids.nl
 *.labs.8x8.com
 *.landmarkcinemas.com
-*.latchapp.com
 *.latitudefinancial.co.nz
 *.latitudefinancial.com
 *.latitudefinancial.com.au
@@ -557,7 +545,6 @@
 *.mysqueezebox.com
 *.myteksi.com
 *.myteksi.net
-*.nestle.com
 *.network-auth.com
 *.nexuzhealth.pro
 *.nflxext.com
@@ -618,7 +605,6 @@
 *.people.vinted.*
 *.petbook-magazine.com/
 *.petbook.de
-*.phrasingpro3.com
 *.pipopay.com
 *.platacard.mx
 *.platformservices.io
@@ -652,10 +638,6 @@
 *.qaglobal-liquidity.gs.com
 *.quixel.com
 *.ra.roblox.com
-*.rallyforestaurants.com
-*.rallyforrestaurant.com
-*.rallyforrestaurants.com
-*.rallyforrestaurants.org
 *.rbx.com
 *.realestate.com.au
 *.recko.io
@@ -671,9 +653,7 @@
 *.rentalcars.com
 *.report.uat.proptrack.com
 *.reposify.com
-*.reserveamerica.com
 *.rgfstaffing.be
-*.rivian.com
 *.roblox.com
 *.rocketleague.com
 *.rockstargames.com
@@ -806,9 +786,6 @@
 *.tinderops.net
 *.tinderwebstaging.com
 *.tmall.com
-*.toast.org
-*.toasttab.com
-*.toasttakeout.com
 *.tomorrowland.com
 *.tools.thefork.tech
 *.toolsforhumanity.com
@@ -824,7 +801,6 @@
 *.trip.com
 *.triplinkintl.com
 *.truelayer.cloud
-*.truelayer.com
 *.truelayer.io
 *.tstaging.com
 *.tstaging.tools
@@ -932,7 +908,6 @@
 *.xiaomiprint.com
 *.xiaomiwear.com
 *.xiaomiyoupin.com
-*.xtrachef.com
 *.xunkid.com
 *.xunkids.com
 *.yadifa.eu
@@ -1072,7 +1047,6 @@ aiassistant.stage.vismaonline.com
 aiven.io
 aivencloud.com
 akismet.com
-albertarelm.com
 alert.logitech.com
 alertmanager.fr.cloud.gov
 alerts.ninjakiwi.com
@@ -1232,7 +1206,6 @@ api.privy.io
 api.prod.svc.vintedpay.com
 api.prod.whoop.com
 api.production.cde.tamg.cloud
-api.qualified.com/v1
 api.recordedfuture.com
 api.reddit.com
 api.remitano.com
@@ -1321,7 +1294,6 @@ app.drogas.lv
 app.ecwid.com
 app.faraday.ai
 app.fing.com
-app.fireflyreservations.com
 app.frontapp.com
 app.geneva-staging.chat
 app.geneva-staging.com
@@ -1356,7 +1328,6 @@ app.netlify.com
 app.opsgenie.com
 app.optimizely.com
 app.pharmacy.superdrug.com
-app.qualified-dev.com
 app.reclaim.ai
 app.recordedfuture.com
 app.requirementyogi.com
@@ -1422,7 +1393,6 @@ ath-gw-cf.*.aws.indriverapp.com
 ath-gw-cf.euce1.indriverapp.com
 ath-gw-scf.euce1.indriverapp.com
 atlantis-ext.myopenpass.com
-atv.peoplecert.org
 auction-service.whatnot.com
 audience-builder.vistarmedia.com
 audiencelogos.blis.com
@@ -1501,7 +1471,6 @@ balance-api.eu-east-1.indriverapp.com
 ballistic.com
 ballistic.com.br
 banks.truelayer.com
-basecamp.rivian.com
 battles.tv
 bb1.simplisafe.com
 bb2.simplisafe.com
@@ -1641,8 +1610,6 @@ campaign.theperfumeshop.com
 campaign.trekpleister.nl
 campaign.watsons.com.tr
 campaigns.theperfumeshop.com
-campitks.com
-campitks.gov
 cancellation.prod.ps.welt.de
 candle-src.etoro.com
 candle.etoro.com
@@ -2379,20 +2346,17 @@ https://api.digi-belgium.be
 https://api.myntra.com
 https://api.voiapp.io/
 https://app.insomnia.rest/
-https://app.ivo.ai/*
 https://app.wisdomtreeconnect.com
 https://app.wisdomtreeconnect.com/api/
 https://app.wisdomtreeconnect.com/o/token/
 https://apps.apple.com/in/app/flipkart-online-shopping-app/id742044692
 https://associatie.kuleuven.be/inschrijvingen/oli_login_50000050
 https://auth.api.soundtrackyourbrand.com/
-https://business.rivian.com/api
 https://c.realme.com/eg/
 https://c.realme.com/global/
 https://c.realme.com/id/
 https://c.realme.com/in/
 https://c.realme.com/ru/
-https://can-psapi-rest.reserveamerica.com/ps-api-rest-service/
 https://cas-cf.euce1.indriverapp.com/api/passkey
 https://cloud.oppo.com/
 https://collabora.stg.inspectorio.com
@@ -2428,7 +2392,6 @@ https://github.com/grafana/*
 https://googleplace*.bykea.net
 https://hackerone-m1rtuq8orz.hbstaging.website/
 https://hotelservice.hrs.com/
-https://hstconboarding.peoplecert.org/
 https://idp.kuleuven.be/idp/
 https://iphone-xml.booking.com/json/
 https://jobs.hrs.com/
@@ -2476,14 +2439,10 @@ https://platform.nexo.com/api/trading/advanced/facade/api/v1/withdraw
 https://play.google.com/store/apps/details?id=com.flipkart.android
 https://portal.3cx.com
 https://portal.exoscale.com/
-https://psapi-rest.reserveamerica.com/ps-api-rest-service/
 https://pt-runner.app.ridewithvia.com
 https://radio.api.soundtrackyourbrand.com/
 https://raptor*.bykea.net
 https://repair.voiweb.net
-https://rivian.com/api/gql/content/graphql
-https://rivian.com/api/gql/gateway/graphql
-https://rivian.com/api/gql/orders/graphql
 https://safe.heytap.com/
 https://sdk-h1.unico.io/createprocess
 https://secure-iphone-xml.booking.com/json/
@@ -2727,7 +2686,6 @@ labs.data.gov
 landing.ryadom.kz
 lando.services.mozilla.com
 lapi.yellowblocks.me
-larimercamping.com
 lark-frontier.byteoversea.com
 larksuite.com
 lastpass.com
@@ -2743,7 +2701,6 @@ learningmanagerstage4.adobe.com
 legacy-blockexplorer.electroneum.com
 lego.me
 library.elementor.com
-licenses.wildlife.ca.gov
 lieferando.de
 life.pulsepoint.com
 lifeapi.pulsepoint.com
@@ -3189,7 +3146,6 @@ paasportal.episerver.net
 packages.cortexpowered.com
 pages.indriverapp.com
 pages.tw.coupang.com
-parks.saskatchewan.ca
 parse.ly
 partner-webhook.remitly.io
 partner.apps.monash.edu
@@ -3244,7 +3200,6 @@ payoneer.com.cn
 pc-cf.*.aws.indriverapp.com
 pc-gw-cf.*.aws.indriverapp.com
 pc-gw-scf.sa.apse1.aws.indriverapp.com
-peiprovincialparks.ca
 pentest-app.onetrust.com
 peopleview.naspers.com
 perforce.embark.net
@@ -3472,7 +3427,6 @@ rewards.digitalocean.com
 rewire.com
 rise-api.stg.inspectorio.com
 rise.stg.inspectorio.com
-rivian.com
 rma.ui.com
 rockstarnorth.com
 router.geneva-staging.com
@@ -3501,7 +3455,6 @@ sandbox-api.fireblocks.io
 sandbox-royal.securegateway.com
 sandbox.fireblocks.io
 sandbox.securegateway.com
-saskatchewanhal.ca
 sb-console-api.fireblocks.io
 sb-mobile-api.fireblocks.io
 sc-cf.*.aws.indriverapp.com
@@ -3547,7 +3500,6 @@ sell.moonpay.com
 seller-id.tokopedia.com
 seller.temu.com
 sellerportal.newegg.com
-selt.languagecert.org
 send2.co
 sendgrid.com
 sensei.pixiv.net
@@ -3592,7 +3544,6 @@ share.portswigger.net
 shared-services-prod.redteclab.de
 shop-id.tokopedia.com
 shop-pay-app-api.truelayer.com
-shop.albertaparks.ca
 shop.app
 shop.dyson.co.za
 shop.dyson.tw
@@ -3904,7 +3855,6 @@ usercontent.koho.ca
 userprofile-acc.landmarkcinemas.com
 userprofile-ui.landmarkcinemas.com
 users-api.truelayer.com
-utahdraws.com
 utils.ukrn.io
 utv.usaa.com
 v.utv.usaa.com
@@ -3947,7 +3897,6 @@ volans.tech
 vpe-us.underarmour.com
 vpn.mozilla.org
 vroid.com
-vtstateparks-visit.com
 vtxapp9d.underarmour.com
 vtxapp9p.underarmour.com
 vtxapp9q.underarmour.com
@@ -4256,7 +4205,6 @@ www.kruidvat.nl
 www.kruidvatkids.nl
 www.ladbrokes.com
 www.landmarkcinemas.com
-www.languagecert.org
 www.lastminute.co.nz
 www.lastminute.com.au
 www.lastpass.com
@@ -4357,7 +4305,6 @@ www.outsourcing2.optus.net.au
 www.pangleglobal.com
 www.partycasino.com
 www.partypoker.com
-www.peoplecert.org
 www.pexels.com
 www.pixiv.net
 www.pixpay.fr
@@ -4372,7 +4319,6 @@ www.priceline.com
 www.prijsmepper.nl
 www.proptrack.com
 www.proptrack.com.au
-www.qualified.com
 www.quintoandar.com.br
 www.realcommercial.com.au
 www.recordedfuture.com
