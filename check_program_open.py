@@ -225,6 +225,20 @@ def main():
     map_hosts = [bare_host(row["domain"]) for row in rows]
     mapped_domains = {d for d in map_hosts if "*" not in d}
     wildcard_regexes = [wildcard_to_regex(d) for d in map_hosts if "*" in d]
+    _insp = os.environ.get("INSPECTIV_SCOPE_OUTPUT_PATH", "inspectiv_scope.txt")
+    if os.path.exists(_insp):
+        with open(_insp) as _f:
+            for _line in _f:
+                _line = _line.strip()
+                if not _line.startswith("IN:"):
+                    continue
+                _h = bare_host(_line[3:].strip())
+                if not _h:
+                    continue
+                if "*" in _h:
+                    wildcard_regexes.append(wildcard_to_regex(_h))
+                else:
+                    mapped_domains.add(_h)
     combined_path = os.environ.get("COMBINED_HOSTS_PATH", "combined.txt")
     if os.path.exists(combined_path):
         with open(combined_path) as f:
