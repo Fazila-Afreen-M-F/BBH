@@ -222,8 +222,9 @@ jobs:
       - name: Pre-filter dead hosts (liveness check)
         run: |
           echo "Hosts before liveness filter: $(wc -l < input.txt)"
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-Inspectiv-Tester: Fazila' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' > hdr.txt
           cat input.txt | xargs -P 30 -I @@H@@ bash -c '
-            resp=$(curl -s -D - -o /dev/null -m 2 "@@H@@" 2>/dev/null)
+            resp=$(curl -s -D - -o /dev/null -m 2 -H @hdr.txt "@@H@@" 2>/dev/null)
             code=$(echo "$resp" | head -1 | grep -oE "[0-9]{3}" | head -1)
             if [ -z "$code" ] || [ "$code" = "000" ]; then exit 0; fi
             echo "@@H@@"
