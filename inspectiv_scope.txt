@@ -193,3 +193,16 @@ IN:upside.com
 IN:getupside.com
 IN:upside-services.com
 IN:dashboard.upside.com
+
+# Scribd
+IN:scribd.com
+IN:*.scribd.com
+
+# 7Shifts
+IN:app.7shifts.com
+IN:oauth.7shifts.com
+IN:login.7shifts.com
+IN:api.7shifts.com
+IN:files.7shifts.com
+IN:gql.7shifts.com
+IN:phx-ws.7shifts.com
