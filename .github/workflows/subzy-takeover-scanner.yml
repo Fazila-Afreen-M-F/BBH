@@ -210,6 +210,14 @@ jobs:
       matrix:
         batch: ${{ fromJson(needs.prepare.outputs.batches) }}
     steps:
+      - name: Checkout main (subzy header patch)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main_repo
+          sparse-checkout: subzy_add_headers.py
+          sparse-checkout-cone-mode: false
+
       - name: Download chunk host list
         uses: actions/download-artifact@v4
         with:
@@ -239,16 +247,24 @@ jobs:
         id: cache-go-subzy
         with:
           path: ~/go/bin
-          key: go-tools-subzy-${{ runner.os }}-v1
+          key: go-tools-subzy-${{ runner.os }}-hdr-v1
 
       - name: Install subzy
         if: steps.cache-go-subzy.outputs.cache-hit != 'true'
-        run: go install -v github.com/PentestPad/subzy@latest
+        run: |
+          git clone -q https://github.com/PentestPad/subzy.git /tmp/subzy-src
+          cd /tmp/subzy-src
+          python3 "$GITHUB_WORKSPACE/main_repo/subzy_add_headers.py"
+          mkdir -p "$(go env GOPATH)/bin"
+          go build -o "$(go env GOPATH)/bin/subzy" .
 
       - name: Ensure subzy installed
         run: |
           export PATH=$PATH:$(go env GOPATH)/bin
-          command -v subzy &>/dev/null || go install -v github.com/PentestPad/subzy@latest
+          if ! command -v subzy &>/dev/null; then
+            git clone -q https://github.com/PentestPad/subzy.git /tmp/subzy-src
+            (cd /tmp/subzy-src && python3 "$GITHUB_WORKSPACE/main_repo/subzy_add_headers.py" && go build -o "$(go env GOPATH)/bin/subzy" .)
+          fi
 
       - name: Update subzy fingerprints
         run: |
