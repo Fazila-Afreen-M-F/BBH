@@ -108,3 +108,88 @@ IN:*.everand.com
 # ftrack
 IN:audit1.ftrackapp.com
 IN:audit2.ftrackapp.com
+
+# Veritone Aiware
+IN:desktop.us-gov-1.veritone.com
+
+# Zadara
+IN:ccvm-cyxtera-08.zadarastorage.com
+IN:compute-cyxtera-08.zadara.com
+OUT:manage.zadarastorage.com
+OUT:ccvm-zc-us-east-01.zadarastorage.com
+
+# Zype
+IN:admin.zype.com
+
+# Celtx
+IN:devprod.celtx.com
+IN:games.celtx.com
+OUT:devtest.celtx.com
+OUT:support.celtx.com
+OUT:gemsupport.celtx.com
+
+# Broadbean
+IN:www.adcourier.com
+IN:search.adcourier.com
+IN:api.adcourier.com
+IN:oauth.adcourier.com
+IN:panel.adcourier.com
+IN:aplitrak.com
+
+# A Place for Mom
+IN:www.senioradvisor.com
+IN:seniorszen.com
+IN:apfmtestlab.com
+IN:www.aplaceformom.com
+IN:apireviews.aplaceformom.com
+IN:www.nursinghomes.com
+IN:www.alzheimers.net
+IN:www.assistedliving.com
+IN:www.agingcare.com
+IN:www.caregivers.com
+IN:www.veteranaid.org
+IN:partnercentral.aplaceformom.com
+IN:www.tomorrows.co.uk
+IN:www.carehome.co.uk
+IN:www.daynurseries.co.uk
+IN:www.homecare.co.uk
+
+# ServiceTitan
+IN:api-integration.servicetitan.io
+IN:integration.servicetitan.com
+IN:auth-integration.servicetitan.io
+IN:developer.servicetitan.io
+IN:myhost1111.portalnext.servicetitan.com
+IN:myhost2222.portalnext.servicetitan.com
+IN:enterprise-hub-stage.servicetitan.com
+OUT:help.servicetitan.com
+
+# Slickdeals
+IN:slickdeals.net
+IN:api-android.slickdeals.net
+IN:daily.slickdeals.net
+IN:money.slickdeals.net
+IN:api-ios.slickdeals.net
+IN:api-ext.slickdeals.net
+OUT:redeem.slickdeals.net
+
+# SlideShare
+IN:slideshare.net
+IN:*.slideshare.net
+
+# Suralink
+IN:stage.suralink.com
+IN:autoban.suralink.com
+IN:auth-gateway-stage.suralink.com
+IN:auth-stage.suralink.com
+IN:automation-stage.suralink.com
+IN:securefiles-stage.suralink.com
+IN:securefilesharing-stage.suralink.com
+IN:api-stage.suralink.com
+IN:mcp-stage.suralink.ai
+
+# Upside (VDP)
+IN:upside.com
+IN:getupside.com
+IN:upside-services.com
+IN:dashboard.upside.com
