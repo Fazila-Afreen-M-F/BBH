@@ -304,12 +304,13 @@ jobs:
               -etags ssl,tls,http-missing-headers,tech,info,dns,helpers,passive,js \
               -exclude-id ssrf-via-oauth-misconfig,detect-drone-config,credentials-json,mobotix-default-credentials,zip-backup-files \
               -severity medium,high,critical \
-              -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com" \
+              -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]" \
               -H "X-Bug-Bounty: HackerOne-Oxidizer" \
               -H "X-Bugcrowd-Research: Oxidizer" \
               -H "X-Intigriti-Research: Oxidizer" \
               -H "X-YesWeHack-Research: Oxidizer" \
               -H "X-HackenProof-Research: Oxidizer" \
+              -H "X-Inspectiv-Tester: Fazila" \
               -H "X-HackerOne-DailyPay-Research: oxidizer" \
               -H "X-hackerone: oxidizer" \
               -H "HackerOne: oxidizer" \
