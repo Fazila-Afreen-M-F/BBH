@@ -64,7 +64,7 @@ btcturk-hack-recovery-program	not active (status=Completed)	0
 bucket-protocol-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
 bullbit-qa-testing	not active (status=Completed)	0
 bunicorn-1	not active (status=Completed)	0
-calyx-smart-contract	not open (state=paused)	0
+calyx-smart-contract	not active (status=Completed)	0
 camino-network-protocol	not active (status=Completed)	0
 celestia	no in-scope domains (scope unknown/empty)	0
 cetus-smart-contracts	requires ID verification: [structured API kyc_required=true]	1
@@ -193,11 +193,12 @@ nado-smart-contracts	automation ban: [scanner boilerplate ban] Avoid using web a
 nado-web	automation ban: [scanner boilerplate ban] Avoid using web application scanners	1
 navi-protocol	no in-scope domains (scope unknown/empty)	0
 navi-protocol-web	automation ban: [scanner boilerplate ban] Avoid using web application scanners	1
+near-ai	automation ban: [scanner boilerplate ban] Avoid using web application scanners	1
 near-foundation-web-low	requires ID verification: [structured API kyc_required=true]	1
 near-intents-bridges	requires ID verification: [structured API kyc_required=true]	1
 near-intents-sdk	requires ID verification: [structured API kyc_required=true]	1
 near-intents-smart-contracts	no in-scope domains (scope unknown/empty)	0
-near-protocol	requires ID verification: [structured API kyc_required=true]	1
+near-protocol	not open (state=paused)	0
 near-smart-contracts-1	requires ID verification: [structured API kyc_required=true]	1
 near-web	requires ID verification: [structured API kyc_required=true]	1
 neverdie-smart-contract	not active (status=Completed)	0
@@ -216,12 +217,12 @@ p2b-exchange	automation ban: [scanner boilerplate ban] Avoid using web applicati
 pallets	not active (status=Completed)	0
 pandora-smart-contract	not active (status=Completed)	0
 pandora-web	not active (status=Completed)	0
-parity-polkadot-release-infrastructure	no in-scope domains (scope unknown/empty)	0
+parity-polkadot-release-infrastructure	not open (state=paused)	0
 payhub-web	not active (status=Completed)	0
 pionex-app-and-api	automation ban: [scanner boilerplate ban] Avoid using web application scanners	2
 pointpay-web-and-mobile	automation ban: [scanner boilerplate ban] Avoid using web application scanners	1
 polkadot-bridge	not open (state=paused)	0
-polkadot-sdk-runtime-by-parity	requires ID verification: [structured API kyc_required=true]	1
+polkadot-sdk-runtime-by-parity	not open (state=paused)	0
 polkalokr	not active (status=Completed)	0
 polkalokr-1	not active (status=Completed)	0
 pumb-tacsk	not active (status=Completed)	0
