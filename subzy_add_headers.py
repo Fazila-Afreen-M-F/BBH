@@ -19,6 +19,10 @@ new='''\treq, rerr := http.NewRequest("GET", url, nil)
 \t\t{"X-HackerOne-DailyPay-Research", "oxidizer"},
 \t\t{"X-hackerone", "oxidizer"},
 \t\t{"HackerOne", "oxidizer"},
+\t\t{"X-HackerOne-Research", "Oxidizer"},
+\t\t{"X-HackerOne-Researcher", "Oxidizer"},
+\t\t{"X-HackerOne-Bugbounty", "HackerOne-Oxidizer"},
+\t\t{"X-VFC-VDP", "HackerOne-Oxidizer"},
 \t} {
 \t\treq.Header.Set(h[0], h[1])
 \t}

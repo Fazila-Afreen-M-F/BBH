@@ -233,7 +233,7 @@ jobs:
 
       - name: Pre-filter dead hosts
         run: |
-          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-Inspectiv-Tester: Fazila' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' > hdr.txt
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-Inspectiv-Tester: Fazila' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' > hdr.txt
           cat input_403.txt | xargs -P 30 -I @@H@@ bash -c 'code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @hdr.txt "@@H@@" 2>/dev/null || echo 000); if [ "$code" != "000" ]; then echo "@@H@@"; fi' > input_403_live.txt || true
           if [ -s input_403_live.txt ]; then mv input_403_live.txt input_403.txt; fi
 
@@ -304,6 +304,10 @@ jobs:
               -H "X-HackenProof-Research: Oxidizer" \
               -H "X-Inspectiv-Tester: Fazila" \
               -H "X-HackerOne-DailyPay-Research: oxidizer" \
+              -H "X-HackerOne-Research: Oxidizer" \
+              -H "X-HackerOne-Researcher: Oxidizer" \
+              -H "X-HackerOne-Bugbounty: HackerOne-Oxidizer" \
+              -H "X-VFC-VDP: HackerOne-Oxidizer" \
               -H "X-hackerone: oxidizer" \
               -H "HackerOne: oxidizer" \
               -H "X-HackerOne: oxidizer" \
