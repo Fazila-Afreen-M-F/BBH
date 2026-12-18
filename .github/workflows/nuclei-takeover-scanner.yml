@@ -275,15 +275,24 @@ jobs:
           export PATH=$PATH:$(go env GOPATH)/bin
           TEMPLATES_DIR="$HOME/.local/share/nuclei-templates"
           touch results.txt
-          if [ ! -s input_404.txt ]; then echo "No targets"; exit 0; fi
+          touch input_insp.txt
+          python3 main_scripts/split_insp.py input_404.txt main_scripts/inspectiv_scope.txt input_insp.txt input_oth.txt
+          mv input_oth.txt input_404.txt
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
+          sed -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+          if [ ! -s input_404.txt ] && [ ! -s input_insp.txt ]; then echo "No targets"; exit 0; fi
           set +e
           split -l 5 -d -a 4 input_404.txt hchunk_
+          split -l 5 -d -a 4 input_insp.txt ichunk_
           : > results.txt
           : > leftover_hosts.txt
           BUDGET=20700
           BUDGET_START=$(date +%s)
-          for c in hchunk_*; do
+          for c in hchunk_* ichunk_*; do
             [ -e "$c" ] || continue
+            if [ "${c#ichunk_}" != "$c" ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
+            HARGS=()
+            while IFS= read -r hl; do HARGS+=(-H "$hl"); done < "$HF"
             REMAIN=$(( BUDGET - ( $(date +%s) - BUDGET_START ) ))
             if [ "$REMAIN" -lt 5400 ]; then
               cat "$c" >> leftover_hosts.txt
@@ -294,24 +303,7 @@ jobs:
               -itags takeover \
               -etags ssl,tls,http-missing-headers,tech,info,dns,helpers,passive \
               -severity medium,high,critical \
-              -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]" \
-              -H "X-Bug-Bounty: HackerOne-Oxidizer" \
-              -H "X-Bugcrowd-Research: Oxidizer" \
-              -H "X-Intigriti-Research: Oxidizer" \
-              -H "X-YesWeHack-Research: Oxidizer" \
-              -H "X-HackenProof-Research: Oxidizer" \
-              -H "X-Inspectiv-Tester: Fazila" \
-              -H "X-HackerOne-DailyPay-Research: oxidizer" \
-              -H "X-HackerOne-Research: Oxidizer" \
-              -H "X-HackerOne-Researcher: Oxidizer" \
-              -H "X-HackerOne-Bugbounty: HackerOne-Oxidizer" \
-              -H "X-VFC-VDP: HackerOne-Oxidizer" \
-              -H "X-Bugcrowd-Ninja: Oxidizer" \
-              -H "X-Bug-Hunter: true" \
-              -H "X-Request-Purpose: Research" \
-              -H "X-hackerone: oxidizer" \
-              -H "HackerOne: oxidizer" \
-              -H "X-HackerOne: oxidizer" \
+              "${HARGS[@]}" \
               -silent -retries 0 -timeout 3 -bulk-size 5 -concurrency 5 \
               -rate-limit 5 -fhr -max-host-error 30 \
               -no-color -o "res_$c.txt" -je "fnd_$c.json" -irr
