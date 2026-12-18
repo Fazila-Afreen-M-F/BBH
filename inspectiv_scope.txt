@@ -195,8 +195,6 @@ IN:upside-services.com
 IN:dashboard.upside.com
 
 # Scribd
-IN:scribd.com
-IN:*.scribd.com
 
 # 7Shifts
 IN:app.7shifts.com
