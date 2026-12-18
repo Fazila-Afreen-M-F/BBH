@@ -1,3 +1,4 @@
+louis-vuitton-malletier-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	1
 telenor-sweden-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	18
 fdj-united-online-betting-gaming-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	32
 ezviz-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	11
@@ -9,7 +10,6 @@ grw-trading-fze-bug-bounty-program	requires ID verification (YesWeHack: KYC requ
 swapcard	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	10
 programmes-de-primes-aux-bogues-du-gouvernement-du-quebec-cgcd	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
 decathlon	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	21
-louis-vuitton-malletier-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	1
 sante-publique-france-bugbounty-public-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	8
 expressvpn-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	25
 dana-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
