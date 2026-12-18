@@ -23,6 +23,9 @@ new='''\treq, rerr := http.NewRequest("GET", url, nil)
 \t\t{"X-HackerOne-Researcher", "Oxidizer"},
 \t\t{"X-HackerOne-Bugbounty", "HackerOne-Oxidizer"},
 \t\t{"X-VFC-VDP", "HackerOne-Oxidizer"},
+\t\t{"X-Bugcrowd-Ninja", "Oxidizer"},
+\t\t{"X-Bug-Hunter", "true"},
+\t\t{"X-Request-Purpose", "Research"},
 \t} {
 \t\treq.Header.Set(h[0], h[1])
 \t}

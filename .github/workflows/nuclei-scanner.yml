@@ -222,7 +222,7 @@ jobs:
       - name: Pre-filter dead hosts (liveness check)
         run: |
           echo "Hosts before liveness filter: $(wc -l < input.txt)"
-          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-Inspectiv-Tester: Fazila' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' > hdr.txt
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-Inspectiv-Tester: Fazila' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
           cat input.txt | xargs -P 30 -I @@H@@ bash -c '
             resp=$(curl -s -D - -o /dev/null -m 2 -H @hdr.txt "@@H@@" 2>/dev/null)
             code=$(echo "$resp" | head -1 | grep -oE "[0-9]{3}" | head -1)
@@ -317,6 +317,9 @@ jobs:
               -H "X-HackerOne-Researcher: Oxidizer" \
               -H "X-HackerOne-Bugbounty: HackerOne-Oxidizer" \
               -H "X-VFC-VDP: HackerOne-Oxidizer" \
+              -H "X-Bugcrowd-Ninja: Oxidizer" \
+              -H "X-Bug-Hunter: true" \
+              -H "X-Request-Purpose: Research" \
               -H "X-hackerone: oxidizer" \
               -H "HackerOne: oxidizer" \
               -H "X-HackerOne: oxidizer" \

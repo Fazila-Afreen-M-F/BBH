@@ -306,6 +306,9 @@ jobs:
               -H "X-HackerOne-Researcher: Oxidizer" \
               -H "X-HackerOne-Bugbounty: HackerOne-Oxidizer" \
               -H "X-VFC-VDP: HackerOne-Oxidizer" \
+              -H "X-Bugcrowd-Ninja: Oxidizer" \
+              -H "X-Bug-Hunter: true" \
+              -H "X-Request-Purpose: Research" \
               -H "X-hackerone: oxidizer" \
               -H "HackerOne: oxidizer" \
               -H "X-HackerOne: oxidizer" \
