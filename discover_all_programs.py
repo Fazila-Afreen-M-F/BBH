@@ -847,6 +847,20 @@ def clean_asset_identifier(raw):
     return raw
 
 
+_VPN_RE = re.compile(r"(?:must|need to|needs to|required to|have to|will need to)\W+(?:\w+\W+){0,3}(?:connect|use|access|test|route)\W+(?:\w+\W+){0,5}vpn|vpn\W+(?:(?:access|connection)\W+)?(?:is\W+|will be\W+)?(?:required|mandatory|necessary)|requir\w*\W+(?:\w+\W+){0,3}vpn|(?:fixed|static|dedicated|whitelisted|allowlisted)\W+(?:source\W+)?ip\W+(?:address\W+)?(?:is\W+)?(?:required|needed|mandatory)", re.I)
+
+
+def check_vpn_required(text):
+    """Returns (True, snippet) if the policy requires a VPN or fixed source IP to test, else (False, None). Negated matches are skipped."""
+    t = text or ""
+    for m in _VPN_RE.finditer(t):
+        pre = t[max(0, m.start() - 25):m.start()]
+        if re.search(r"(?:\bnot|\bno|\bnever|n't)\W+(?:\w+\W+){0,2}$", pre, re.I):
+            continue
+        return True, m[0]
+    return False, None
+
+
 def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_override=None, id_verification_override=None, rate_override=None):
     """Runs policy-text conditions (safe harbor, automation, ID verification,
     rate limit) IN ORDER and stops at the first hard-fail or review - same
@@ -918,6 +932,13 @@ def evaluate_policy_conditions(text, program_name, min_rate, safe_harbor_overrid
         hard_fail = True
         reasons.append(f"automation ban: {(auto_snippet or '')[:80]}")
     if hard_fail or any_review:
+        return result()
+
+    # --- VPN / fixed source IP required ---
+    vpn_req, vpn_snip = check_vpn_required(text)
+    if vpn_req:
+        hard_fail = True
+        reasons.append(f"vpn or fixed IP required: {(vpn_snip or '')[:80]}")
         return result()
 
     # --- Rate limit ---
