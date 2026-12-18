@@ -7535,6 +7535,10 @@
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for using automated scanners/tools."
   },
+  "40b9564c864b0fbeff1f38e7e5919451203b7b7567950e768d52bc7dc551dcfd": {
+    "rate": null,
+    "reason": "No specific numeric rate limit mentioned"
+  },
   "40c1cac3c8cbc949d5e854b5d6ba5cebb751cd93d4a5c93dc2769f1b2c1899fa": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly permit automated scanning, only states automation does not affect eligibility"
@@ -10166,6 +10170,10 @@
   "590555c13293cd4af065009089105b1d2e63a3c3dafb82a655766feeef0ad9e3": {
     "is_out": false,
     "reason": "The domain 'www.otto.de' is implied to be in scope as the text references it directly."
+  },
+  "59141dd5f141654e78db5b15d6bf7e102720b2e69b22db7e7aa479f437a6aee0": {
+    "is_ban": false,
+    "reason": "No personal identity verification is required for participation or payment"
   },
   "59148cc2b29adce26f2663550ea9d36b193f6083594af3019496e8b443f51ce3": {
     "is_allowed": false,
@@ -22351,6 +22359,10 @@
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it only outlines report submission and testing guidelines."
   },
+  "c066aa43fda930eb2fa1087a000b019fa63294bf27f41200409e1eb89f13d5c5": {
+    "implied_id_required": false,
+    "reason": "The policy only mentions email accounts and test logins without requiring real-world identity verification."
+  },
   "c06750eab1cc503634d51b6dcab1171b74131b68fddc381ada235b18a5eb1796": {
     "implied_id_required": false,
     "reason": "The policy never requires researchers to provide or verify their real-world identity."
@@ -29566,6 +29578,10 @@
   "fee17e3132dd5bae688f13e12a25b32b440a943d6c1b1a02a242f4e5c8d7ba5a": {
     "is_ban": true,
     "reason": "The snippet explicitly restricts the act of using automated tests/scans against their network."
+  },
+  "fee9602843e24976550cd43748dfa94431d76502fee997629adf2dab198242f3": {
+    "is_allowed": false,
+    "reason": "No explicit permission for automated scanning is stated"
   },
   "fef31139095ec5e2d4f96ce9be9ceac3b2364bf4d612eb72784fcdd6bf23cac9": {
     "is_ban": false,
