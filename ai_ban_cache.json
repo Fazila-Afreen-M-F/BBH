@@ -1011,6 +1011,10 @@
     "is_ban": true,
     "reason": "The snippet explicitly prohibits the act of using automated scanners."
   },
+  "08d9547d9ec14c99b86b8f7eff81df3f06e5436cd0f2362ca7971707be744378": {
+    "has_safe_harbor": false,
+    "reason": "The policy does not contain any explicit safe harbor or legal protection statements"
+  },
   "08d9a83e5c381dc575c78ba9533e8d5db16456b624c1131a3f06467d78fc5aeb": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners or tools."
@@ -7951,6 +7955,10 @@
     "has_safe_harbor": false,
     "reason": "The policy does not explicitly grant legal safe harbor or promise not to pursue legal action against good-faith researchers."
   },
+  "4454ff61c7b1f50b1c893316fc1dd350bfbca7e1d39209c6734b55373fcf3855": {
+    "implied_safe": true,
+    "reason": "Welcoming guidelines without threats"
+  },
   "4456ff8201307b93b1dcf8fb95312f09657016c817d647e004e890a27fc608c1": {
     "is_out": false,
     "reason": "The domain is not explicitly excluded and may be implied as in scope."
@@ -8010,6 +8018,10 @@
   "44c8ebab2de93a0b53d6fe511437ed339888b7a38c591a2efa2d4fe53733e3b7": {
     "has_safe_harbor": false,
     "reason": "The policy does not explicitly grant legal safe harbor or mention protection from legal action for good-faith researchers."
+  },
+  "44cf8d9e426996080ca90799bc660da913964af47dc2911dabebb52ec644aeb7": {
+    "has_safe_harbor": false,
+    "reason": "No explicit safe harbor or legal protection language is present"
   },
   "44cfe509434d25c355c255fd1d23ff8717df0bea306b67152f5dbcd78acb7415": {
     "has_safe_harbor": false,
@@ -12830,6 +12842,10 @@
   "6eb8a156bd9e3282cc45752a82e97a9049cc6d639d70a43e373d8c220164a30c": {
     "implied_id_required": false,
     "reason": "The text does not mention any identity verification or registration requirements"
+  },
+  "6ebf6fdd8c6ad0ae25cb7133a2f20431096b89724b5c359988bb19131071637a": {
+    "has_safe_harbor": false,
+    "reason": "The policy does not contain any explicit safe harbor or legal protection language."
   },
   "6ec3889ef08a3475e3bde65a7f85aa948eac258de9f42a8f7e62be62ef56f459": {
     "has_safe_harbor": false,
@@ -22446,6 +22462,10 @@
   "c0ffc152b6ed90e722090a506337ca2669bfa782f6f0ed1cb18beb63645adf2a": {
     "is_ban": true,
     "reason": "Explicitly tells testers not to use automated scanning tools"
+  },
+  "c10a60bca5767f2ad86f630f96985d918c6ead67600a0e9727f31e951e031537": {
+    "implied_safe": true,
+    "reason": "Welcoming language with rules but no threats or legal action against good\u2011faith testing"
   },
   "c10f059ca90740f93b7b8a065be26e6ce2974ed3e42a75d3abfebfe9ccbbec05": {
     "has_safe_harbor": false,
