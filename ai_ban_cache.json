@@ -3647,6 +3647,10 @@
     "is_ban": false,
     "reason": "The snippet does not explicitly ban the act of using automated scanners/tools; it lists prohibited actions like brute force or DoS attacks, but not general scanning."
   },
+  "1f8f8d5fde00d4825cf8cd40a09b0eac8d5ae8f36980685cfafea683e52c627e": {
+    "has_safe_harbor": false,
+    "reason": "The policy does not contain any explicit safe harbor or legal protection statements"
+  },
   "1fa580d51abab60468350fb0aec53c5fd61fa82e9ed5a5ad39b93506adaa9602": {
     "is_ban": false,
     "reason": "The snippet does not restrict the act of using automated scanners/tools; it only mentions report quality guidelines."
@@ -17343,6 +17347,10 @@
     "has_safe_harbor": false,
     "reason": "No explicit legal safe harbor promise is provided"
   },
+  "94043b4cb5fd3e96bba2b7ca3fe27aa159cfbe7acaa756efcd45b719f7fe876f": {
+    "has_safe_harbor": false,
+    "reason": "The text lacks any explicit safe harbor or legal protection language"
+  },
   "94129b645c15ae63407b4e5a13d738a05843e7ed924c5ce210fe480bc488a8c1": {
     "is_ban": false,
     "reason": "Only report submission is restricted, not the act of using automated scanners"
@@ -24686,6 +24694,10 @@
   "d373e0628a4b990ecce81cc155863409a50f061eef560fa521dd3a013fbe0ef8": {
     "implied_id_required": false,
     "reason": "The text only mentions a platform username header and no real-world identity verification."
+  },
+  "d375aea442c98f360d7d3e5b9c2574f9dcc676b716ba419b133433b1d02ba83e": {
+    "implied_safe": true,
+    "reason": "Welcoming language with rules, no threats of legal action"
   },
   "d378eced1ead8efd4aec1cbfb30f21dc06791b5954c6cd6fc95ad329d2c4180b": {
     "is_ban": false,
