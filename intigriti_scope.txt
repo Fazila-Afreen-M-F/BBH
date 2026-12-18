@@ -608,6 +608,7 @@ OUT:internalshop.rivian.com
 OUT:kvadrat.no
 OUT:limonsoda.cl
 OUT:media.rivian.com
+OUT:offlease.rivian.com
 OUT:stories.rivian.com
 OUT:viavika.no
 OUT:view.e.rivian.com
