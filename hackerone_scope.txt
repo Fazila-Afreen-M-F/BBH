@@ -999,8 +999,6 @@ IN:*.usvisascheduling.com
 IN:*.vantagetowers.com
 IN:*.vcahospitals.com
 IN:*.vcol.co.uk
-IN:*.vectra-svc.ai
-IN:*.vectra.ai
 IN:*.vedaadvantage.com
 IN:*.vedaadvantage.com.au
 IN:*.vedaadvantage.com.nz
@@ -1999,6 +1997,7 @@ IN:api-mtls-itg-vip.it.hpe.com
 IN:api-mtls-itg.it.hpe.com
 IN:api-nonp.cbrehost.com
 IN:api-northeu.cbrehost.com
+IN:api-odt.deere.com
 IN:api-openbanking.starlingbank.com
 IN:api-pay-qual.deere.com
 IN:api-perf.cbrehost.com
@@ -2202,7 +2201,6 @@ IN:api.test.locator.research.cbre.com
 IN:api.thnks.com
 IN:api.tokenfactory.nebius.com
 IN:api.tops.cbre.com.au
-IN:api.vectranetworks.com
 IN:api.zillin.io
 IN:api.zone.cbre.es
 IN:apiapac-test.cbre.com
@@ -12625,7 +12623,6 @@ IN:metaclarivate.net
 IN:metadata-devl.deere.com
 IN:metadata.ch.abb.com
 IN:metadata.deere.com
-IN:metadata.vectranetworks.com
 IN:metatext.com
 IN:metatext.net
 IN:metatext.org
@@ -15671,7 +15668,6 @@ IN:rotdev.greensoluce.com
 IN:royalcanin.petpaw.com
 IN:roybank.cbre.eu
 IN:roybank.uat.cbre.eu
-IN:rp.vectranetworks.com
 IN:rpauthsrv-dev.cbre.com
 IN:rpauthsrv-nonprod.cbre.com
 IN:rpimagesdev.cbre.com
@@ -18275,7 +18271,6 @@ IN:unymedia.net
 IN:unyplatform.com
 IN:unyversity.com
 IN:update.gallileo-frankfurt.com
-IN:update2.vectranetworks.com
 IN:uperio.ca
 IN:upload.gallileo-frankfurt.com
 IN:uplyfta.ca
@@ -18508,7 +18503,6 @@ IN:vector.sentera.com
 IN:vectordev.sentera.com
 IN:vectorstaging.sentera.com
 IN:vectorstaging2.sentera.com
-IN:vectra.ai
 IN:veda.co.nz
 IN:veda.com.au
 IN:vedaadvantage.asia
@@ -18688,7 +18682,6 @@ IN:vpn.staging.bearflagrobotics.com
 IN:vpn.starfirenetwork.com
 IN:vpn.surepointag.com
 IN:vpn.thorntontomasetti.com
-IN:vpn.vectranetworks.com
 IN:vpn.voegele.info
 IN:vpn.wirtgen-augsburg.de
 IN:vpn.wirtgen-aust.com.au
@@ -21740,7 +21733,6 @@ OUT:ots.technology.tenna.com
 OUT:paloalto.oportun.com
 OUT:partners.on-running.com
 OUT:partners.on.com
-OUT:partners.vectra.ai
 OUT:partners.wavelo.com
 OUT:partners2.rei.com
 OUT:pathway.callsign.com

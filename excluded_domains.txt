@@ -4,7 +4,6 @@
 *-noneu.truecaller.com
 *-vpn.8x8.com
 *.-np.*.lfscnp.com
-*.1688.com
 *.1debit.com
 *.3lateral.com
 *.5nine.com
@@ -47,15 +46,10 @@
 *.akhwien.at
 *.aleenote.cn
 *.aleenote.com
-*.alibaba-inc.com
-*.alibaba.com
 *.alibabacloud.com
-*.aliexpress.com
 *.aliexpress.ru
-*.alimama.com
 *.alipayplus.com
 *.aliyun-inc.com
-*.aliyun.com
 *.allegro.cz
 *.allegro.cz.allegrosandbox.pl
 *.allegro.pl
@@ -285,7 +279,6 @@
 *.eops.nl
 *.epam.com
 *.epicgames.com
-*.epicgames.dev
 *.estccdn.com
 *.etoro.com
 *.etsy.com
@@ -295,7 +288,6 @@
 *.exodus.com
 *.exodus.io
 *.expressmedical.be
-*.fallguys.com
 *.fanbox.cc
 *.fanduel.com
 *.fareharbor.com
@@ -460,7 +452,6 @@
 *.lukwerks.com
 *.lululemon.com
 *.luxuryretreats.com
-*.m-pesa.com
 *.magwien.gv.at
 *.malwarebytes.com
 *.marcus.co.uk
@@ -758,7 +749,6 @@
 *.superpal.com/*
 *.superpal.io/*
 *.swiftype.com
-*.taobao.com
 *.tdl.sh
 *.teams.cloudflare.com
 *.techbook.de
@@ -784,7 +774,6 @@
 *.tinder.com
 *.tinderops.net
 *.tinderwebstaging.com
-*.tmall.com
 *.tomorrowland.com
 *.tools.thefork.tech
 *.toolsforhumanity.com
@@ -807,7 +796,6 @@
 *.tv.telenor.se
 *.tvg.com
 *.twimg.com
-*.twinmotion.com
 *.twitter.biz
 *.twitter.com
 *.tyo-masters.co.jp
@@ -842,6 +830,8 @@
 *.varonis.io
 *.varonis.net
 *.vayama.com
+*.vectra-svc.ai
+*.vectra.ai
 *.vercel.com
 *.vercel.live
 *.viator.com
@@ -965,7 +955,6 @@ ab-api-gw-cf.global.aws.indriverapp.com
 ab-api-gw-scf.global.aws.indriverapp.com
 ab-platform-api.eu-east-1.indriverapp.com
 ab2b0c50cdc7b445391f99d4957850c5-cd4ccfdb37dfafad.elb.us-east-1.amazonaws.com
-abercrombie.com
 ablink.info.remitly.com
 about.gitlab.com
 academy-outbound-ads.tiktok.com
@@ -1069,7 +1058,6 @@ analytics.prosus.com
 analytics.welcomesoftware.com
 anchor.digitalocean.com
 anext.com.sg
-anfcorp.com
 antbank.hk
 anthropic.atlassian.com
 any product available on https://www.solarwinds.com/products
@@ -1210,7 +1198,6 @@ api.remitly.io
 api.requirementyogi.com
 api.riskrecon.com
 api.riskrecon.eu
-api.robinhood.com
 api.ryadom.kz
 api.savers.co.uk
 api.sendgrid.com
@@ -1245,6 +1232,7 @@ api.unity.com
 api.us1.fga.dev
 api.usaa.com
 api.vault.chiatest.net
+api.vectranetworks.com
 api.vistarmedia.com
 api.vistarmedia.eu
 api.watsons.co.id
@@ -1360,10 +1348,6 @@ apps.ort-one-pingone.com
 apps.portofantwerp.com
 apps.portofantwerpbruges.com
 appt.healthclinics.superdrug.com
-aqtooling.com
-aquiris.com.br
-aquiris.studio
-aquiristech.com
 arc.net
 arcanitegames.ca
 arcraiders.com
@@ -1644,7 +1628,6 @@ cashier-src.etoro.com
 cashier-w.unikrn.com
 cashier.deriv.com
 cashier.etoro.com
-cashier.robinhood.com
 cashier.unikrn.com
 casino.bwin.com
 casino.partycasino.com
@@ -1795,7 +1778,6 @@ converse.8x8.com
 core-api.deriv.com
 core-prod.uidapi.com
 corp.badoo.com
-corporate.abercrombie.com
 cosmo.fdeb.live.use1a.on.epicgames.com
 courier-cf.*.aws.indriverapp.com
 courier-gw-cf.cis.euce1.aws.indriverapp.com
@@ -2122,7 +2104,6 @@ fsf-gw-cf.euce1.indriverapp.com
 fsf-scf.euce1.indriverapp.com
 furycloud.io
 furydocs.io
-fusion.tradepmr.com
 future.portofantwerp.com
 future.portofantwerpbruges.com
 fuze.me
@@ -2231,7 +2212,6 @@ helpseller.tw.coupangcorp.com
 hg.mozilla.org
 hipaa.staging.gearset.com
 hmxservices.com
-hollisterco.com
 home.deriv.com
 home.privy.io
 homeloans.wellsfargo.com
@@ -2260,7 +2240,6 @@ http://backend-api.devicecloud.production.forescoutcloud.net/api/v1/settings
 http://bumba.global
 http://cloud.konghq.com
 http://coinbase.com
-http://collaboration.rei.com
 http://datapod-1-druid-ingest.production.forescoutcloud.net/v1/upload
 http://datapod-1-druid-query.production.forescoutcloud.net/v1/polling
 http://datapod-1-druid-query.production.forescoutcloud.net/v1/query/agg
@@ -2325,7 +2304,6 @@ https://*.immedia-semi.com/*
 https://*.indriver.io
 https://*.khealth.com
 https://*.metamask.io
-https://*.saytechnologies.com
 https://*.ui.com/distributors/
 https://*.ui.com/training/partners/
 https://*test*.bykea.net
@@ -2536,7 +2514,6 @@ idc-cf.cis.euce1.aws.indriverapp.com
 idc-gw-cf.cis.euce1.aws.indriverapp.com
 idcash-uat.unico.io
 ideas.digitalocean.com
-identi.robinhood.com
 identity.bugcrowd.com
 identity.clearme.com
 identity.monash.edu
@@ -2583,7 +2560,6 @@ info.truelayer.com
 ingest.clairvoyance.indrive.tech
 innersloth.kidswebservices.com
 innovation.superdrug.com
-insight2.tradepmr.com
 institutional.coinbase.com
 insuritly.com
 intensedebate.com
@@ -2738,7 +2714,6 @@ login.medscape.com
 login.neogov.com
 login.oyens.com
 login.playcanvas.com
-login.rei.com
 login.remitly.com
 login.starbucks.co.jp
 login.truelayer[-sandbox].com
@@ -2902,6 +2877,7 @@ merchandise.opera-api.com
 merino.services.mozilla.com
 messenger.eu-east-1.indriverapp.com
 meta-api.reddit.com
+metadata.vectranetworks.com
 metahuman.unrealengine.com
 metamask.io
 metasearch-api.booking.com
@@ -2919,7 +2895,6 @@ mgs.marriott.com
 mguest.usaa.com
 microsoftedge.microsoft.com
 mids.monash.edu
-minerva.robinhood.com
 mintmobile.com
 mipartnerprivileges.marriott.com
 mirrors.digitalocean.com
@@ -3055,7 +3030,6 @@ novel.pixiv.net
 now.shop-apotheke.com
 npmjs.com
 npmjs.org
-nummus.robinhood.com
 nvio.ar
 nvio.mx
 nvoice.usaa.com
@@ -3366,7 +3340,6 @@ register-accpt.portofantwerpbruges.com
 register.portofantwerp.com
 register.portofantwerpbruges.com
 registry.gitlab.com
-rei.com
 relay.firefox.com
 relay.playcanvas.com
 relocate-with-us.capital.com
@@ -3430,6 +3403,7 @@ row.pro
 rp-cf.*.aws.indriverapp.com
 rp-gw-cf.*.aws.indriverapp.com
 rp-gw-scf.sa.apse1.aws.indriverapp.com
+rp.vectranetworks.com
 rpc.blockdaemon.testnet.arc.network
 rpc.drpc.testnet.arc.network
 rpc.quicknode.testnet.arc.network
@@ -3835,6 +3809,7 @@ unity.com
 unity3d.com
 university.marriott.com
 unreal-agents.8x8pilot.com
+update2.vectranetworks.com
 updates.forescout.com
 upld.krisp.ai
 urbandictionary.github.io
@@ -3865,6 +3840,7 @@ vault.omise.co
 vault2.faraday.ai
 vcc-*.8x8.com
 vcc-ce.8x8.com
+vectra.ai
 vendor.riskrecon.com
 vendor.riskrecon.eu
 vendorss.usaa.com
@@ -3892,6 +3868,7 @@ voi.com
 volans.tech
 vpe-us.underarmour.com
 vpn.mozilla.org
+vpn.vectranetworks.com
 vroid.com
 vtxapp9d.underarmour.com
 vtxapp9p.underarmour.com
@@ -4019,7 +3996,6 @@ www.atlassian.com
 www.binance.com
 www.binance.us
 www.bitmoji.com
-www.bitstamp.net
 www.bitstrips.com
 www.blablacar.be
 www.blablacar.co.uk
@@ -4365,7 +4341,6 @@ www.thuisbezorgd.nl
 www.tickets.mgm.mo
 www.tomorrowland.com
 www.toursgds.com
-www.tradepmr.com
 www.travel-brilliantly.marriott.com
 www.travelocity.ca
 www.travelocity.com

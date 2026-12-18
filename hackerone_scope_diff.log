@@ -26381,3 +26381,15 @@
 + OUT:www.vendasta.com
 + OUT:www.yesware.com
 + OUT:zyngapoker.fr
+
+=== 2026-12-18T15:22:22.839236 ===
++ IN:api-odt.deere.com
+- IN:*.vectra-svc.ai
+- IN:*.vectra.ai
+- IN:api.vectranetworks.com
+- IN:metadata.vectranetworks.com
+- IN:rp.vectranetworks.com
+- IN:update2.vectranetworks.com
+- IN:vectra.ai
+- IN:vpn.vectranetworks.com
+- OUT:partners.vectra.ai

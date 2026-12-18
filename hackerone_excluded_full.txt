@@ -76,7 +76,7 @@ homebargains	not open (submission_state=paused)	2
 quora	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 codeigniter	not open (submission_state=paused)	1
 bestbuy	no in-scope domains (scope unknown/empty)	0
-goldmansachs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	22
+goldmansachs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	21
 fetlife	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 bime	not open (submission_state=paused)	0
 gm	no in-scope domains (scope unknown/empty)	0
@@ -190,7 +190,7 @@ central-security-project	no in-scope domains (scope unknown/empty)	0
 instacart	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 remitano	not open (submission_state=paused)	3
 curl	no in-scope domains (scope unknown/empty)	0
-reddit	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	23
+reddit	not open (submission_state=paused)	23
 ford	automation ban: [AI-confirmed ban, no regex match]	6
 capital-one	automation ban: [explicit automated scanning ban] No automated scanning	9
 filezilla	not open (submission_state=paused)	0
@@ -214,7 +214,7 @@ mailtime_technology_inc	not open (submission_state=paused)	0
 worklytics	rate limit below 5/s (found: 1.0)	1
 amitree_inc	not open (submission_state=paused)	1
 lark_technologies	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	13
-solidus	no in-scope domains (scope unknown/empty)	0
+solidus	not open (submission_state=paused)	0
 aodocs	not open (submission_state=paused)	1
 keybank	automation ban: [AI-confirmed ban, no regex match]	11
 people_interactive	not open (submission_state=paused)	0
@@ -314,7 +314,7 @@ ibb	not open (submission_state=paused)	1
 caterpillar	no in-scope domains (scope unknown/empty)	0
 blend-labs	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 moonpay	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	18
-godaddy-vdp	no in-scope domains (scope unknown/empty)	0
+godaddy-vdp	not open (submission_state=paused)	0
 inspectorio	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
 arc-bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 disney	automation ban: [explicit automated scanning ban] Do not use automated scanners	13
@@ -374,6 +374,7 @@ trip_com	requires ID verification (HackerOne: ID verification required to submit
 anthropic	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 transunion	automation ban: [explicit automated scanning ban] Do not use automated scanners	151
 bybit_fintech	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	12
+vectra_ai_vdp	not open (submission_state=paused)	8
 3cx	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 audible	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 privy-bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
