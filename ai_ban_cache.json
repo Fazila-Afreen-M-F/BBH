@@ -19231,6 +19231,10 @@
     "is_ban": false,
     "reason": "No personal identity verification is required"
   },
+  "a3ac6af748f63ff4355257f7462e62677c0ad925ecd8b83abd61c1508e3b107a": {
+    "implied_id_required": false,
+    "reason": "The policy only requires a HackerOne email and username, without any real-world identity verification."
+  },
   "a3b4bf9477b8c3fb5f4b9728a14c723034202643dd6eaa9d99dc7d9b8a860378": {
     "is_ban": false,
     "reason": "The snippet does not explicitly restrict the act of using automated scanners/tools against their systems."
@@ -24119,6 +24123,10 @@
     "is_ban": false,
     "reason": "The policy does not require researchers to submit personal identity documents or undergo identity verification."
   },
+  "ce9f4f4a365ced7165fbd5e6aa6954680d46fa5bf712ecec4490363304171166": {
+    "is_ban": false,
+    "reason": "The policy does not require personal identity documents or verification."
+  },
   "cea4d29041058051f36c16a3242536d1182002c11612f439f61abcd1f58278a5": {
     "is_ban": false,
     "reason": "The policy does not require personal identity documents or verification for participation or payment."
@@ -26006,6 +26014,10 @@
   "deb3de521f45cbd0ca908389eb701dc0eaff2cd7c80c3482ce552822be7dc4dd": {
     "is_ban": false,
     "reason": "The policy contains no explicit prohibition on using automated scanners, only mentions report quality and out\u2011of\u2011scope findings"
+  },
+  "deb64ccd4e307e0cbbbff3987cb79f3db82208002d7ff3c648966fb3c0e86372": {
+    "is_ban": false,
+    "reason": "No personal identity verification is required for participation or payment."
   },
   "deba22471a6347df01a025bb5ecc4c3fc31cf28c1178d3c9f1a5008558198460": {
     "has_safe_harbor": true,
