@@ -215,7 +215,10 @@ jobs:
         with:
           ref: main
           path: main_repo
-          sparse-checkout: subzy_add_headers.py
+          sparse-checkout: |
+            subzy_add_headers.py
+            split_insp.py
+            inspectiv_scope.txt
           sparse-checkout-cone-mode: false
 
       - name: Download chunk host list
@@ -247,7 +250,7 @@ jobs:
         id: cache-go-subzy
         with:
           path: ~/go/bin
-          key: go-tools-subzy-${{ runner.os }}-hdr-v1
+          key: go-tools-subzy-${{ runner.os }}-hdr-v2
 
       - name: Install subzy
         if: steps.cache-go-subzy.outputs.cache-hit != 'true'
@@ -277,13 +280,18 @@ jobs:
           touch subzy_results.txt
           if [ -s input_subzy.txt ]; then
             set +e
-            split -l 5 -d -a 4 input_subzy.txt hchunk_
+            python3 "$GITHUB_WORKSPACE/main_repo/split_insp.py" input_subzy.txt "$GITHUB_WORKSPACE/main_repo/inspectiv_scope.txt" input_subzy_insp.txt input_subzy_oth.txt
+            printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
+            sed -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+            split -l 5 -d -a 4 input_subzy_oth.txt hchunk_
+            split -l 5 -d -a 4 input_subzy_insp.txt ichunk_
             : > subzy_raw.txt
             : > leftover_hosts.txt
             BUDGET=20700
             BUDGET_START=$(date +%s)
-            for c in hchunk_*; do
+            for c in hchunk_* ichunk_*; do
               [ -e "$c" ] || continue
+              if [ "${c#ichunk_}" != "$c" ]; then export SUBZY_HEADERS_FILE="$PWD/hdr_insp.txt"; else export SUBZY_HEADERS_FILE="$PWD/hdr.txt"; fi
               REMAIN=$(( BUDGET - ( $(date +%s) - BUDGET_START ) ))
               if [ "$REMAIN" -lt 5400 ]; then
                 cat "$c" >> leftover_hosts.txt
