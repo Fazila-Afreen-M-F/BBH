@@ -15,6 +15,29 @@ and re-scoped at the subdomain level in recon.
 import os, csv, json, re, sys
 import urllib.request, urllib.error
 
+import urllib.parse
+_OXI_HOSTS = ("hackerone.com", "intigriti.com", "yeswehack.com", "bugcrowd.com", "hackenproof.com")
+_OXI_HDRS = {
+    "X-Bug-Bounty": "HackerOne-Oxidizer", "X-Bugcrowd-Research": "Oxidizer",
+    "X-Intigriti-Research": "Oxidizer", "X-YesWeHack-Research": "Oxidizer",
+    "X-HackenProof-Research": "Oxidizer", "X-HackerOne-DailyPay-Research": "oxidizer",
+    "X-hackerone": "oxidizer", "HackerOne": "oxidizer",
+    "X-HackerOne-Research": "Oxidizer", "X-HackerOne-Researcher": "Oxidizer",
+    "X-HackerOne-Bugbounty": "HackerOne-Oxidizer", "X-VFC-VDP": "HackerOne-Oxidizer",
+    "X-Bugcrowd-Ninja": "Oxidizer", "X-Bug-Hunter": "true", "X-Request-Purpose": "Research",
+}
+
+
+def _oxi_request(url, headers=None):
+    h = dict(headers or {})
+    host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+    if any(host == d or host.endswith("." + d) for d in _OXI_HOSTS):
+        for k, v in _OXI_HDRS.items():
+            h.setdefault(k, v)
+    return urllib.request.Request(url, headers=h)
+
+
+
 HOME = os.path.expanduser("~")
 MAPPING_PATH = os.environ.get("MAPPING_CSV_PATH") or os.path.join(HOME, "bug-bounty-hunter", "domain_program_map.csv")
 EXCLUDE_OUTPUT_PATH = os.environ.get("EXCLUDED_OUTPUT_PATH") or os.path.join(HOME, "bug-bounty-hunter", "excluded_domains.txt")
@@ -37,7 +60,7 @@ def fetch_hackerone_programs(token):
             programs = []
             url = "https://api.hackerone.com/v1/hackers/programs?page[size]=100"
             while url:
-                req = urllib.request.Request(url, headers={"Authorization": f"Basic {auth}", "Accept": "application/json"})
+                req = _oxi_request(url, headers={"Authorization": f"Basic {auth}", "Accept": "application/json"})
                 with urllib.request.urlopen(req, timeout=30) as resp:
                     data = json.loads(resp.read().decode())
                 for p in data.get("data", []):
@@ -59,7 +82,7 @@ def fetch_intigriti_programs(token):
     for attempt in range(3):
         try:
             url = "https://api.intigriti.com/external/researcher/v1/programs?limit=500"
-            req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+            req = _oxi_request(url, headers={"Authorization": f"Bearer {token}"})
             with urllib.request.urlopen(req, timeout=30) as resp:
                 data = json.loads(resp.read().decode())
             programs = []
@@ -108,7 +131,7 @@ def find_match(programs, keyword, platform=None):
 
 def check_yeswehack(slug):
     url = f"https://api.yeswehack.com/programs/{slug}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    req = _oxi_request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode())
@@ -131,7 +154,7 @@ def check_bugcrowd(slug):
     total_pages = None
     while total_pages is None or page <= total_pages:
         url = f"https://bugcrowd.com/engagements?page={page}"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+        req = _oxi_request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode())
@@ -161,7 +184,7 @@ def check_hackenproof(slug):
     if not auth_cookie:
         return ("error", "no HACKENPROOF_AUTH set")
     url = f"https://dashboard.hackenproof.com/api/internal/user/opportunities/{slug}"
-    req = urllib.request.Request(url, headers={
+    req = _oxi_request(url, headers={
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",
         "Referer": "https://dashboard.hackenproof.com/user/programs?tab=bounties",

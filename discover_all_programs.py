@@ -23,6 +23,29 @@ import urllib.error
 import urllib.request
 import tldextract
 
+import urllib.parse
+_OXI_HOSTS = ("hackerone.com", "intigriti.com", "yeswehack.com", "bugcrowd.com", "hackenproof.com")
+_OXI_HDRS = {
+    "X-Bug-Bounty": "HackerOne-Oxidizer", "X-Bugcrowd-Research": "Oxidizer",
+    "X-Intigriti-Research": "Oxidizer", "X-YesWeHack-Research": "Oxidizer",
+    "X-HackenProof-Research": "Oxidizer", "X-HackerOne-DailyPay-Research": "oxidizer",
+    "X-hackerone": "oxidizer", "HackerOne": "oxidizer",
+    "X-HackerOne-Research": "Oxidizer", "X-HackerOne-Researcher": "Oxidizer",
+    "X-HackerOne-Bugbounty": "HackerOne-Oxidizer", "X-VFC-VDP": "HackerOne-Oxidizer",
+    "X-Bugcrowd-Ninja": "Oxidizer", "X-Bug-Hunter": "true", "X-Request-Purpose": "Research",
+}
+
+
+def _oxi_request(url, headers=None):
+    h = dict(headers or {})
+    host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+    if any(host == d or host.endswith("." + d) for d in _OXI_HOSTS):
+        for k, v in _OXI_HDRS.items():
+            h.setdefault(k, v)
+    return urllib.request.Request(url, headers=h)
+
+
+
 HOME = os.path.expanduser("~")
 OUTPUT_DIR = os.environ.get("OUTPUT_DIR") or os.path.join(HOME, "bug-bounty-hunter")
 MAPPING_PATH = os.environ.get("MAPPING_CSV_PATH") or os.path.join(HOME, "bug-bounty-hunter", "domain_program_map.csv")
@@ -104,7 +127,7 @@ def log(msg):
 
 
 def fetch_json(url, headers=None, timeout=40, max_retries=5):
-    req = urllib.request.Request(url, headers=headers or {})
+    req = _oxi_request(url, headers=headers or {})
     for attempt in range(max_retries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -132,7 +155,7 @@ def fetch_json(url, headers=None, timeout=40, max_retries=5):
 
 
 def fetch_text(url, headers=None, timeout=40, max_retries=5):
-    req = urllib.request.Request(url, headers=headers or {})
+    req = _oxi_request(url, headers=headers or {})
     for attempt in range(max_retries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
