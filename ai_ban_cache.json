@@ -1549,7 +1549,7 @@
   },
   "0ce36e31dd4eb33f7070ac3664569be900107d841eb355afd1f3695d64ca38c6": {
     "implied_safe": false,
-    "reason": "The policy explicitly prohibits testing and exploits, threatening legal action for unauthorized testing"
+    "reason": "The policy explicitly prohibits testing and exploits, threatening legal action for unauthorized testing."
   },
   "0ce41af8dedcda7c56df2b3044af7d83bd3bd16c4b79eab10e6646f30be98ed4": {
     "is_allowed": false,
