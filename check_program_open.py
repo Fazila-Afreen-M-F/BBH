@@ -29,7 +29,11 @@ _OXI_HDRS = {
 }
 
 
+_OXI_LAST = 0.0
+
+
 def _oxi_request(url, headers=None):
+    global _OXI_LAST
     h = dict(headers or {})
     host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
     if any(host == d or host.endswith("." + d) for d in _OXI_HOSTS):
@@ -38,6 +42,11 @@ def _oxi_request(url, headers=None):
         for k in [x for x in h if x.lower() == "user-agent"]:
             del h[k]
         h["User-Agent"] = _OXI_UA
+        import time as _t
+        _w = 1.0 - (_t.time() - _OXI_LAST)
+        if _w > 0:
+            _t.sleep(_w)
+        _OXI_LAST = _t.time()
     return urllib.request.Request(url, headers=h)
 
 
