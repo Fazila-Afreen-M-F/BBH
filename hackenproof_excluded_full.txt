@@ -193,7 +193,7 @@ nado-smart-contracts	automation ban: [scanner boilerplate ban] Avoid using web a
 nado-web	automation ban: [scanner boilerplate ban] Avoid using web application scanners	1
 navi-protocol	no in-scope domains (scope unknown/empty)	0
 navi-protocol-web	automation ban: [scanner boilerplate ban] Avoid using web application scanners	1
-near-ai	automation ban: [scanner boilerplate ban] Avoid using web application scanners	1
+near-ai	not open (state=paused)	0
 near-foundation-web-low	requires ID verification: [structured API kyc_required=true]	1
 near-intents-bridges	requires ID verification: [structured API kyc_required=true]	1
 near-intents-sdk	requires ID verification: [structured API kyc_required=true]	1
