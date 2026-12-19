@@ -16,6 +16,7 @@ import os, csv, json, re, sys
 import urllib.request, urllib.error
 
 import urllib.parse
+_OXI_UA = "Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com"
 _OXI_HOSTS = ("hackerone.com", "intigriti.com", "yeswehack.com", "bugcrowd.com", "hackenproof.com")
 _OXI_HDRS = {
     "X-Bug-Bounty": "HackerOne-Oxidizer", "X-Bugcrowd-Research": "Oxidizer",
@@ -34,6 +35,9 @@ def _oxi_request(url, headers=None):
     if any(host == d or host.endswith("." + d) for d in _OXI_HOSTS):
         for k, v in _OXI_HDRS.items():
             h.setdefault(k, v)
+        for k in [x for x in h if x.lower() == "user-agent"]:
+            del h[k]
+        h["User-Agent"] = _OXI_UA
     return urllib.request.Request(url, headers=h)
 
 
