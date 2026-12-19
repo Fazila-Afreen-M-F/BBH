@@ -235,9 +235,17 @@ jobs:
       - name: Pre-filter dead hosts (liveness check)
         run: |
           echo "Hosts before liveness filter: $(wc -l < input.txt)"
-          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-Inspectiv-Tester: Fazila' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
-          cat input.txt | xargs -P 30 -I @@H@@ bash -c 'code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @hdr.txt "@@H@@" 2>/dev/null || echo 000); if [ "$code" != "000" ]; then echo "@@H@@"; fi' > input_live.txt || true
-          if [ -s input_live.txt ]; then mv input_live.txt input.txt; fi
+          touch input_insp.txt
+          python3 split_insp.py input.txt inspectiv_scope.txt input_insp.txt input_oth.txt
+          mv input_oth.txt input.txt
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
+          sed -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+          for g in input.txt input_insp.txt; do
+            [ -s "$g" ] || continue
+            if [ "$g" = input_insp.txt ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
+            cat "$g" | HF="$HF" xargs -P 30 -I @@H@@ bash -c 'code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "@@H@@" 2>/dev/null || echo 000); if [ "$code" != "000" ]; then echo "@@H@@"; fi' > live_tmp.txt || true
+            if [ -s live_tmp.txt ]; then mv live_tmp.txt "$g"; fi
+          done
           echo "Hosts after liveness filter: $(wc -l < input.txt)"
 
       - name: Get week number
@@ -267,7 +275,7 @@ jobs:
           export PATH=$PATH:$(go env GOPATH)/bin
           touch results.txt
 
-          if [ ! -s input.txt ]; then
+          if [ ! -s input.txt ] && [ ! -s input_insp.txt ]; then
             echo "No targets for this batch"
             exit 0
           fi
@@ -277,18 +285,22 @@ jobs:
             exit 0
           fi
 
-          echo "[TIMING] Batch hosts: $(wc -l < input.txt)"
+          echo "[TIMING] Batch hosts: $(wc -l < input.txt) other, $(wc -l < input_insp.txt) inspectiv"
           echo "[TIMING] Scan start: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           SCAN_START=$(date +%s)
           set +e
 
           split -l 5 -d -a 4 input.txt hchunk_
+          split -l 5 -d -a 4 input_insp.txt ichunk_
           : > results.txt
           : > leftover_hosts.txt
           BUDGET=20700
           BUDGET_START=$(date +%s)
-          for c in hchunk_*; do
+          for c in hchunk_* ichunk_*; do
             [ -e "$c" ] || continue
+            if [ "${c#ichunk_}" != "$c" ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
+            HARGS=()
+            while IFS= read -r hl; do HARGS+=(-H "$hl"); done < "$HF"
             REMAIN=$(( BUDGET - ( $(date +%s) - BUDGET_START ) ))
             if [ "$REMAIN" -lt 5400 ]; then
               cat "$c" >> leftover_hosts.txt
@@ -297,24 +309,7 @@ jobs:
             timeout $REMAIN nuclei -l "$c" \
               -t custom-templates \
               -severity medium,high,critical \
-              -H "User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com [InspectivTester]" \
-              -H "X-Bug-Bounty: HackerOne-Oxidizer" \
-              -H "X-Bugcrowd-Research: Oxidizer" \
-              -H "X-Intigriti-Research: Oxidizer" \
-              -H "X-YesWeHack-Research: Oxidizer" \
-              -H "X-HackenProof-Research: Oxidizer" \
-              -H "X-Inspectiv-Tester: Fazila" \
-              -H "X-HackerOne-DailyPay-Research: oxidizer" \
-              -H "X-HackerOne-Research: Oxidizer" \
-              -H "X-HackerOne-Researcher: Oxidizer" \
-              -H "X-HackerOne-Bugbounty: HackerOne-Oxidizer" \
-              -H "X-VFC-VDP: HackerOne-Oxidizer" \
-              -H "X-Bugcrowd-Ninja: Oxidizer" \
-              -H "X-Bug-Hunter: true" \
-              -H "X-Request-Purpose: Research" \
-              -H "X-hackerone: oxidizer" \
-              -H "HackerOne: oxidizer" \
-              -H "X-HackerOne: oxidizer" \
+              "${HARGS[@]}" \
               -silent -retries 1 -timeout 8 \
               -bulk-size 5 -concurrency 5 \
               -rate-limit 5 -fhr -max-host-error 30 \
