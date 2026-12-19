@@ -26393,3 +26393,14 @@
 - IN:vectra.ai
 - IN:vpn.vectranetworks.com
 - OUT:partners.vectra.ai
+
+=== 2026-12-19T16:23:37.742740 ===
++ IN:api-lotus.deere.com
++ IN:dcemsappmw-dev.deere.com
++ IN:pegacsfscert.deere.com
+- IN:*.2go.com
+- IN:*.bill.com
+- IN:*.divvy.co
+- IN:app.bill.com
+- IN:app.divvy.co
+- OUT:*.zipbooks.com

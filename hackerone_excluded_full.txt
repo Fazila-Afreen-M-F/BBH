@@ -113,7 +113,7 @@ portswigger	requires ID verification (HackerOne: ID verification required to sub
 plaid	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 cornershop	not open (submission_state=paused)	4
 shopify-scripts	not open (submission_state=paused)	0
-brave	no in-scope domains (scope unknown/empty)	0
+brave	not open (submission_state=paused)	0
 semrush	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 deptofdefense	no in-scope domains (scope unknown/empty)	0
 xiaomi	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	43
@@ -281,9 +281,9 @@ csg-public	requires ID verification (HackerOne: ID verification required to subm
 grindr	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 doppler	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 judgeme	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
-stripe	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	17
+stripe	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	21
 costco	automation ban: [human supervision required] fully autonomous testing	12
-fiserv	automation ban: [AI-confirmed ban, no regex match]	847
+fiserv	automation ban: [AI-confirmed ban, no regex match]	844
 pfizer	no in-scope domains (scope unknown/empty)	0
 hypr-corp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 payoneer	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
@@ -297,7 +297,7 @@ mcuboot	not open (submission_state=paused)	0
 beiersdorf	no in-scope domains (scope unknown/empty)	0
 playtika	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	17
 smtp2go	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
-khealth	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	14
+khealth	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 upchieve	not open (submission_state=paused)	0
 nominet	automation ban: [AI-confirmed ban, no regex match]	3
 whatnot	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
@@ -366,7 +366,7 @@ six-group	requires ID verification (HackerOne: ID verification required to submi
 ring	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 toolsforhumanity	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
 alshaya	automation ban: [explicit automated scanning ban] Do not use automated scanners	161
-visa	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	177
+visa	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	178
 bykea	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	13
 aon	automation ban: [explicit automated scanning ban] Do not use automated scanners	250
 inditex	no in-scope domains (scope unknown/empty)	0
@@ -402,6 +402,7 @@ itau_unibanco	not open (submission_state=paused)	111
 liverpool_victoria	no in-scope domains (scope unknown/empty)	0
 starbucks_china	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 starbucks_japan	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
+bill_vdp	automation ban: [human supervision required] Human oversight	5
 supabase	automation ban: [AI-confirmed ban, no regex match]	7
 nba-public	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	451
 syfe_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6

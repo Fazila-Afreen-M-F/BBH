@@ -5,6 +5,7 @@
 *-vpn.8x8.com
 *.-np.*.lfscnp.com
 *.1debit.com
+*.2go.com
 *.3lateral.com
 *.5nine.com
 *.8x8.co.uk
@@ -136,6 +137,7 @@
 *.bild.de
 *.bild.design
 *.bild.tv
+*.bill.com
 *.bionic.ai
 *.birds.bi
 *.birds.com
@@ -228,6 +230,7 @@
 *.dibz.co.uk
 *.digi-mobile.be
 *.digitalocean.com
+*.divvy.co
 *.dns.eu
 *.docsend.com
 *.drogas.lt
@@ -1265,6 +1268,7 @@ app.aikido.dev
 app.asana.com
 app.aurory.io
 app.basecamp.com
+app.bill.com
 app.bitgo-test.com
 app.bitgo.com
 app.blueskytravelvietnam.com
@@ -1274,6 +1278,7 @@ app.delen.be
 app.delen.ch
 app.delen.lu
 app.deriv.com
+app.divvy.co
 app.drogas.lt
 app.drogas.lv
 app.ecwid.com

@@ -2,7 +2,6 @@ IN:*.1688.com
 IN:*.1integrations.com
 IN:*.21st.com
 IN:*.2asc.com
-IN:*.2go.com
 IN:*.365command.com
 IN:*.3ce.com
 IN:*.9apps.com
@@ -105,7 +104,6 @@ IN:*.baresnacks.com
 IN:*.bcbits.com
 IN:*.bethmannbank.de
 IN:*.bibliotecarc.cl
-IN:*.bill.com
 IN:*.bitdam.com
 IN:*.bloo.com
 IN:*.blueinsurance.ie
@@ -236,7 +234,6 @@ IN:*.dialprofessional.com
 IN:*.digital.canada.ca
 IN:*.digitalriskreduction.com
 IN:*.dingtalk.com
-IN:*.divvy.co
 IN:*.dixan.it
 IN:*.dnacloud.zebra.com
 IN:*.dollar.com
@@ -1990,6 +1987,7 @@ IN:api-iot-ci01.abilityplatform02.abb.com.cn
 IN:api-iot-ci02.abilityplatform02.abb.com.cn
 IN:api-jdfcalculator.deere.com
 IN:api-jobarchitecture.cbre.eu
+IN:api-lotus.deere.com
 IN:api-manufacturing-center.deere.com
 IN:api-met-kg-genai.tal.deere.com
 IN:api-meubanco.deere.com
@@ -2292,12 +2290,10 @@ IN:app-swa.cbrehost.com
 IN:app-uat.cbrehost.com
 IN:app.agrisync.com
 IN:app.anf.fmpilot.com
-IN:app.bill.com
 IN:app.cbre.co.th
 IN:app.citushealth.ca
 IN:app.citushealth.com/
 IN:app.dailypay.com/
-IN:app.divvy.co
 IN:app.essity.com
 IN:app.expertconnect.deere.com
 IN:app.fmpilot.com
@@ -5673,6 +5669,7 @@ IN:dbaas.aegeanair.com
 IN:dbsiteiq.cbre.com
 IN:dc-service.agrisync.com
 IN:dc-service.expertconnect.deere.com
+IN:dcemsappmw-dev.deere.com
 IN:dcgsa-pubs.northropgrumman.com
 IN:dcmt-dev.cbreim.com
 IN:dcmt-test.cbreim.com
@@ -14120,6 +14117,7 @@ IN:pearceshopindia.com
 IN:pearlmillingcompany.com
 IN:pearsonlugard.com
 IN:peddatabase.com
+IN:pegacsfscert.deere.com
 IN:pennentertainment.com
 IN:pennplaycasino.com
 IN:pentest-uat.pushbot.com
@@ -21257,7 +21255,6 @@ OUT:*.windstreamdeals.com
 OUT:*.windstreamoffers.com
 OUT:*.windstreamsmallbusiness.com
 OUT:*.zebracard.com
-OUT:*.zipbooks.com
 OUT:*dhcp*.gobrightspeed.net
 OUT:*medialibrary.zebra.com
 OUT:*www.aeromexico.com
