@@ -573,7 +573,7 @@ jobs:
               -silent \
               -timeout 15 \
               -retries 1 \
-              -rl 5 \
+              -rl 1 \
               -threads 25 \
               -mc 200,201,301,302,303,401,403,404,405,500 \
               "${HARGS[@]}" \
@@ -650,7 +650,7 @@ jobs:
               -silent \
               -timeout 15 \
               -retries 1 \
-              -rl 5 \
+              -rl 1 \
               -threads 25 \
               -mc 200,201,301,302,303,401,403,404,405,500 \
               "${HARGS[@]}" \

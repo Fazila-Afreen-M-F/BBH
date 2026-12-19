@@ -297,7 +297,7 @@ jobs:
                 cat "$c" >> leftover_hosts.txt
                 continue
               fi
-              timeout $REMAIN subzy run --targets "$c" --hide_fails --concurrency 5 >> subzy_raw.txt 2>&1
+              timeout $REMAIN subzy run --targets "$c" --hide_fails --concurrency 1 >> subzy_raw.txt 2>&1
               SUBZY_EXIT=$?
               if [ "$SUBZY_EXIT" -eq 124 ]; then
                 echo "::warning::chunk $c hit the time budget - whole chunk goes to leftover"
