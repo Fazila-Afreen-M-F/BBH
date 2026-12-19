@@ -1,10 +1,4 @@
 domain,platform,keyword
-adhoc-bugcrowd-studio.cdn-code.org,bugcrowd,codeorg
-adhoc-bugcrowd.cdn-code.org,bugcrowd,codeorg
-www.barracuda.com,bugcrowd,barracuda
-*.sys.comcast.net,bugcrowd,comcastvdp
-business.comcast.com,bugcrowd,comcastvdp
-www.xfinity.com,bugcrowd,comcastvdp
 1inch.com,hackenproof,1inch-business
 1inch.com,hackenproof,1inch-infrastructure
 1inch.com,hackenproof,1inch-web
@@ -21758,3 +21752,9 @@ app.service.qone.mateco.eu,intigriti,fdfddd69-ea12-4ff0-b1d1-1f9bdc42492f
 api.qr.qone.mateco.eu,intigriti,fdfddd69-ea12-4ff0-b1d1-1f9bdc42492f
 ad-smartour.qplanning.qone.mateco.eu,intigriti,fdfddd69-ea12-4ff0-b1d1-1f9bdc42492f
 dojo-yeswehack.com,yeswehack,dojo
+adhoc-bugcrowd-studio.cdn-code.org,bugcrowd,codeorg
+adhoc-bugcrowd.cdn-code.org,bugcrowd,codeorg
+www.barracuda.com,bugcrowd,barracuda
+*.sys.comcast.net,bugcrowd,comcastvdp
+business.comcast.com,bugcrowd,comcastvdp
+www.xfinity.com,bugcrowd,comcastvdp
