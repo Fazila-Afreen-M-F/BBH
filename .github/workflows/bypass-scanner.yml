@@ -241,7 +241,7 @@ jobs:
           for g in input_403.txt input_insp.txt; do
             [ -s "$g" ] || continue
             if [ "$g" = input_insp.txt ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
-            cat "$g" | HF="$HF" xargs -P 30 -I @@H@@ bash -c 'code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "@@H@@" 2>/dev/null || echo 000); if [ "$code" != "000" ]; then echo "@@H@@"; fi' > live_tmp.txt || true
+            cat "$g" | HF="$HF" xargs -P 1 -I @@H@@ bash -c 'code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "@@H@@" 2>/dev/null || echo 000); if [ "$code" != "000" ]; then echo "@@H@@"; fi' > live_tmp.txt || true
             if [ -s live_tmp.txt ]; then mv live_tmp.txt "$g"; fi
           done
 

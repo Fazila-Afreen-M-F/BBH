@@ -190,7 +190,7 @@ jobs:
             timeout -k 10 300 subfinder -d "$domain" \
               -silent \
               -timeout 30 \
-              -t 5 \
+              -t 1 \
               < /dev/null \
               >> subs_passive.txt || echo "  -> timed out or failed, skipping to next domain"
           done < batch_domains.txt
@@ -217,7 +217,7 @@ jobs:
               -w wordlist.txt \
               -silent \
               -resp \
-              -t 20 \
+              -t 1 \
               < /dev/null \
               >> subs_active_raw.txt || echo "  -> timed out or failed, skipping to next domain"
           done < batch_domains.txt

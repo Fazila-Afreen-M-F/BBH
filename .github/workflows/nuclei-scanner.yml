@@ -229,7 +229,7 @@ jobs:
           for g in input.txt input_insp.txt; do
             [ -s "$g" ] || continue
             if [ "$g" = input_insp.txt ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
-            cat "$g" | HF="$HF" xargs -P 30 -I @@H@@ bash -c '
+            cat "$g" | HF="$HF" xargs -P 1 -I @@H@@ bash -c '
               resp=$(curl -s -D - -o /dev/null -m 2 -H @"$HF" "@@H@@" 2>/dev/null)
               code=$(echo "$resp" | head -1 | grep -oE "[0-9]{3}" | head -1)
               if [ -z "$code" ] || [ "$code" = "000" ]; then exit 0; fi
