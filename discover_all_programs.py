@@ -2287,7 +2287,7 @@ def main():
 
     update_domain_program_map(h1_results, int_results, ywh_results, bc_results, hp_results, applied_platforms)
     scope_paths = [os.path.join(OUTPUT_DIR, f"{p}_scope.txt")
-                   for p in ("hackerone", "intigriti", "yeswehack", "bugcrowd", "hackenproof", "inspectiv")]
+                   for p in ("hackerone", "intigriti", "yeswehack", "bugcrowd", "hackenproof", "inspectiv", "selfhosted")]
     r = rebuild_domains_txt(scope_paths)
     log(f"[domains.txt] rebuild result: {r}")
 

@@ -275,6 +275,20 @@ def main():
                     wildcard_regexes.append(wildcard_to_regex(_h))
                 else:
                     mapped_domains.add(_h)
+    _selfhosted = os.environ.get("SELFHOSTED_SCOPE_OUTPUT_PATH", "selfhosted_scope.txt")
+    if os.path.exists(_selfhosted):
+        with open(_selfhosted) as _f:
+            for _line in _f:
+                _line = _line.strip()
+                if not _line.startswith("IN:"):
+                    continue
+                _h = bare_host(_line[3:].strip())
+                if not _h:
+                    continue
+                if "*" in _h:
+                    wildcard_regexes.append(wildcard_to_regex(_h))
+                else:
+                    mapped_domains.add(_h)
     combined_path = os.environ.get("COMBINED_HOSTS_PATH", "combined.txt")
     if os.path.exists(combined_path):
         with open(combined_path) as f:

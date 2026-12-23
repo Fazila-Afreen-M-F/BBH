@@ -1,0 +1,9 @@
+IN:*.synology.com
+OUT:openstack-ci-logs.synology.com
+OUT:router.synology.com
+OUT:ask.synology.com
+IN:fastmail.com
+IN:app.fastmail.com
+OUT:*.user.fm
+OUT:*.fastmailusercontent.com
+OUT:*.fastmailfbl.com

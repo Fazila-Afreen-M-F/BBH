@@ -651,9 +651,38 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
+  vet_selfhosted:
+    needs: vet_hackenproof_merge
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - uses: actions/checkout@v4
+        with: { ref: data, path: domains-branch, fetch-depth: 0 }
+      - run: pip install tldextract --break-system-packages
+      - name: Vet self-hosted programs
+        env:
+          DOMAINS_TXT_PATH: ${{ github.workspace }}/domains-branch/domains.txt
+        run: python3 selfhosted_vet.py
+      - name: Commit scope and cache
+        run: |
+          git config --global user.email "bugbountybot@github.com"
+          git config --global user.name "BugBountyBot"
+          git add -f selfhosted_scope.txt ai_ban_cache.json
+          git diff --staged --quiet || git commit -m "Vet (selfhosted) $(date +'%Y-%m-%d')"
+          git push origin main || (git pull --rebase --autostash origin main && git push origin main)
+      - name: Commit domains branch
+        run: |
+          cd domains-branch
+          git add -f domains.txt domains_diff.log 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "Vet (selfhosted): rebuild domains.txt $(date +'%Y-%m-%d')"
+          git push origin data || (git pull --rebase --autostash origin data && git push origin data)
+
   chain_recon:
-    needs: [vet_hackerone_shard1, vet_hackerone_shard2, vet_hackerone_shard3, vet_hackerone_shard4, vet_hackerone_merge, vet_intigriti, vet_yeswehack, vet_bugcrowd, vet_hackenproof_shard1, vet_hackenproof_shard2, vet_hackenproof_shard3, vet_hackenproof_merge]
-    if: ${{ always() && needs.vet_hackerone_shard1.result == 'success' && needs.vet_hackerone_shard2.result == 'success' && needs.vet_hackerone_shard3.result == 'success' && needs.vet_hackerone_shard4.result == 'success' && needs.vet_hackerone_merge.result == 'success' && needs.vet_intigriti.result == 'success' && needs.vet_yeswehack.result == 'success' && needs.vet_bugcrowd.result == 'success' && needs.vet_hackenproof_shard1.result == 'success' && needs.vet_hackenproof_shard2.result == 'success' && needs.vet_hackenproof_shard3.result == 'success' && needs.vet_hackenproof_merge.result == 'success' }}
+    needs: [vet_hackerone_shard1, vet_hackerone_shard2, vet_hackerone_shard3, vet_hackerone_shard4, vet_hackerone_merge, vet_intigriti, vet_yeswehack, vet_bugcrowd, vet_hackenproof_shard1, vet_hackenproof_shard2, vet_hackenproof_shard3, vet_hackenproof_merge, vet_selfhosted]
+    if: ${{ always() && needs.vet_hackerone_shard1.result == 'success' && needs.vet_hackerone_shard2.result == 'success' && needs.vet_hackerone_shard3.result == 'success' && needs.vet_hackerone_shard4.result == 'success' && needs.vet_hackerone_merge.result == 'success' && needs.vet_intigriti.result == 'success' && needs.vet_yeswehack.result == 'success' && needs.vet_bugcrowd.result == 'success' && needs.vet_hackenproof_shard1.result == 'success' && needs.vet_hackenproof_shard2.result == 'success' && needs.vet_hackenproof_shard3.result == 'success' && needs.vet_hackenproof_merge.result == 'success' && needs.vet_selfhosted.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -12,6 +12,7 @@ SCOPE_FILES = [
     "bugcrowd_scope.txt",
     "hackenproof_scope.txt",
     "inspectiv_scope.txt",
+    "selfhosted_scope.txt",
 ]
 FILES_TO_FILTER = [
     "live_hosts.txt",

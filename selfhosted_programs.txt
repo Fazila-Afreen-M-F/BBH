@@ -1,0 +1,11 @@
+PROGRAM|synology|https://www.synology.com/en-global/security/bounty_program
+IN:*.synology.com
+OUT:openstack-ci-logs.synology.com
+OUT:router.synology.com
+OUT:ask.synology.com
+PROGRAM|fastmail|https://www.fastmail.com/bug-bounty/
+IN:fastmail.com
+IN:app.fastmail.com
+OUT:*.user.fm
+OUT:*.fastmailusercontent.com
+OUT:*.fastmailfbl.com
