@@ -234,3 +234,4 @@ timestamp_utc,platform,total_discovered,included,excluded,skipped,excluded_domai
 2026-12-23T18:51:13Z,Intigriti,237,38,198,1,964,0,51404750118
 2026-12-23T18:52:31Z,YesWeHack,47,1,46,0,573,0,51404750118
 2026-12-23T18:53:21Z,Bugcrowd,296,3,293,0,0,0,51404750118
+2026-12-23T19:00:39Z,HackenProof,334,16,318,0,177,0,51404750118
