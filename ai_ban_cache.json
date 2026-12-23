@@ -19263,6 +19263,10 @@
     "rate": null,
     "reason": "No request rate or scanning throttle is specified"
   },
+  "a3e0151591b49978fdcc7f8e68ed23d8d6f9a6b2f52b67e8ad20828ce8f5d628": {
+    "implied_id_required": false,
+    "reason": "The text does not mention any identity verification or registration requirements"
+  },
   "a3e8128d5172862a463a76f56b1ce41c0367b8d82e1e7a43f89020bcd4136941": {
     "is_allowed": false,
     "reason": "The snippet does not explicitly grant permission for the use of automated scanners/tools."
@@ -20814,6 +20818,10 @@
   "b1f2d5edc8babb6c31518c73cdf7a5f337475541313d66f1729b88c1903ca340": {
     "is_ban": false,
     "reason": "The policy does not require personal identity verification for participation or payment."
+  },
+  "b1f3c43255d6671049022ecd1ab1798ec8bef11c36d265fc1cac7d8409e3ab87": {
+    "is_ban": false,
+    "reason": "No personal identity verification is required"
   },
   "b1f6fe2466b4ef1e125e63058180b41421f2ca5d5f7e9df6afac9ce27645ca60": {
     "is_out": false,
