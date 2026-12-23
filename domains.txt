@@ -292,7 +292,6 @@ anthropologycommons.tv
 anthropologylibrary.com
 anthropologylibrary.org
 antiphraud.com
-antuit.ai
 antwerpfreewifi.be
 anuscriptcentral.com
 apfmtestlab.com
@@ -1647,6 +1646,7 @@ collegehumor.fr
 collegesleuth.com
 colorsmith.ie
 colorsmithco.ca
+colsa.com
 com.de
 com.nz
 com.ru
@@ -1846,7 +1846,6 @@ cortellis.ws
 cortellis.xxx
 cortellis.xyz
 cortellislabs.com
-cortexica.com
 cos.com
 cos.org
 cos.technology
@@ -2854,7 +2853,6 @@ elibraryintl.com
 elibrarytracker.com
 eliteis.com
 ellipse.studio
-elotouch.com
 emaplan.com
 embassysuiteshi.fr
 emeaemployeephotographer.com
@@ -3111,7 +3109,6 @@ faxpat.com
 faxpatinc.com
 fcatracker.com
 fcimg.com
-fdbox.net
 fedhive.com
 feh.at
 feldentertainment.fr
@@ -3172,7 +3169,6 @@ findroyalcanin.com
 fingertipformulary.com
 finra.org
 fipnews.com
-firebaseapp.com
 fireflyreservations.com
 fireglass.com
 firesidegatherings.fr
@@ -3418,7 +3414,6 @@ hannaandersson.fr
 harkeyreport.com
 harmonixmusic.com
 harris.com
-hartsystems.com
 harvestprofit.com
 hb-insights.com
 hbidigital.com
@@ -6156,7 +6151,6 @@ prudential.com
 ps-radiocom.be
 ps-radiocom.com
 psft.biz
-psion.com
 psixbox.com
 psomuchmore.ca
 pspcpartnerportal.com
@@ -6296,8 +6290,6 @@ referencemanagerweb.com
 refgrabit.com
 refgrag-it.com
 refinitivaccess.fr
-reflexisinc.co.uk
-reflexisinc.com
 refman.com
 refman.se
 refmobile.com
@@ -6990,7 +6982,6 @@ swiftcheck.com.au
 swisscom.ch
 sydneyburgessrawson.au
 sydneyburgessrawson.com.au
-symbol.com
 symbremza.ca
 symbrinsa.ca
 syndetics.com
@@ -7710,7 +7701,6 @@ usvisaappt.com
 usvisascheduling.com
 usz.ch
 utahdraws.com
-uvtrace.com
 validatek.com
 valipat.com
 valipat.info
@@ -7879,7 +7869,6 @@ web-of-science.org
 web-wrappers.com
 webcitation.net
 webfeat.org
-weblate.org
 weblogo.jp
 webmerge.me
 webofbiosciences.biz
@@ -8300,19 +8289,6 @@ zap.money
 zazzle.ca
 zazzle.fr
 zcache.fr
-zebra.co.kr
-zebra.com
-zebra.engineering
-zebracanada.com
-zebrachina.com.cn
-zebradirect.com
-zebrainventory.com
-zebrakorea.co.kr
-zebramwe.com
-zebraprint.com
-zebraprinter.co.kr
-zebrasoftware.com
-zebrasports.com
 zentra.co
 zeroplus.co.uk
 zest.co.th
@@ -8322,7 +8298,6 @@ zhuanlidashi.com
 zhuanlidashi.com.cn
 zhuanlidashi.net
 zikoni.com
-zillin.io
 zimbrinza.ca
 zimm-assoc.com
 zimpler.com
