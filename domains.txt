@@ -3102,6 +3102,7 @@ farmersinsurance.com
 farmerslife.com
 fast2file.com
 fastly.com
+fastmail.com
 fax.plus
 faxpat.com
 faxpatinc.com
@@ -6980,6 +6981,7 @@ syndetics.com
 syndeticsolutions.com
 synnex-td.fr
 synnextech.fr
+synology.com
 syoss-selfcoloring.jp
 syoss.de
 syoss.ro
