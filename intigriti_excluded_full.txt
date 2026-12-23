@@ -34,7 +34,7 @@
 26bdf67c-72e8-44ed-a6bb-8d62a620d76e	My bpost app: not public (confidentialityLevel=Registered)	0
 28e0de63-e932-43cf-8a23-5ea24dabd48f	Uphold: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	24
 2a8404d4-25b6-45f4-96b5-be2b2aea01d1	Nexuzhealth: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	3
-2b664acb-80d4-4edb-9fcc-bcc562987f92	no in-scope domains (scope unknown/empty)	0
+2b664acb-80d4-4edb-9fcc-bcc562987f92	Dstny: not open (status=Suspended)	0
 2cf03670-6a2d-4ac7-8b1e-2e0d84338204	UZ Leuven: not open (status=Suspended)	0
 2e52d6d3-da18-467f-836e-7a22b82bef5f	Tomorrowland: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	20
 2f896c63-2720-48f4-a727-aa919aeeec85	no in-scope domains (scope unknown/empty)	0
@@ -166,7 +166,7 @@ cf95261d-750a-4672-b42e-74825f0d421d	9altitudes - Vulnerability Disclosure Progr
 cfe97e43-8c31-482f-9930-637eaf68658c	Zimmo: not open (status=Suspended)	0
 d108eca8-374c-4e6f-a996-4af69c7bd079	Kruidvat: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	46
 d14eedce-607d-4233-995d-30dbc7de8f23	Delen Private Bank: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	17
-d322e3cf-1325-48cf-8aaf-c1d8d945494d	Hostinger Sprint Program (POV): requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	7
+d322e3cf-1325-48cf-8aaf-c1d8d945494d	Hostinger Sprint Program (POV): not open (status=Suspended)	0
 d489d81f-6b42-4ef1-b7f8-f16d9b404621	no in-scope domains (scope unknown/empty)	0
 d5c4e966-a80a-44f5-91c9-2bb9487b8762	EURid: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	7
 d74a9b6a-0356-46e7-8346-2b9de8acc90e	Redcare Pharmacy Sites: not public (confidentialityLevel=Registered)	0
