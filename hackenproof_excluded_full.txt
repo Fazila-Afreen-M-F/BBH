@@ -39,7 +39,7 @@ bigone-hack-bounty-program	not active (status=Completed)	0
 bingx-exchange	automation ban: [AI-confirmed ban, no regex match]	2
 bit-dot-com	not active (status=Completed)	0
 bitcastle-web	not active (status=Completed)	0
-bitdelta	requires ID verification: [structured API kyc_required=true]	1
+bitdelta	not open (state=paused)	0
 bitexen-smart-contracts	not open (state=paused)	0
 bitexen-web-and-app	not open (state=paused)	0
 bitforex	not active (status=Completed)	0
