@@ -60,7 +60,6 @@ IN:*.amap.com
 IN:*.america.gov
 IN:*.americansystems.com
 IN:*.amlab7.com
-IN:*.antuit.ai
 IN:*.apidt.org
 IN:*.apigateway.co
 IN:*.apislatam.com
@@ -99,7 +98,6 @@ IN:*.baldor.com
 IN:*.bancointer.com.br
 IN:*.banfield.com
 IN:*.banfieldassets.com
-IN:*.bankofamerica.reflexisinc.com
 IN:*.baresnacks.com
 IN:*.bcbits.com
 IN:*.bethmannbank.de
@@ -195,7 +193,6 @@ IN:*.concorsi.loctite-consumer.it
 IN:*.connectit.com
 IN:*.coroapremiada.com.br
 IN:*.corporateproperty.com.au
-IN:*.cortexica.com
 IN:*.covermore.com
 IN:*.covermore.com.au
 IN:*.crackerjack.com
@@ -205,9 +202,7 @@ IN:*.creditapps.com.au
 IN:*.crowdreason.com
 IN:*.cruiseshipcenters.com
 IN:*.cs-nri.com
-IN:*.cto-si.zebra.com
 IN:*.cuidomidestino.cl
-IN:*.cvsltc.reflexisinc.com
 IN:*.cylon.com
 IN:*.da-direkt.de
 IN:*.daimlertruck.com
@@ -235,7 +230,6 @@ IN:*.digital.canada.ca
 IN:*.digitalriskreduction.com
 IN:*.dingtalk.com
 IN:*.dixan.it
-IN:*.dnacloud.zebra.com
 IN:*.dollar.com
 IN:*.donnad.it
 IN:*.doritos.co.uk
@@ -263,7 +257,6 @@ IN:*.effem.com
 IN:*.ele.me
 IN:*.electionintegrity.ohio.gov
 IN:*.elguardia.net
-IN:*.elotouch.com
 IN:*.emaplan.com
 IN:*.emoneyadvisor.com
 IN:*.emsolve.com
@@ -298,7 +291,6 @@ IN:*.farmers.com
 IN:*.farmersinsurance.com
 IN:*.farmerslife.com
 IN:*.fax.plus
-IN:*.fdbox.net
 IN:*.fester.com.mx
 IN:*.fewo-direkt.de
 IN:*.fi.abb.com
@@ -349,7 +341,6 @@ IN:*.gymsharkapps.io
 IN:*.hairshop.hr
 IN:*.hanaspaces.com
 IN:*.hanaworkplaces.com
-IN:*.hartsystems.com
 IN:*.healthwarrior.com
 IN:*.hellorory.com
 IN:*.henkel-ac.jp
@@ -422,7 +413,6 @@ IN:*.jornadasroyalcanin.com.ar
 IN:*.joy-pepsico.eu
 IN:*.joyapp.mx
 IN:*.joypepsico.com
-IN:*.jpmc.reflexisinc.com
 IN:*.juniper.net
 IN:*.kaseya.com
 IN:*.kaseya.net
@@ -434,7 +424,6 @@ IN:*.kit.ro.co
 IN:*.kkr.cloud
 IN:*.kkr.com
 IN:*.klinc.com
-IN:*.knlbobs.reflexisinc.com/mywork
 IN:*.konduto.blog
 IN:*.konduto.com
 IN:*.labelleadresse.com
@@ -537,10 +526,10 @@ IN:*.makroflex.ee
 IN:*.makroflex.lt
 IN:*.mars-dna.com
 IN:*.mars.com
+IN:*.marschina.com
 IN:*.marschocolate.com
 IN:*.mascoat.com
 IN:*.mbna.ca
-IN:*.mcduk.reflexisinc.co.uk
 IN:*.meetmynewpet.com
 IN:*.mendix.com
 IN:*.mercedes-benz-trucks.com
@@ -706,7 +695,6 @@ IN:*.portalehenkel.it
 IN:*.portalgranito.com.br
 IN:*.powercrete.com
 IN:*.poweredbycovermore.com
-IN:*.pp.zebra.com
 IN:*.pravana.com
 IN:*.preprodfan.gov
 IN:*.pril-isis.com
@@ -719,7 +707,6 @@ IN:*.productboard.com
 IN:*.proloctite.com
 IN:*.propelwater.com
 IN:*.prudential.com
-IN:*.pttpro.zebra.com
 IN:*.pubg.com
 IN:*.pubgesports.com
 IN:*.pulseway.com
@@ -740,7 +727,6 @@ IN:*.rcis.com
 IN:*.rcjapan.jp
 IN:*.rcpracownik.pl
 IN:*.redeverdeamarela.com.br
-IN:*.reflexisinc.com
 IN:*.refreshthenrecycle.com
 IN:*.researchatelm.com
 IN:*.resistol.com.mx
@@ -949,7 +935,6 @@ IN:*.tomtom-global.com
 IN:*.tomtom.com
 IN:*.tomtomgroup.com
 IN:*.toneskincare.com
-IN:*.toolsportal.zebra.com
 IN:*.tostitos.com
 IN:*.track1099.com
 IN:*.tradetermsrc.com
@@ -1012,7 +997,6 @@ IN:*.vfc-int.com
 IN:*.vfc.com
 IN:*.vfpt.pt
 IN:*.vineapps.com
-IN:*.viq.zebra.com
 IN:*.vm.co.mz
 IN:*.vnd.it
 IN:*.voda.it
@@ -1070,16 +1054,8 @@ IN:*.yachak.com
 IN:*.yesware.com
 IN:*.yonomi.co
 IN:*.youku.com
-IN:*.zams.zebra.com
-IN:*.zebra.com
-IN:*.zebra.com/mobicontrol
-IN:*.zebra.engineering
-IN:*.zebrainventory.com
-IN:*.zebramwe.com
-IN:*.zebrasports.com
 IN:*.zotos.com
 IN:*.zotosprofessional.com
-IN:*.zpc.zebra.com
 IN:*.zurich-connect.at
 IN:*.zurich.at
 IN:*.zurich.co.ae
@@ -1113,7 +1089,6 @@ IN:*cpqcorp.*
 IN:*csmc.edu
 IN:*equifax.com.br
 IN:*equifax.com.pa
-IN:*essmartpackd.zebra.engineering
 IN:*exceleratorparts.com
 IN:*fleetboard.com
 IN:*fleetboard.de
@@ -1160,7 +1135,6 @@ IN:*sgveconnect.com
 IN:*sgveconnect.org
 IN:*sierrawireless-com.go-vip.net
 IN:*simplivity.*
-IN:*spx-load.zebra.engineering
 IN:*theworknumber.com
 IN:*uniti.com
 IN:*unitibenefits.com
@@ -2072,6 +2046,7 @@ IN:api.businessid-qa.daimlertruck.com
 IN:api.businessid.daimlertruck.com
 IN:api.cbre.com
 IN:api.cbre.fr
+IN:api.cbrehost.com
 IN:api.cbreproperties.cz
 IN:api.china.apacfinishline.cbre.com
 IN:api.chinadev.apacfinishline.cbre.com
@@ -2199,7 +2174,6 @@ IN:api.test.locator.research.cbre.com
 IN:api.thnks.com
 IN:api.tokenfactory.nebius.com
 IN:api.tops.cbre.com.au
-IN:api.zillin.io
 IN:api.zone.cbre.es
 IN:apiapac-test.cbre.com
 IN:apiapac.cbre.com
@@ -2291,6 +2265,7 @@ IN:app-uat.cbrehost.com
 IN:app.agrisync.com
 IN:app.anf.fmpilot.com
 IN:app.cbre.co.th
+IN:app.cbrehost.com
 IN:app.citushealth.ca
 IN:app.citushealth.com/
 IN:app.dailypay.com/
@@ -2429,7 +2404,6 @@ IN:artifactory-new.gcso.cbre.com
 IN:artifactory-new.gcsonp.cbre.com
 IN:artifactory-staging.gcso.cbre.com
 IN:artifactory-staging.gcsonp.cbre.com
-IN:artifactory-us.zebra.com
 IN:artifactory.bluerivertech.com
 IN:artifactory.gcso.cbre.com
 IN:artifactory.gcsonp.cbre.com
@@ -3701,6 +3675,7 @@ IN:cbregres.com
 IN:cbreheery.com
 IN:cbrehomes.co.in
 IN:cbrehomes.com
+IN:cbrehost.com
 IN:cbrehotels.com
 IN:cbrehotels.preview.cbre.com
 IN:cbreid.fr
@@ -5947,7 +5922,6 @@ IN:desjardins.ca
 IN:deskallocation.mendixcloud.com
 IN:desksonar.cbre.es
 IN:detest.pip.cbrehotels.com
-IN:deutsch.zebra.com
 IN:deutsches-handelsregister-online.de
 IN:deutsches-schutzrechte-portal.de
 IN:deuyilkqqzxfy.cloudfront.net.cbreglobalinvestors.com
@@ -6204,7 +6178,6 @@ IN:devforecaster.cbre.com
 IN:devgws-sr-middleware.cbre.com
 IN:devhkgopulse.cbre.com
 IN:deviceauth.cbre.com
-IN:devicetracker-released-internal-demo.firebaseapp.com
 IN:devintranet.greensoluce.com
 IN:devl-api-financeconnect.jdf-alfa2-devl-vpn2.eu.e10.c01.johndeerecloud.com
 IN:devl-api.agrisync.com
@@ -7395,8 +7368,6 @@ IN:esop.iec.motors.abb.com.cn
 IN:esp.cbreinvestors.com
 IN:espace-client-dev.cbre.fr
 IN:espacepro.greensoluce.com
-IN:espana.zebra.com
-IN:espanol.zebra.com
 IN:esql.norlandms.co.uk
 IN:ess.cbre.co.in
 IN:ess.cbre.com
@@ -7908,7 +7879,6 @@ IN:fr.smartapply.com
 IN:fr.staging.about.aegeanair.com
 IN:fr.staging.aegeanair.com
 IN:fracas.motion.abb.com
-IN:francais.zebra.com
 IN:fraudsweeper.com
 IN:frederickfelman.com
 IN:frederickfelman.net
@@ -8411,7 +8381,6 @@ IN:graphsync-cons.services.wirtgen-group.com
 IN:graphsync.services.wirtgen-group.com
 IN:greatleasedeals.com
 IN:greatpropertybikeride.cbre.co.uk
-IN:greece.zebra.com
 IN:greecebygreeks.aegeanair.com
 IN:green-ol-tops2.cbre.com
 IN:green-uat-ol-tops2.cbre.com
@@ -8769,6 +8738,7 @@ IN:hit-pro-d.myngc.com
 IN:hive-staging-cdn.industriousoffice.com
 IN:hive-staging.industriousoffice.com
 IN:hive.industriousoffice.com
+IN:hivetest.turntown.com
 IN:hk-qa.nonprod.cbre.com
 IN:hk-sbc2.cbre.com
 IN:hk-uat.nonprod.cbre.com
@@ -8820,7 +8790,6 @@ IN:host-flex-portal.qa.cbrehost.com
 IN:host.cbre.com
 IN:host.gallileo-frankfurt.com
 IN:host.twistlock.gcso.cbre.com
-IN:hosted.weblate.org
 IN:hosteyportal-blue.cbrehost.com
 IN:hosteyportal.cbrehost.com
 IN:hosteyportalhelp.cbrehost.com
@@ -8832,6 +8801,7 @@ IN:hostportal-blue.ey.cbrehost.com
 IN:hostportal-eastasia.cbrehost.com
 IN:hostportal-prelive.cbrehost.com
 IN:hostportal.cbre.com
+IN:hostportal.cbrehost.com
 IN:hostportal.ey.cbrehost.com
 IN:hostportaldev.cbrehost.com
 IN:hostportaley.cbrehost.com
@@ -9536,6 +9506,7 @@ IN:https://reference-data-qual.deere.com/syncsort
 IN:https://reference-data.deere.com/reference
 IN:https://reference-data.deere.com/syncsort
 IN:https://registry.csde.caci.com
+IN:https://remote.colsa.com
 IN:https://reseller.marlocoil.com
 IN:https://resmed.ectosense.com/login
 IN:https://roa.assaabloy.net
@@ -9657,6 +9628,7 @@ IN:https://vault.bitwarden.com
 IN:https://vault.csde.caci.com
 IN:https://vdi.lgsinnovations.com
 IN:https://vendorcert.telos.com
+IN:https://view.colsa.com
 IN:https://vpc.caci.com
 IN:https://vpmo.act-corp.com
 IN:https://vpn.nooks.works
@@ -10896,7 +10868,6 @@ IN:it.inside.abb.com
 IN:it.smartapply.com
 IN:it.staging.about.aegeanair.com
 IN:it.staging.aegeanair.com
-IN:italiano.zebra.com
 IN:itax-prod.cbre.eu
 IN:itax-qa.cbre.eu
 IN:itax-tst.cbre.eu
@@ -10939,7 +10910,6 @@ IN:jandj-vpn.jjwws.com
 IN:jandjgcs.com
 IN:japan.ciif.events.abb.com
 IN:japandesk.cbrichardellis.com
-IN:japanese.zebra.com
 IN:japantobacco.com
 IN:jbytes.com
 IN:jbytes.net
@@ -12453,7 +12423,6 @@ IN:marmonitor.com
 IN:marrkmonitor.com
 IN:mars5qa.martis.ms.northgrum.com
 IN:marsbettertogetherfund.org
-IN:marschina.com
 IN:marseille-pp.cbre.fr
 IN:marseille-prod.cbre.fr
 IN:marseille-uat.cbre.fr
@@ -13428,7 +13397,6 @@ IN:norlandprojects.co.uk
 IN:norman-ross.com
 IN:normanrosspublishing.com
 IN:norrd.abb.com
-IN:norsk.zebra.com
 IN:northropgrummancentral.myngc.com
 IN:northropgrummaneast.myngc.com
 IN:northropgrummanpilot.myngc.com
@@ -14346,7 +14314,6 @@ IN:polaris.iam.motion.abb.com
 IN:polarislibrary.com
 IN:policyfile.com
 IN:politicsinview.com
-IN:polski.zebra.com
 IN:polycysticovariandiseasetreatment.com
 IN:pooli.cbre.fi
 IN:pop.100congressbuilding.com
@@ -14411,7 +14378,6 @@ IN:portal.ngc-mfa.cc2.myngc.com
 IN:portal.partner.l3harris.com
 IN:portal.romonet.com
 IN:portal.services.wirtgen-group.com
-IN:portal.uvtrace.com
 IN:portal.wirtgen-china.com.cn
 IN:portal.wirtgen-group.com
 IN:portalhome.services.wirtgen-group.com
@@ -14437,8 +14403,6 @@ IN:portofolio-optimization-nonprod.cbre.com
 IN:portofolio-optimization-qa.cbre.com
 IN:portofolio-optimization-uat.cbre.com
 IN:portofolio-optimization.cbre.com
-IN:portugal.zebra.com
-IN:portugues.zebra.com
 IN:post.fmpilot.com
 IN:post.gallileo-frankfurt.com
 IN:posta.gallileo-frankfurt.com
@@ -14962,7 +14926,6 @@ IN:pscareers.cbre.com
 IN:pscwallboard.cbre.com
 IN:psdev.myngc.com
 IN:psft.biz
-IN:psion.com
 IN:psixbox.com
 IN:psomuchmore.ca
 IN:psprod.myngc.com
@@ -15706,7 +15669,6 @@ IN:runaudit.apps-qual.us.e11.c01.johndeerecloud.com
 IN:runops-devl.deere.com
 IN:runops.apps-devl.us.e11.c01.johndeerecloud.com
 IN:runops.apps-qual.us.e11.c01.johndeerecloud.com
-IN:russian.zebra.com
 IN:rwmwindwardrestful.cbre.eu
 IN:rwmwindwardrestfuldev.cbre.eu
 IN:rwmwindwardrestfuluat.cbre.eu
@@ -16536,7 +16498,6 @@ IN:sodastream.jp
 IN:sodastream.kr
 IN:sodastream.sg
 IN:sodastreammexico.com
-IN:software.symbol.com
 IN:softwareupdates.deere.com
 IN:soil-health.deere.com
 IN:solgar.fr
@@ -16927,7 +16888,6 @@ IN:sunny57.ca.essd.northgrum.com
 IN:sunny7.ca.essd.northgrum.com
 IN:sunnymail.ngc.com
 IN:sunrise.northgrum.com
-IN:suomi.zebra.com
 IN:supamac.au
 IN:supamac.com.au
 IN:supamacmarketing.com.au
@@ -16962,7 +16922,6 @@ IN:support.sentera.com
 IN:support.senterasensors.com
 IN:support.surefireag.com
 IN:support.surepointag.com
-IN:support.symbol.com
 IN:support.travelpackages.aegeanair.com
 IN:support2pulseapi.cbre.com.au
 IN:support2pulseappadmin.cbre.com.au
@@ -17007,7 +16966,6 @@ IN:svce-us.cbrehost.com
 IN:svce-us.nonp.cbrehost.com
 IN:svcw-us.cbrehost.com
 IN:svcw-us.nonp.cbrehost.com
-IN:svenska.zebra.com
 IN:svm-cert.l3harris.com
 IN:swag.harvestprofit.com
 IN:swarmhealthcheck.luna.cbre.de
@@ -20988,8 +20946,6 @@ IN:www.yahoo.locator.cbre.com
 IN:www.yhoo-dev.intrepid.cbre.com
 IN:www.yhoo.intrepid.cbre.com
 IN:www.yonomi.com
-IN:www.zebra.co.kr
-IN:www.zebracanada.com
 IN:www.zone.cbre.es
 IN:www1.gallileo-frankfurt.com
 IN:www1.wirtgen-goup.com
@@ -21111,12 +21067,6 @@ IN:zap.money
 IN:zazzle.ca
 IN:zazzle.fr
 IN:zcache.fr
-IN:zebrachina.com.cn
-IN:zebradirect.com
-IN:zebrakorea.co.kr
-IN:zebraprint.com
-IN:zebraprinter.co.kr
-IN:zebrasoftware.com
 IN:zentra.co
 IN:zeroplus.co.uk
 IN:zeus.agrisync.com
@@ -21180,7 +21130,6 @@ OUT:*.ens.vodacom.co.za
 OUT:*.expediaagents.com
 OUT:*.expediacruises.com
 OUT:*.fastly.net
-OUT:*.fetchcore-cloud.com
 OUT:*.fip.finra.org
 OUT:*.formassembly.com
 OUT:*.fuso.com
@@ -21197,7 +21146,6 @@ OUT:*.kipling-usa.com
 OUT:*.kipling.com.br
 OUT:*.kipling.jp
 OUT:*.labs.singlestore.com
-OUT:*.mobicontrolcloud.com
 OUT:*.mynet.vodafone.it
 OUT:*.napapijri.rs
 OUT:*.olaplex-dev.com
@@ -21216,14 +21164,11 @@ OUT:*.pgs.casino
 OUT:*.pool2.vodafone-ip.de
 OUT:*.pools.vodafone-ip.de
 OUT:*.pramericalife.in
-OUT:*.profitect.com
 OUT:*.prudential.co.kr
 OUT:*.prudentialagf.cl
 OUT:*.prudentialplc.com
 OUT:*.rentals.rei.com
 OUT:*.rev.vodafone.pt
-OUT:*.rws.reflexisinc.com
-OUT:*.rwsofficedepot.reflexisinc.com
 OUT:*.tfaforms.com
 OUT:*.tfaforms.net
 OUT:*.thenorthface.com.ar
@@ -21254,9 +21199,7 @@ OUT:*.windstreambundledeals.com
 OUT:*.windstreamdeals.com
 OUT:*.windstreamoffers.com
 OUT:*.windstreamsmallbusiness.com
-OUT:*.zebracard.com
 OUT:*dhcp*.gobrightspeed.net
-OUT:*medialibrary.zebra.com
 OUT:*www.aeromexico.com
 OUT:7671800.bitstamp.net
 OUT:7671800.team.bitstamp.net
@@ -21272,7 +21215,6 @@ OUT:admincloud.oportun.com
 OUT:advertising.deere.com
 OUT:advisorlearning.fidelity.com
 OUT:adzone.deere.com
-OUT:affiliates.fanduel.com
 OUT:affiliates.robinhood.com
 OUT:afphabitat.cl
 OUT:ai-answers.alpha.canada.ca
@@ -21335,13 +21277,11 @@ OUT:ch1edpluvapp001.unionbank.com
 OUT:china.fidelity.com
 OUT:citrix.oportun.com
 OUT:clientaccess.citrixcloud.navient.com
-OUT:cmm01.sl.zebra.com
 OUT:cms2.oportun.com
 OUT:communications.clearingcustody.fidelity.com
 OUT:community.fastly.com
 OUT:community.modernfertility.com
 OUT:community.pagerduty.com
-OUT:comtecis.com
 OUT:connect.fastly.com
 OUT:connector.callsign.com
 OUT:constructionbuilt.tenna.com
@@ -21384,8 +21324,6 @@ OUT:dv3-warehouse.nonprod.tenna.com
 OUT:dv3.nonprod.tenna.com
 OUT:earlytalent.robinhood.com
 OUT:eld.tenna.com
-OUT:eltron.com
-OUT:eltron.com.cn
 OUT:em1198.bitstamp.net
 OUT:em4296.team.bitstamp.net
 OUT:em9457.team.bitstamp.net
@@ -21446,14 +21384,11 @@ OUT:greenvestrentals.rei.com
 OUT:guest.oportun.com
 OUT:gymshark.okta.com
 OUT:hank.tenna.com
-OUT:healthcare-ws.virtualzebra.com
-OUT:healthcare.virtualzebra.com
 OUT:healthyreentry.thorntontomasetti.com
 OUT:helm.cloud.tenna.com
 OUT:help.apnic.net
 OUT:help.tenna.com
 OUT:help.yesware.com
-OUT:hg.weblate.org
 OUT:hidsts.oportun.com
 OUT:holiday.britishairways.com
 OUT:hr.oportun.com
@@ -21649,8 +21584,6 @@ OUT:kipling-usa.com
 OUT:kipling.com.br
 OUT:kipling.jp
 OUT:labs.fidelity.com
-OUT:laserband.co.uk
-OUT:laserband.com
 OUT:ldry.com
 OUT:learn.tenna.com
 OUT:legacy.gogoair.com
@@ -21680,6 +21613,7 @@ OUT:login.tenna.com
 OUT:luminor.nyc3.digitaloceanspaces.com
 OUT:lyncdiscover.apnic.net
 OUT:m.jobs.navient.com
+OUT:marschina.com
 OUT:metrics.fidelity.com
 OUT:monitor.k8s.us-east-1.public.demo.cloud.tenna.com
 OUT:monitor.k8s.us-east-1.public.dv3.cloud.tenna.com
@@ -21776,10 +21710,8 @@ OUT:roadmap.vendasta.com
 OUT:roadshow.robinhood.com
 OUT:rsa.citrixcloud.navient.com
 OUT:rules.oportun.com
-OUT:rws*.reflexisinc.com
 OUT:sap.oportun.com
 OUT:seasonalpartscatalog.deere.com
-OUT:sellandwinclub.com
 OUT:sem-cdn-qa.oportun.com
 OUT:sem-cdn-stage.oportun.com
 OUT:sem-cdn.oportun.com
@@ -21825,16 +21757,11 @@ OUT:support.callsign.com
 OUT:support.moov.io
 OUT:support.singlestore.com
 OUT:swarm.thorntontomasetti.com
-OUT:swecoin.com
-OUT:swecoin.nu
-OUT:swecoin.se
-OUT:swecoinus.com
 OUT:t.yesware.com
 OUT:tags.oportun.com
 OUT:talentcommunity.fidelity.com
 OUT:taxseason.fidelity.com
 OUT:technology.tenna.com
-OUT:temptimecorp.com
 OUT:tenna.com
 OUT:tennau.tenna.com
 OUT:test-login.rei.com
@@ -21860,7 +21787,6 @@ OUT:training.singlestore.com
 OUT:travel.aig.co.jp
 OUT:travel.tenna.com
 OUT:travelproducts.jetblue.com
-OUT:truecolours.net
 OUT:try.tenna.com
 OUT:ucl-ch-uat-web1.unionbank.com
 OUT:underthehoodpod.robinhood.com
@@ -21880,7 +21806,6 @@ OUT:vans.com.pe
 OUT:vans.com.py
 OUT:vgs-api.robinhood.com
 OUT:vo.unionbank.com
-OUT:vod.zebra.com
 OUT:vpn.rei.com
 OUT:warehouse.tenna.com
 OUT:weareallinvestors.robinhood.com
@@ -21905,7 +21830,6 @@ OUT:www.bluesky.cl
 OUT:www.borrowlenses.com
 OUT:www.boundless.fidelity.com
 OUT:www.callsign.com
-OUT:www.comtecis.com
 OUT:www.corebridgefinancial.com
 OUT:www.fidelityworkplace.com
 OUT:www.gmelius.com
@@ -21919,9 +21843,7 @@ OUT:www.india.fidelity.com
 OUT:www.jobs.fidelity.com
 OUT:www.kipling-usa.com
 OUT:www.kipling.jp
-OUT:www.matrox.com
 OUT:www.mplans.com
-OUT:www.multispectral.com
 OUT:www.myfidelitysolutions.com
 OUT:www.napapijri.rs
 OUT:www.openmage.org
@@ -21933,7 +21855,5 @@ OUT:www.teamoutpost.com
 OUT:www.tenna.com
 OUT:www.torkcn.com
 OUT:www.vendasta.com
-OUT:www.wherenet.com
 OUT:www.yesware.com
-OUT:www.zebra.cn
 OUT:zyngapoker.fr

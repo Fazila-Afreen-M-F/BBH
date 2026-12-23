@@ -28,7 +28,7 @@ digitalsellz	not open (submission_state=paused)	0
 wp-api	not open (submission_state=paused)	0
 cert	no in-scope domains (scope unknown/empty)	0
 greenhouse	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
-uber	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
+uber	not open (submission_state=paused)	1
 wordpoints	not open (submission_state=paused)	0
 glasswire	not open (submission_state=paused)	0
 coinmate	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
@@ -106,14 +106,14 @@ pyca	not open (submission_state=paused)	2
 line	not open (submission_state=paused)	6
 secnews	not open (submission_state=paused)	1
 acronis	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
-gocd	not open (submission_state=paused)	0
+gocd	no in-scope domains (scope unknown/empty)	0
 hiro	not open (submission_state=paused)	0
 localizejs	not open (submission_state=paused)	4
 portswigger	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 plaid	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 cornershop	not open (submission_state=paused)	4
 shopify-scripts	not open (submission_state=paused)	0
-brave	not open (submission_state=paused)	0
+brave	no in-scope domains (scope unknown/empty)	0
 semrush	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
 deptofdefense	no in-scope domains (scope unknown/empty)	0
 xiaomi	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	43
@@ -127,6 +127,7 @@ mapsmarker_com_e_u	not open (submission_state=paused)	0
 discourse	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
 rbkmoney	not open (submission_state=paused)	0
 homebrew	not open (submission_state=paused)	0
+weblate	not open (submission_state=paused)	1
 roblox	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 rocket_chat	not open (submission_state=paused)	2
 autodesk	automation ban: [explicit high-volume scanner ban] Do not use high volume scanners	1
@@ -159,7 +160,7 @@ databricks	requires ID verification (HackerOne: ID verification required to subm
 cosmos	not open (submission_state=paused)	0
 coalition	automation ban: [AI-confirmed ban, no regex match]	4
 affirm	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	1
-crowdstrike	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	17
+crowdstrike	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	19
 pingidentity	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
 passhash	not open (submission_state=paused)	0
 ycombinator	not open (submission_state=paused)	6
@@ -184,7 +185,7 @@ creditkarma	requires ID verification (HackerOne: ID verification required to sub
 urbancompany	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 expediagroup_bbp	not open (submission_state=paused)	51
 sweatco_ltd	not open (submission_state=paused)	0
-fanduel	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	10
+fanduel	not open (submission_state=paused)	10
 fronthq	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 central-security-project	no in-scope domains (scope unknown/empty)	0
 instacart	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
@@ -263,6 +264,7 @@ lichess	not open (submission_state=paused)	40
 cs_money	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
 figma	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 launchdarkly	not open (submission_state=paused)	5
+zebra_vdp	not open (submission_state=paused)	55
 blackrock	automation ban: [explicit automated scanning ban] No automated scanning	2
 polygon-technology	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 estee-lauder	not open (submission_state=paused)	471
@@ -283,10 +285,11 @@ doppler	requires ID verification (HackerOne: ID verification required to submit 
 judgeme	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 stripe	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	21
 costco	automation ban: [human supervision required] fully autonomous testing	12
-fiserv	automation ban: [AI-confirmed ban, no regex match]	844
+fiserv	automation ban: [AI-confirmed ban, no regex match]	847
 pfizer	no in-scope domains (scope unknown/empty)	0
 hypr-corp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 payoneer	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
+fanduel-vdp	not open (submission_state=paused)	1
 capital-one-bounty	no in-scope domains (scope unknown/empty)	0
 glovo	not open (submission_state=paused)	0
 global-payments	not open (submission_state=paused)	9
@@ -365,14 +368,14 @@ anker	no in-scope domains (scope unknown/empty)	0
 six-group	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	8
 ring	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 toolsforhumanity	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
-alshaya	automation ban: [explicit automated scanning ban] Do not use automated scanners	161
+alshaya	automation ban: [explicit automated scanning ban] Do not use automated scanners	164
 visa	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	178
 bykea	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	13
 aon	automation ban: [explicit automated scanning ban] Do not use automated scanners	250
 inditex	no in-scope domains (scope unknown/empty)	0
 trip_com	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	12
 anthropic	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
-transunion	automation ban: [explicit automated scanning ban] Do not use automated scanners	151
+transunion	automation ban: [explicit automated scanning ban] Do not use automated scanners	153
 bybit_fintech	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	12
 vectra_ai_vdp	not open (submission_state=paused)	8
 3cx	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	7
@@ -388,9 +391,9 @@ unico_idtech	requires ID verification (HackerOne: ID verification required to su
 chia_network	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	2
 lowes	automation ban: [AI-confirmed ban, no regex match]	5
 nimiq	not open (submission_state=paused)	0
-ion	automation ban: [AI-confirmed ban, no regex match]	1444
+ion	not open (submission_state=paused)	1444
 walt_io	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
-klarna	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
+klarna	not open (submission_state=paused)	4
 agoda-public	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 mintel	rate limit below 5/s (found: 2.0)	23
 finnair_vdp	automation ban: [human supervision required] unattended	26
@@ -404,7 +407,7 @@ starbucks_china	requires ID verification (HackerOne: ID verification required to
 starbucks_japan	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
 bill_vdp	automation ban: [human supervision required] Human oversight	5
 supabase	automation ban: [AI-confirmed ban, no regex match]	7
-nba-public	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	451
+nba-public	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	443
 syfe_bbp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 verily_life_sciences	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4
 hubspot	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	9
@@ -416,7 +419,7 @@ hemi_labs_vdp	not open (submission_state=paused)	6
 northerntechhq	not open (submission_state=paused)	1
 whoop_bug_bounty	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	3
 hotmartvdp	automation ban: [explicit automated scanning ban] Do not use automated scanners	1
-coupang	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	112
+coupang	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	114
 ferrero	automation ban: [explicit automated tools ban] refrain from using automated tools	416
 msci	no in-scope domains (scope unknown/empty)	0
 hexagon_vdp	no in-scope domains (scope unknown/empty)	0

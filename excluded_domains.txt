@@ -92,6 +92,7 @@
 *.andurildev.au
 *.andurildev.com
 *.antom.com
+*.antuit.ai
 *.apex-football.com
 *.apexnews.com
 *.apexscores.io
@@ -125,6 +126,7 @@
 *.backblazeb2.com
 *.backend-capital.com
 *.bancoplata.mx
+*.bankofamerica.reflexisinc.com
 *.baoliyun.com
 *.berush.com
 *.betfair.com
@@ -203,13 +205,16 @@
 *.consumer.worldcoin.org
 *.cornershop.io/*
 *.cornershopapp.com/*
+*.cortexica.com
 *.cp.dyson.com
 *.cpa.iqoption.com
 *.crewconnect.coca-cola.com
 *.crossclip.com
 *.crowdstrike.com
 *.csconnect.org
+*.cto-si.zebra.com
 *.cubicmotion.com
+*.cvsltc.reflexisinc.com
 *.cyber.gouv.qc.ca
 *.cyrus-security.com
 *.dailyadvent.com
@@ -231,6 +236,7 @@
 *.digi-mobile.be
 *.digitalocean.com
 *.divvy.co
+*.dnacloud.zebra.com
 *.dns.eu
 *.docsend.com
 *.drogas.lt
@@ -268,6 +274,7 @@
 *.elasticsearch.jp
 *.elasticsearch.org
 *.elasticsearch.wtf
+*.elotouch.com
 *.elstc.co
 *.emakina.at
 *.emakina.ch
@@ -295,6 +302,7 @@
 *.fanduel.com
 *.fareharbor.com
 *.fareharbor.engineering
+*.fdbox.net
 *.feednews.com
 *.fetlife.com
 *.fitbook.de
@@ -357,6 +365,7 @@
 *.gsselect.com
 *.harmonixmusic.com
 *.harmonyremote.com
+*.hartsystems.com
 *.hellofax.com
 *.hellosign.com
 *.helloworks.com
@@ -408,6 +417,7 @@
 *.jobmanager.dk
 *.jora.com
 *.jora.xyz
+*.jpmc.reflexisinc.com
 *.khealth-test.com
 *.kibana.wtf
 *.kiln.it
@@ -420,6 +430,7 @@
 *.klaviyo-dev.com
 *.klaviyomsv.com
 *.klubcinema.fr
+*.knlbobs.reflexisinc.com/mywork
 *.krisp.ai
 *.kruidvat.be
 *.kruidvat.nl
@@ -473,6 +484,7 @@
 *.marionnaud.sk
 *.mb-cosmos.com
 *.mbamupdates.com
+*.mcduk.reflexisinc.co.uk
 *.mclead.com.au
 *.mediatonic.co.uk
 *.megatix.be
@@ -608,6 +620,7 @@
 *.pns.hk
 *.points.com
 *.pourvous.nl
+*.pp.zebra.com
 *.ppb.com
 *.ppbdev.com
 *.prd.aser.simplisafe.com
@@ -627,6 +640,7 @@
 *.prowly.com
 *.psynet.gg
 *.psyonix.com
+*.pttpro.zebra.com
 *.public-sourcing.be
 *.pwn.intigriti.rocks
 *.qaglobal-liquidity.gs.com
@@ -643,6 +657,7 @@
 *.reddithelp.com
 *.redditinc.com
 *.redditmedia.com
+*.reflexisinc.com
 *.registry.eu
 *.rentalcars.com
 *.report.uat.proptrack.com
@@ -780,6 +795,7 @@
 *.tomorrowland.com
 *.tools.thefork.tech
 *.toolsforhumanity.com
+*.toolsportal.zebra.com
 *.tospotify.com
 *.trainpal.com,*.mytrainpal.com
 *.transferwise.com
@@ -848,6 +864,7 @@
 *.vinted.fr
 *.vinted.net
 *.vintedgo.com
+*.viq.zebra.com
 *.vliegwinkel.nl
 *.voi.com
 *.voiscooters.com
@@ -909,9 +926,17 @@
 *.yoyogames.com
 *.yuga.com
 *.yugalabs.io
+*.zams.zebra.com
+*.zebra.com
+*.zebra.com/mobicontrol
+*.zebra.engineering
+*.zebrainventory.com
+*.zebramwe.com
+*.zebrasports.com
 *.zelle.com
 *.zellepay.com
 *.zmifi.com
+*.zpc.zebra.com
 *affiliates.backend-capital.com
 *badger.it.vinted.com
 *careers.vinted.com
@@ -920,6 +945,7 @@
 *eduapp.backend-capital.com
 *education.backend-capital.com
 *ensemble*.yahoo.com
+*essmartpackd.zebra.engineering
 *gateway-apc.marriott.com
 *inf.fndlsb.net
 *news.vinted.com
@@ -929,6 +955,7 @@
 *qpp.cms.gov
 *sandbox*.vinted.com
 *sandbox*.vintedgo.com
+*spx-load.zebra.engineering
 *test-escalations.vintedgo.com
 *tidalhi.fi
 *uat.marriott.com
@@ -1254,6 +1281,7 @@ api.wordpress.org
 api.workbox.dk
 api.wyzecam.com
 api.x.immutable.com
+api.zillin.io
 api2.frontapp.com
 apigw.foliofn.com
 apigw.prod.quintoandar.com.br
@@ -1359,6 +1387,7 @@ arcraiders.com
 armourhouse.underarmour.com
 arrive-server.shopifycloud.com
 arsentomsky.indrive.com
+artifactory-us.zebra.com
 artists.soundcloud.com
 as-cf.*.aws.indriverapp.com
 as-gw-cf.*.aws.indriverapp.com
@@ -1874,6 +1903,7 @@ design.gitlab.com
 design.ui.com
 desk.thetradedesk.com
 desktop-sit.uat.proptrack.com
+deutsch.zebra.com
 dev-training.ui.com
 dev.epicgames.com/*
 dev.kinepolis.com
@@ -1903,6 +1933,7 @@ developers.tiktok.com
 developers.tw.coupangcorp.com
 development.wmaudience.com
 device.marriott.com
+devicetracker-released-internal-demo.firebaseapp.com
 dh-cf.mena.meso1.aws.indriverapp.com
 dh-gw-cf.*.aws.indriverapp.com
 dh-gw-scf.sa.apse1.aws.indriverapp.com
@@ -1995,6 +2026,8 @@ es-gw-cf.*.aws.indriverapp.com
 es-gw-cf.euce1.indriverapp.com
 esp-jssdk-integ.uidapi.com
 esp-srvonly-integ.uidapi.com
+espana.zebra.com
+espanol.zebra.com
 esupplier.marriott.com
 etherscan.io
 etorologsapi.etoro.com
@@ -2105,6 +2138,7 @@ fotoservice.kruidvat.be
 fotoservice.kruidvat.nl
 fp-cf.global.aws.indriverapp.com
 fp-sg.tiktokv.com
+francais.zebra.com
 fsf-gw-cf.euce1.indriverapp.com
 fsf-scf.euce1.indriverapp.com
 furycloud.io
@@ -2163,6 +2197,7 @@ grab.careers
 grafana.fr.cloud.gov
 graphql.acorns.com
 gravatar.com
+greece.zebra.com
 grok.com
 grokipedia.com
 groove.digitalocean.com
@@ -2225,6 +2260,7 @@ horizonchase.com
 horizonchase.com.br
 horizonchaseturbo.com
 horizons.hostinger.com
+hosted.weblate.org
 hotel-deals.marriott.com
 hotel-development.marriott.com
 hotornot.com
@@ -2599,7 +2635,9 @@ isa-cf.euce1.indriverapp.com
 isa-gw-cf.euce1.indriverapp.com
 ispdesign.ui.com
 issuer.idpay-uat.unico.io
+italiano.zebra.com
 itv7.itv.com
+japanese.zebra.com
 jenkins-github.gcp.blis.com
 jet-external.com
 jeux-concours.marionnaud.fr
@@ -3027,6 +3065,7 @@ no-cf.*.aws.indriverapp.com
 no-gw-cf.*.aws.indriverapp.com
 no-gw-cf.africa.afso1.aws.indriverapp.com
 no-gw-scf.sa.apse1.aws.indriverapp.com
+norsk.zebra.com
 northwesternmutual.com
 noti.ukrn.io
 notification-front-web.tw.coupang.com
@@ -3217,6 +3256,7 @@ pm-gw-cf.*.aws.indriverapp.com
 pm-gw-scf.sa.apse1.aws.indriverapp.com
 pmtcards.newegg.com
 politico.eu
+polski.zebra.com
 pontoon.allizom.org
 portal-api.coinmarketcap.com
 portal.afterpay.com
@@ -3233,6 +3273,7 @@ portal.riskrecon.com
 portal.riskrecon.eu
 portal.taxi.booking.com
 portal.unifiedid.com
+portal.uvtrace.com
 portalapi.eu.clearpay.co.uk
 portalapi.us.afterpay.com
 portalinmobiliario.cl
@@ -3241,6 +3282,8 @@ portalv2.lh360.com
 portfolio-manager-sit.uat.proptrack.com
 portfolio.ccpsx.com
 portswigger.net
+portugal.zebra.com
+portugues.zebra.com
 posthog.intigriti.com
 pot-cf.*.aws.indriverapp.com
 pot-cf.euce1.indriverapp.com
@@ -3293,6 +3336,7 @@ proxy-production.lime.bike
 ps-cf.euce1.indriverapp.com
 ps-gw-cf.euce1.indriverapp.com
 ps5.np.playstation.net
+psion.com
 psp.marriott.com
 psychobunny.me
 publicsafety.ring.com
@@ -3420,6 +3464,7 @@ rs-open-api.tw.coupang.com
 rsm-cf.*.aws.indriverapp.com
 rt.playcanvas.com
 rubygems.org
+russian.zebra.com
 ryadom.kz
 s.usaa.com
 s1.utv.usaa.com
@@ -3577,6 +3622,7 @@ socket.remitano.com
 socket.ukrn.io
 sockets.geneva-staging.chat
 sockets.geneva-staging.com
+software.symbol.com
 sorare.com
 soundcloud.com
 soundcloud.org
@@ -3667,6 +3713,7 @@ studentplacements.monash.edu
 studio.shop-apotheke.com
 sub*.aws.indriverapp.com
 suggestions.opera-api.com
+suomi.zebra.com
 super6.skysports.com
 superhuman.com
 supplier.auth.toag.booking.com
@@ -3687,6 +3734,7 @@ support.newrelic.com
 support.ninjakiwi.com
 support.rockstargames.com
 support.steampowered.com
+support.symbol.com
 support.truelayer.com
 supportal.netlify.app
 supportportal.thalesgroup.com
@@ -3694,6 +3742,7 @@ sur-cf.*.aws.indriverapp.com
 sur-gw-cf.euce1.indriverapp.com
 sur-gw-scf.euce1.indriverapp.com
 sustentabilidadmercadolibre.com
+svenska.zebra.com
 swag.intigriti.com
 swarm.embark.net
 sync.logitech.com
@@ -4418,6 +4467,8 @@ www.xnxx.com
 www.xnxx.gold
 www.xvideos.com
 www.xvideos.red
+www.zebra.co.kr
+www.zebracanada.com
 www.zoop.com.br
 www.zoop.ws
 www.zooplus.co.uk
@@ -4446,6 +4497,12 @@ yimg.com
 youcouldbe.com
 your-store.myshopify.com
 yourdelivery.de
+zebrachina.com.cn
+zebradirect.com
+zebrakorea.co.kr
+zebraprint.com
+zebraprinter.co.kr
+zebrasoftware.com
 zelleservice.my.salesforce.com
 zelleservice.my.site.com
 zerobounce.net
