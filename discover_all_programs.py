@@ -1428,21 +1428,18 @@ def _hp_deref(raw, val, depth=0, maxdepth=8):
 
 def fetch_hackenproof_program(slug):
     body, err = fetch_text(
-        f"https://hackenproof.com/programs/{slug}",
+        f"https://hackenproof.com/programs/{slug}/_payload.json",
         headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"},
         timeout=20,
     )
     if err:
         return None, err
-    m = re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', body, re.DOTALL)
-    if not m:
-        return None, "NUXT_DATA not found"
     try:
-        raw = json.loads(m.group(1))
+        raw = json.loads(body)
     except Exception as e:
         return None, f"JSON parse error: {e}"
     try:
-        root = raw[1]
+        root = raw[0]
         data_obj = _hp_deref(raw, root["data"], maxdepth=1)
         _pk = "programs-" + slug if ("programs-" + slug) in data_obj else "program"
         program = _hp_deref(raw, data_obj[_pk], maxdepth=6)
