@@ -11,7 +11,6 @@ IN:*.borgwarner.dev
 IN:*.borgwarner.it
 IN:*.borgwarnerbenefits.com
 IN:*.borgwarnerchina.com
-IN:*.brightstaffing.be
 IN:*.bwauto.com
 IN:*.c1nacloud.com
 IN:*.capitalbolig.dk
@@ -58,7 +57,6 @@ IN:*.digi.pt
 IN:*.digi.ro
 IN:*.digimobil.es
 IN:*.digimobil.it
-IN:*.easypay-group.com
 IN:*.edpnet.be
 IN:*.edpnet.com
 IN:*.edpnet.net
@@ -75,7 +73,6 @@ IN:*.getsling.com
 IN:*.goodcow.com
 IN:*.gowifi.be
 IN:*.ibizdna.com
-IN:*.infino.be
 IN:*.innocent-bees.com
 IN:*.innocent-drinks.ch
 IN:*.innocent-international.com
@@ -221,7 +218,6 @@ IN:*.kniftrygghet.no
 IN:*.kron.no
 IN:*.lafondationinnocent.fr
 IN:*.latchapp.com
-IN:*.minggo.io
 IN:*.morsetec.com
 IN:*.myiot.be
 IN:*.myonplanhealth.com
@@ -238,8 +234,6 @@ IN:*.oshcaustralia.com.au
 IN:*.ouraring.com
 IN:*.ovhcinsurance.com
 IN:*.ovhcinsurance.com.au
-IN:*.parentia.be
-IN:*.partena-professional.be
 IN:*.peertransfer.com
 IN:*.phrasingpro3.com
 IN:*.ps-radiocom.be
@@ -321,7 +315,6 @@ IN:*.towereye.eu
 IN:*.truelayer-sandbox.com
 IN:*.truelayer.com
 IN:*.turbodriven.com
-IN:*.unibas.ch
 IN:*.unipaylive.com
 IN:*.unispital.ch
 IN:*.usz.ch
@@ -350,7 +343,6 @@ IN:app.service.qone.mateco.eu
 IN:app.spacelift.dev
 IN:apps.qone.mateco.eu
 IN:astronauts.esa.int
-IN:atv.peoplecert.org
 IN:avamposto42.esa.int
 IN:basecamp.rivian.com
 IN:blogs.esa.int
@@ -423,7 +415,6 @@ IN:https://extra.citymesh.com/
 IN:https://extra.edpnet.net/
 IN:https://fleet.citymeshconnect.com/
 IN:https://hex.tech
-IN:https://hstconboarding.peoplecert.org/
 IN:https://justonweb.be/fines/
 IN:https://livechat.citymesh.com/
 IN:https://my.citymesh.com/
@@ -507,7 +498,6 @@ IN:rosetta.esa.int
 IN:saskatchewanhal.ca
 IN:scan-me.eu
 IN:secure.telegraph.co.uk
-IN:selt.languagecert.org
 IN:service-company.service.qone.mateco.eu
 IN:service-contract.service.qone.mateco.eu
 IN:service-job.service.qone.mateco.eu
@@ -552,14 +542,12 @@ IN:www.esa.int
 IN:www.eurojackpot.nederlandseloterij.nl
 IN:www.krasloten.nederlandseloterij.nl
 IN:www.kuleuven.be
-IN:www.languagecert.org
 IN:www.lotto.nederlandseloterij.nl
 IN:www.luckyday.nederlandseloterij.nl
 IN:www.mateco-used-equipment.com
 IN:www.matecoused.com
 IN:www.miljoenenspel.nederlandseloterij.nl
 IN:www.nederlandseloterij.nl
-IN:www.peoplecert.org
 IN:www.qualified.com
 IN:www.showpad.com
 IN:www.staatsloterij.nederlandseloterij.nl

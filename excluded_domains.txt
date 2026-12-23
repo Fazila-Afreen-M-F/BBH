@@ -154,6 +154,7 @@
 *.bredbandsbolaget.se
 *.bridge.xyz
 *.brightplus.be
+*.brightstaffing.be
 *.buddypress.org,bbpress.org,profiles.wordpress.org
 *.budgetair.com
 *.byairbnb.com
@@ -251,6 +252,7 @@
 *.e2ro.com
 *.earlywarning.com
 *.easy.ac
+*.easypay-group.com
 *.eero.com
 *.ein-herz-fuer-kinder.de
 *.ela.st
@@ -400,6 +402,7 @@
 *.indrive.com
 *.indriver.com
 *.indriverapp.com
+*.infino.be
 *.infra-prod.nsvcs.net
 *.inpli.se
 *.insight.io
@@ -519,6 +522,7 @@
 *.miinsurtech.com
 *.miinsurtech.net
 *.mijiayoupin.com
+*.minggo.io
 *.mioffice.cn
 *.mios.cn
 *.miot-spec.org
@@ -604,7 +608,9 @@
 *.paddypower.com
 *.paddypower.it
 *.panther.com
+*.parentia.be
 *.parknshop.com
+*.partena-professional.be
 *.payoneer.com
 *.pci.shopifyinc.com
 *.pennmedicine.connect-visit.com
@@ -827,6 +833,7 @@
 *.ui.com
 *.uisp.com
 *.ultimateearsuniversity.com
+*.unibas.ch
 *.unique.be
 *.uniqueselect.be
 *.unreal-agents.com
@@ -1408,6 +1415,7 @@ ath-gw-cf.*.aws.indriverapp.com
 ath-gw-cf.euce1.indriverapp.com
 ath-gw-scf.euce1.indriverapp.com
 atlantis-ext.myopenpass.com
+atv.peoplecert.org
 auction-service.whatnot.com
 audience-builder.vistarmedia.com
 audiencelogos.blis.com
@@ -2407,6 +2415,7 @@ https://github.com/grafana/*
 https://googleplace*.bykea.net
 https://hackerone-m1rtuq8orz.hbstaging.website/
 https://hotelservice.hrs.com/
+https://hstconboarding.peoplecert.org/
 https://idp.kuleuven.be/idp/
 https://iphone-xml.booking.com/json/
 https://jobs.hrs.com/
@@ -3520,6 +3529,7 @@ sell.moonpay.com
 seller-id.tokopedia.com
 seller.temu.com
 sellerportal.newegg.com
+selt.languagecert.org
 send2.co
 sendgrid.com
 sensei.pixiv.net
@@ -4230,6 +4240,7 @@ www.kruidvat.nl
 www.kruidvatkids.nl
 www.ladbrokes.com
 www.landmarkcinemas.com
+www.languagecert.org
 www.lastminute.co.nz
 www.lastminute.com.au
 www.lastpass.com
@@ -4330,6 +4341,7 @@ www.outsourcing2.optus.net.au
 www.pangleglobal.com
 www.partycasino.com
 www.partypoker.com
+www.peoplecert.org
 www.pexels.com
 www.pixiv.net
 www.pixpay.fr
