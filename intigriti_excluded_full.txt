@@ -19,7 +19,7 @@
 11b73072-3c8c-44a4-82b2-80203a7fc6f8	RAMPF Bug Bounty: not public (confidentialityLevel=Application)	0
 12715f4b-d10e-415f-a309-6ab042f6158a	Doccle Bug Bounty program: not public (confidentialityLevel=Application)	0
 13cfc6fe-92b2-4a56-8577-855ff0bc2f1c	Cyber Security Coalition: not open (status=Suspended)	0
-13e4f5c9-5d05-4b55-b957-b036854c6ec6	NVIDIA Public Bug Bounty: not open (status=Suspended)	0
+13e4f5c9-5d05-4b55-b957-b036854c6ec6	no in-scope domains (scope unknown/empty)	0
 1430d211-837f-446c-978f-f818eb960405	Newpharma: not public (confidentialityLevel=Application)	0
 14b2f2ef-0c38-4da8-ae6d-c1e8fa663860	Salto CloudWorks: not open (status=Suspended)	0
 152bc833-04a4-40d2-bdaa-0b31f6161449	Social Deal: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	10
@@ -30,9 +30,9 @@
 1dbab00f-3198-42c0-a9aa-7340d217c25d	Business Insider: rate limit below 5/s (found: 2)	8
 1e325f65-37de-4094-9079-217e27cab00b	WP Engine VDP: rate limit below 5/s (found: 3)	11
 201f8ade-4d93-4d8b-b371-af5ed9d8b837	RIPE NCC: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	3
-23f5d877-7948-4740-830c-393e66753fc4	Monzo Public Bug Bounty Program: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	4
+23f5d877-7948-4740-830c-393e66753fc4	Monzo Public Bug Bounty Program: not open (status=Suspended)	0
 26bdf67c-72e8-44ed-a6bb-8d62a620d76e	My bpost app: not public (confidentialityLevel=Registered)	0
-28e0de63-e932-43cf-8a23-5ea24dabd48f	Uphold: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	24
+28e0de63-e932-43cf-8a23-5ea24dabd48f	Uphold: not open (status=Suspended)	0
 2a8404d4-25b6-45f4-96b5-be2b2aea01d1	Nexuzhealth: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	3
 2b664acb-80d4-4edb-9fcc-bcc562987f92	Dstny: not open (status=Suspended)	0
 2cf03670-6a2d-4ac7-8b1e-2e0d84338204	UZ Leuven: not open (status=Suspended)	0
@@ -150,7 +150,7 @@ b43c8579-c85d-4aee-8d39-61fa4831409d	MLB Vulnerability Disclosure Program: not p
 b962ecba-799e-46b7-a33e-327212bc482e	Exact Vulnerability Disclosure Program: automation ban: [explicit automatic scanning ban] do not use automatic scanners	15
 b98261a6-2339-4325-b00b-008e24b28e88	Kiwa Vulnerability Disclosure Program: rate limit below 5/s (found: 2)	6
 baca9d50-2fd8-427f-bd56-e67f7f058573	BMC: not open (status=Suspended)	0
-badcb3b0-34be-4bd1-9186-7678aa5b5d17	Allegro: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	3
+badcb3b0-34be-4bd1-9186-7678aa5b5d17	Allegro: not open (status=Suspended)	0
 bbc2d49d-6b11-40af-9746-aefa64756928	Yacht: not open (status=Suspended)	0
 bcef9c39-8ad3-48e7-ae20-6cbc9d94b0bb	OneSpan Transaction Cloud Platform: not open (status=Suspended)	0
 bd22f48d-633e-4b26-bf71-e4778d41b247	DataCamp: not open (status=Suspended)	0
@@ -163,7 +163,7 @@ c72bd9b7-72aa-43eb-854f-60cddc0effd7	Allekabels: not public (confidentialityLeve
 c7b0edf5-6702-4c91-923b-d36e4518c9f1	Lightspark Public Bug Bounty: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	13
 cefc1013-9927-4e4a-b306-e5d57f06d34a	eHealth Hub VZN KUL: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	6
 cf95261d-750a-4672-b42e-74825f0d421d	9altitudes - Vulnerability Disclosure Program: not open (status=Suspended)	0
-cfe97e43-8c31-482f-9930-637eaf68658c	Zimmo: not open (status=Suspended)	0
+cfe97e43-8c31-482f-9930-637eaf68658c	Zimmo: not public (confidentialityLevel=Registered)	0
 d108eca8-374c-4e6f-a996-4af69c7bd079	Kruidvat: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	46
 d14eedce-607d-4233-995d-30dbc7de8f23	Delen Private Bank: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	17
 d322e3cf-1325-48cf-8aaf-c1d8d945494d	Hostinger Sprint Program (POV): not open (status=Suspended)	0
@@ -184,7 +184,7 @@ e8b2e8ca-1fb2-4c17-933f-2a1f5cfb7da7	Driessen Vulnerability Disclosure Program: 
 eb340a46-b5b8-4165-b8d8-bc032493e8a6	no in-scope domains (scope unknown/empty)	0
 ecc515cc-c0c1-4a72-966a-ba2baef4d35f	Orbia Responsible Disclosure: rate limit below 5/s (found: 2)	24
 ecf9c610-36eb-47df-8b25-bb496aff8015	Nexuzhealth Web PACS: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	3
-ed04d1ef-1aa3-49dd-92f1-06f50f9756b9	TrueLayer: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	25
+ed04d1ef-1aa3-49dd-92f1-06f50f9756b9	TrueLayer: not open (status=Suspended)	0
 ee2612e7-e188-492f-9bb2-ba48651523de	Intergamma: requires ID verification (Intigriti: submission needs ID for programs with monetary rewards)	25
 ee730db2-80a7-4e75-a2b2-c24c7309dca3	UpCloud Bug Bounty: not public (confidentialityLevel=Application)	0
 ef919950-9ced-48c3-b1f4-2379c43c8ec5	Wärtsilä Vulnerability Disclosure Program: automation ban: [explicit automatic scanning ban] Automated or high‑volume testing is not permit	1
