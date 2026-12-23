@@ -1,8 +1,9 @@
+vfs-global-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	28
+infomaniak-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
 louis-vuitton-malletier-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	1
 telenor-sweden-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	18
 fdj-united-online-betting-gaming-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	32
 ezviz-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	11
-infomaniak-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
 kiteworks-public-bug-bounty-program-1	no in-scope domains (scope unknown/empty)	0
 tencent-bug-bounty-program	no in-scope domains (scope unknown/empty)	0
 vidaxl-services-open-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	38
@@ -15,7 +16,6 @@ expressvpn-bug-bounty-program	requires ID verification (YesWeHack: KYC required 
 dana-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
 toom-baumarkt-gmbh-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	2
 govtech-vulnerability-disclosure-programme-policy	safe harbor not confirmed: [AI implied-safe check: hostile or testing forbidden]	1
-vfs-global-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	27
 zecible-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	20
 boursobank-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 doctolib-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
@@ -23,7 +23,6 @@ harman-international-web-applications	requires ID verification (YesWeHack: KYC r
 mediamarktsaturn-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	11
 outscale	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
 cyberghost-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
-otto-de-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	7
 vincisa-public-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	17
 bug-bounty-program-blablacar	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	57
 onedoc-sa-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
@@ -34,7 +33,6 @@ swiss-post-evoting	no in-scope domains (scope unknown/empty)	0
 atg-public-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 bookbeat	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 private-internet-access-bug-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	6
-teamviewer-bounty-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	4
 moneybox-bug-bounty	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	3
 mon-espace-sante-mes	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	33
 dossier-medical-partage-program	requires ID verification (YesWeHack: KYC required to submit to bug bounty programs)	10
