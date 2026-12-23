@@ -11,7 +11,7 @@ priceline	requires ID verification (HackerOne: ID verification required to submi
 concretecms	no in-scope domains (scope unknown/empty)	0
 spacexsi	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	21
 basecamp	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	5
-slack	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	12
+slack	not open (submission_state=paused)	12
 tinder	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	6
 publitas	not open (submission_state=paused)	0
 coinbase	requires ID verification (HackerOne: ID verification required to submit to bug bounty programs, VDPs exempt)	4

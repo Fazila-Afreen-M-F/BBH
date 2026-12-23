@@ -18695,6 +18695,7 @@ IN:wapa.gallileo-frankfurt.com
 IN:warehouseinsights-qual.deere.com
 IN:warehouseinsights.deere.com
 IN:warmhomesdp.co.uk
+IN:warranty.deere.com
 IN:warrantyelb.apps-qual-vpn.us.e06.c01.johndeerecloud.com
 IN:warrantysystemdevl.deere.com
 IN:warrenweiss.name
