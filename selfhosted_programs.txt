@@ -9,3 +9,8 @@ IN:app.fastmail.com
 OUT:*.user.fm
 OUT:*.fastmailusercontent.com
 OUT:*.fastmailfbl.com
+PROGRAM|simplelogin|https://proton.me/security/bug-bounty
+IN:simplelogin.io
+IN:app.simplelogin.io
+PROGRAM|Patchstack|https://patchstack.com/articles/bug-bounty-guidelines-rules/
+IN:patchstack.com
