@@ -2423,6 +2423,8 @@ def ai_check_ban(snippet, program_name):
         ver = "v4"
     if re.search(r"high[- ]volume|mass scan|significant (?:web )?traffic|impair|degrade|narrow scope|issues found|output from|per second|per minute", snippet, re.I):
         ver = "v8"
+    if re.search(r"without (?:any )?(?:rate.?limit|throttl)", snippet, re.I):
+        ver = "v9"
     cache_key = hashlib.sha256((f"autoban:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
         cached = _AI_CACHE[cache_key]
@@ -2485,6 +2487,7 @@ def ai_check_ban(snippet, program_name):
         "so it is not a ban. 'Traffic limited to N requests per second, automated tools "
         "configured accordingly' is a limit on scanning, not a ban. "
         "True only when ALL scanners or automated tools are forbidden.\n\n"
+        "NOT A BAN (false): 'Prohibited: automated scanning without rate limiting or coordination'. Only UNLIMITED scanning is forbidden, so rate-limited scanning is allowed, even under a prohibited heading.\n\n"
         "Decide the verdict first, then the reason. If the snippet tells the tester not to use scanners or automated tools (for example 'Make use of any kind of automated scanning software' listed under prohibited actions, or 'Using scanners or automated tools' listed under things not to do), is_ban is true. Lists titled prohibited, not allowed, out of scope or do not describe forbidden actions.\n\n"
         "Also answer false if the mention of automation is in an unrelated "
         "context (e.g. CSRF, DoS-only sub-policies, or automated account "

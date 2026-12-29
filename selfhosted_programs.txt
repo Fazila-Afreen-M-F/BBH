@@ -19,3 +19,15 @@ IN:concoursetech.com
 IN:*.concoursetech.com
 PROGRAM|BlancVPN|https://blancvpn.com/doc/bug-bounty-policy
 IN:blancvpn.com
+PROGRAM|Epiture|https://epiture.net/bugs/request
+IN:epiture.net
+IN:portal.epiture.net
+OUT:lg.epiture.net
+OUT:status.epiture.net
+PROGRAM|Smackdab|https://smackdab.com/legal/responsible-disclosure-policy/
+IN:chat.smackdab.ai
+IN:record.smackdab.ai
+OUT:portal.smackdab.ai
+OUT:hr.smackdab.ai
+OUT:aware.smackdab.ai
+OUT:bounty.smackdab.ai
