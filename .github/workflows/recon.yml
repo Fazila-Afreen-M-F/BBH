@@ -562,8 +562,8 @@ jobs:
           echo "Probing $(wc -l < $CHUNK) subdomains in chunk ${{ matrix.chunk }}"
 
           python3 main_scripts/split_insp.py "$CHUNK" main_scripts/inspectiv_scope.txt "$CHUNK.insp" "$CHUNK.oth"
-          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
-          sed -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' 'X-Security-Research: SecurityResearch-oxidizer@wearehackerone.com' > hdr.txt
+          sed -e '/SecurityResearch/d' -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
           : > httpx_results_${{ matrix.chunk }}.txt
           for G in oth insp; do
             [ -s "$CHUNK.$G" ] || continue
@@ -639,8 +639,8 @@ jobs:
           echo "Probing $(wc -l < $CHUNK) subdomains in chunk ${{ matrix.chunk }}"
 
           python3 main_scripts/split_insp.py "$CHUNK" main_scripts/inspectiv_scope.txt "$CHUNK.insp" "$CHUNK.oth"
-          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
-          sed -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' 'X-Security-Research: SecurityResearch-oxidizer@wearehackerone.com' > hdr.txt
+          sed -e '/SecurityResearch/d' -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
           : > httpx_results_${{ matrix.chunk }}.txt
           for G in oth insp; do
             [ -s "$CHUNK.$G" ] || continue
@@ -716,8 +716,8 @@ jobs:
           echo "Probing $(wc -l < $CHUNK) new subdomains in chunk ${{ matrix.chunk }}"
 
           python3 main_scripts/split_insp.py "$CHUNK" main_scripts/inspectiv_scope.txt "$CHUNK.insp" "$CHUNK.oth"
-          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' > hdr.txt
-          sed -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' 'X-Security-Research: SecurityResearch-oxidizer@wearehackerone.com' > hdr.txt
+          sed -e '/SecurityResearch/d' -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
           : > new_live_${{ matrix.chunk }}.txt
           for G in oth insp; do
             [ -s "$CHUNK.$G" ] || continue
