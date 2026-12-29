@@ -2413,6 +2413,17 @@ def _ban_filter(snippet):
     return " ".join(kept)
 
 
+def _permit_lines(text):
+    """Lines that allow scanners/tools, so the AI sees them next to the ban lines."""
+    out = []
+    for x in re.split(r"(?<=[.!?])\s+|\n+", text):
+        if (re.search(r"scann|automat|\btools?\b|burp|\bzap\b|nmap|nuclei|fuzz", x, re.I)
+                and re.search(r"permitted|allowed|\b(?:may|can) use|welcome|acceptable|when used|as long as|requests? (?:per|a) |per second|rps\b", x, re.I)
+                and not re.search(r"\bnot\b|\bno\b|never|prohibit|forbid|don.t|disallow", x, re.I)):
+            out.append(x.strip())
+    return " ".join(out)[:1500]
+
+
 def ai_check_ban(snippet, program_name):
     full = snippet
     snippet = _ban_filter(full)
@@ -2425,6 +2436,10 @@ def ai_check_ban(snippet, program_name):
         ver = "v8"
     if re.search(r"without (?:any )?(?:rate.?limit|throttl)", snippet, re.I):
         ver = "v9"
+    permits = _permit_lines(full)
+    if permits:
+        ver = "v10"
+        snippet += "\n\nPermission lines from the same policy (if they allow scanners under limits, it is NOT a ban, unless another line forbids ALL scanners or automated tools):\n" + permits
     cache_key = hashlib.sha256((f"autoban:{ver}:" + snippet).encode()).hexdigest()
     if cache_key in _AI_CACHE:
         cached = _AI_CACHE[cache_key]
