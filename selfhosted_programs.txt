@@ -14,3 +14,8 @@ IN:simplelogin.io
 IN:app.simplelogin.io
 PROGRAM|Patchstack|https://patchstack.com/articles/bug-bounty-guidelines-rules/
 IN:patchstack.com
+PROGRAM|Concourse Tech|https://www.concoursetech.com/bugbounty
+IN:concoursetech.com
+IN:*.concoursetech.com
+PROGRAM|BlancVPN|https://blancvpn.com/doc/bug-bounty-policy
+IN:blancvpn.com
