@@ -359,6 +359,7 @@ jobs:
       - name: Combine all batch files + apply scope filter
         id: prep
         run: |
+          if [ -f all_subdomains_clean.txt.gz ]; then gunzip -c all_subdomains_clean.txt.gz > all_subdomains_clean.txt; fi
           > all_subdomains_raw.txt
           find batch_artifacts -name "batch_subs_raw.txt" | while read f; do
             cat "$f" >> all_subdomains_raw.txt
@@ -507,9 +508,10 @@ jobs:
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          git add \
-            all_subdomains_clean.txt \
-            new_subdomains.txt || true
+          gzip -9 -c all_subdomains_clean.txt > all_subdomains_clean.txt.gz
+          git rm --cached --ignore-unmatch -q all_subdomains_clean.txt
+          git add -f all_subdomains_clean.txt.gz
+          git add new_subdomains.txt || true
           git diff --staged --quiet || git commit -m "Recon interim $(date +'%Y-%m-%d') — $(wc -l < all_subdomains_clean.txt) subs | $(wc -l < new_subdomains.txt) new"
           for x in 1 2 3 4 5 6 7 8; do
             git push origin data && break
