@@ -1,208 +1,208 @@
 # Iconik
-IN:preview.iconik.cloud
+#IN:preview.iconik.cloud
 
 # Incentify
-IN:breakme.getincentify.com
+#IN:breakme.getincentify.com
 
 
 # Intellistack
-IN:formstack.com
-IN:formstack.io
-IN:formsite.com
-IN:intellistack-streamline.com
-IN:intellistack.io
-IN:intellistack.app
-IN:webmerge.me
-IN:insuresign.com
-IN:fmstk.io
-OUT:intellistack.com
+#IN:formstack.com
+#IN:formstack.io
+#IN:formsite.com
+#IN:intellistack-streamline.com
+#IN:intellistack.io
+#IN:intellistack.app
+#IN:webmerge.me
+#IN:insuresign.com
+#IN:fmstk.io
+#OUT:intellistack.com
 
 # Mojio Force
-IN:forcefleet.com
-IN:force-us-phoenix-production-api.moj.io
-IN:force-us-phoenix-production-identity.moj.io
+#IN:forcefleet.com
+#IN:force-us-phoenix-production-api.moj.io
+#IN:force-us-phoenix-production-identity.moj.io
 
 # Mojio Motion
-IN:*.moj.io
+#IN:*.moj.io
 
 # Razer (Cortex, FIUU, Gold, ID, MIS, Synapse, THX)
-IN:www.razer.com
-IN:deals.razer.com
-IN:mobile.razer.com
-IN:dev.mobile.razer.com
-IN:prerc.mobile.razer.com
-IN:rc.mobile.razer.com
-IN:newprod.mobile.razer.com
-IN:nexus-rc.mobile.razer.com
-IN:maxineapi.razersynapse.com
-IN:cortex-wss.razer.com
-IN:layout.razer.com
-IN:fiuu.com
-IN:*.merchant.razer.com
-IN:*.molpay.com
-IN:*.onlinepayment.com.my
-IN:payment.molthailand.com
-IN:gold.razer.com
-IN:serialonline.molthailand.com
-IN:fortnite.razer.com
-IN:*.mol.com
-IN:*.gold.razer.com
-IN:www.zest.co.th
-IN:id.rgsgame.com
-IN:shop.moonlitoath.com
-IN:api.razer.com
-IN:ec.razer.com
-IN:ec.razerzone.com
-IN:oauth2.razer.com
-IN:oauth2.razerzone.com
-IN:razer-id.razer.com
-IN:razer-otptoken-service.razerapi.com
-IN:pubsub-api.razerapi.com
-IN:*.razerapi.com
-IN:id.razer.com
-IN:razerid.razer.com
-IN:ica.razerapi.com
-IN:csr-sign.razerapi.com
-IN:manifest3.razerapi.com
-IN:razer-otp-sender.razerapi.com
-IN:ekyc.razerapi.com
-IN:razerid.razerzone.com
-IN:api-p1.phoenix.razer.com
-IN:ms-api.razer.com
-IN:ms-staging-api.razer.com
-IN:*.phoenix.razer.com
-IN:razersupport.com
-IN:support.razer.com
-IN:insider.razer.com
-IN:mysupport.razer.com
-IN:razerapi.com
-IN:synapse.razer.com
-IN:careers.razer.com
-IN:developer.razer.com
-IN:dl.razer.com
-IN:press.razer.com
-IN:*.razersynapse.com
-IN:axon.razer.com
-IN:axon-api.razer.com
-IN:chroma.razer.com
-IN:creator.razer.com
-IN:specialforces.razer.com
-IN:blog.razer.com
-IN:contentbuilder.razer.com
-IN:web-create.razer.com
-IN:razer.ai
-IN:zvntrs.com
-IN:www.wyvrn.com
-IN:www.zvntrs.com
-IN:*.thx.com
-OUT:posto-02.merchant.razer.com
+#IN:www.razer.com
+#IN:deals.razer.com
+#IN:mobile.razer.com
+#IN:dev.mobile.razer.com
+#IN:prerc.mobile.razer.com
+#IN:rc.mobile.razer.com
+#IN:newprod.mobile.razer.com
+#IN:nexus-rc.mobile.razer.com
+#IN:maxineapi.razersynapse.com
+#IN:cortex-wss.razer.com
+#IN:layout.razer.com
+#IN:fiuu.com
+#IN:*.merchant.razer.com
+#IN:*.molpay.com
+#IN:*.onlinepayment.com.my
+#IN:payment.molthailand.com
+#IN:gold.razer.com
+#IN:serialonline.molthailand.com
+#IN:fortnite.razer.com
+#IN:*.mol.com
+#IN:*.gold.razer.com
+#IN:www.zest.co.th
+#IN:id.rgsgame.com
+#IN:shop.moonlitoath.com
+#IN:api.razer.com
+#IN:ec.razer.com
+#IN:ec.razerzone.com
+#IN:oauth2.razer.com
+#IN:oauth2.razerzone.com
+#IN:razer-id.razer.com
+#IN:razer-otptoken-service.razerapi.com
+#IN:pubsub-api.razerapi.com
+#IN:*.razerapi.com
+#IN:id.razer.com
+#IN:razerid.razer.com
+#IN:ica.razerapi.com
+#IN:csr-sign.razerapi.com
+#IN:manifest3.razerapi.com
+#IN:razer-otp-sender.razerapi.com
+#IN:ekyc.razerapi.com
+#IN:razerid.razerzone.com
+#IN:api-p1.phoenix.razer.com
+#IN:ms-api.razer.com
+#IN:ms-staging-api.razer.com
+#IN:*.phoenix.razer.com
+#IN:razersupport.com
+#IN:support.razer.com
+#IN:insider.razer.com
+#IN:mysupport.razer.com
+#IN:razerapi.com
+#IN:synapse.razer.com
+#IN:careers.razer.com
+#IN:developer.razer.com
+#IN:dl.razer.com
+#IN:press.razer.com
+#IN:*.razersynapse.com
+#IN:axon.razer.com
+#IN:axon-api.razer.com
+#IN:chroma.razer.com
+#IN:creator.razer.com
+#IN:specialforces.razer.com
+#IN:blog.razer.com
+#IN:contentbuilder.razer.com
+#IN:web-create.razer.com
+#IN:razer.ai
+#IN:zvntrs.com
+#IN:www.wyvrn.com
+#IN:www.zvntrs.com
+#IN:*.thx.com
+#OUT:posto-02.merchant.razer.com
 
 # Fable
-IN:fable.co
-IN:api.fable.co
+#IN:fable.co
+#IN:api.fable.co
 
 # Everand
-IN:www.everand.com
-IN:*.everand.com
+#IN:www.everand.com
+#IN:*.everand.com
 
 # ftrack
-IN:audit1.ftrackapp.com
-IN:audit2.ftrackapp.com
+#IN:audit1.ftrackapp.com
+#IN:audit2.ftrackapp.com
 
 # Veritone Aiware
-IN:desktop.us-gov-1.veritone.com
+#IN:desktop.us-gov-1.veritone.com
 
 # Zadara
-IN:ccvm-cyxtera-08.zadarastorage.com
-IN:compute-cyxtera-08.zadara.com
-OUT:manage.zadarastorage.com
-OUT:ccvm-zc-us-east-01.zadarastorage.com
+#IN:ccvm-cyxtera-08.zadarastorage.com
+#IN:compute-cyxtera-08.zadara.com
+#OUT:manage.zadarastorage.com
+#OUT:ccvm-zc-us-east-01.zadarastorage.com
 
 # Zype
-IN:admin.zype.com
+#IN:admin.zype.com
 
 # Celtx
-IN:devprod.celtx.com
-IN:games.celtx.com
-OUT:devtest.celtx.com
-OUT:support.celtx.com
-OUT:gemsupport.celtx.com
+#IN:devprod.celtx.com
+#IN:games.celtx.com
+#OUT:devtest.celtx.com
+#OUT:support.celtx.com
+#OUT:gemsupport.celtx.com
 
 # Broadbean
-IN:www.adcourier.com
-IN:search.adcourier.com
-IN:api.adcourier.com
-IN:oauth.adcourier.com
-IN:panel.adcourier.com
-IN:aplitrak.com
+#IN:www.adcourier.com
+#IN:search.adcourier.com
+#IN:api.adcourier.com
+#IN:oauth.adcourier.com
+#IN:panel.adcourier.com
+#IN:aplitrak.com
 
 # A Place for Mom
-IN:www.senioradvisor.com
-IN:seniorszen.com
-IN:apfmtestlab.com
-IN:www.aplaceformom.com
-IN:apireviews.aplaceformom.com
-IN:www.nursinghomes.com
-IN:www.alzheimers.net
-IN:www.assistedliving.com
-IN:www.agingcare.com
-IN:www.caregivers.com
-IN:www.veteranaid.org
-IN:partnercentral.aplaceformom.com
-IN:www.tomorrows.co.uk
-IN:www.carehome.co.uk
-IN:www.daynurseries.co.uk
-IN:www.homecare.co.uk
+#IN:www.senioradvisor.com
+#IN:seniorszen.com
+#IN:apfmtestlab.com
+#IN:www.aplaceformom.com
+#IN:apireviews.aplaceformom.com
+#IN:www.nursinghomes.com
+#IN:www.alzheimers.net
+#IN:www.assistedliving.com
+#IN:www.agingcare.com
+#IN:www.caregivers.com
+#IN:www.veteranaid.org
+#IN:partnercentral.aplaceformom.com
+#IN:www.tomorrows.co.uk
+#IN:www.carehome.co.uk
+#IN:www.daynurseries.co.uk
+#IN:www.homecare.co.uk
 
 # ServiceTitan
-IN:api-integration.servicetitan.io
-IN:integration.servicetitan.com
-IN:auth-integration.servicetitan.io
-IN:developer.servicetitan.io
-IN:myhost1111.portalnext.servicetitan.com
-IN:myhost2222.portalnext.servicetitan.com
-IN:enterprise-hub-stage.servicetitan.com
-OUT:help.servicetitan.com
+#IN:api-integration.servicetitan.io
+#IN:integration.servicetitan.com
+#IN:auth-integration.servicetitan.io
+#IN:developer.servicetitan.io
+#IN:myhost1111.portalnext.servicetitan.com
+#IN:myhost2222.portalnext.servicetitan.com
+#IN:enterprise-hub-stage.servicetitan.com
+#OUT:help.servicetitan.com
 
 # Slickdeals
-IN:slickdeals.net
-IN:api-android.slickdeals.net
-IN:daily.slickdeals.net
-IN:money.slickdeals.net
-IN:api-ios.slickdeals.net
-IN:api-ext.slickdeals.net
-OUT:redeem.slickdeals.net
+#IN:slickdeals.net
+#IN:api-android.slickdeals.net
+#IN:daily.slickdeals.net
+#IN:money.slickdeals.net
+#IN:api-ios.slickdeals.net
+#IN:api-ext.slickdeals.net
+#OUT:redeem.slickdeals.net
 
 # SlideShare
-IN:slideshare.net
-IN:*.slideshare.net
+#IN:slideshare.net
+#IN:*.slideshare.net
 
 # Suralink
-IN:stage.suralink.com
-IN:autoban.suralink.com
-IN:auth-gateway-stage.suralink.com
-IN:auth-stage.suralink.com
-IN:automation-stage.suralink.com
-IN:securefiles-stage.suralink.com
-IN:securefilesharing-stage.suralink.com
-IN:api-stage.suralink.com
-IN:mcp-stage.suralink.ai
+#IN:stage.suralink.com
+#IN:autoban.suralink.com
+#IN:auth-gateway-stage.suralink.com
+#IN:auth-stage.suralink.com
+#IN:automation-stage.suralink.com
+#IN:securefiles-stage.suralink.com
+#IN:securefilesharing-stage.suralink.com
+#IN:api-stage.suralink.com
+#IN:mcp-stage.suralink.ai
 
 # Upside (VDP)
-IN:upside.com
-IN:getupside.com
-IN:upside-services.com
-IN:dashboard.upside.com
+#IN:upside.com
+#IN:getupside.com
+#IN:upside-services.com
+#IN:dashboard.upside.com
 
 # Scribd
-IN:scribd.com
-IN:*.scribd.com
+#IN:scribd.com
+#IN:*.scribd.com
 
 # 7Shifts
-IN:app.7shifts.com
-IN:oauth.7shifts.com
-IN:login.7shifts.com
-IN:api.7shifts.com
-IN:files.7shifts.com
-IN:gql.7shifts.com
-IN:phx-ws.7shifts.com
+#IN:app.7shifts.com
+#IN:oauth.7shifts.com
+#IN:login.7shifts.com
+#IN:api.7shifts.com
+#IN:files.7shifts.com
+#IN:gql.7shifts.com
+#IN:phx-ws.7shifts.com
