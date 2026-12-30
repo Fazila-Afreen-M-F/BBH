@@ -476,7 +476,8 @@ jobs:
           echo "total_subs=$total" >> $GITHUB_OUTPUT
 
           # Split into 10 chunks for parallel httpx
-          split -n l/512 -a 3 all_subdomains_clean.txt httpx_chunk_
+          shuf all_subdomains_clean.txt > shuffled_subs.txt
+          split -n l/512 -a 3 shuffled_subs.txt httpx_chunk_
           i=1
           for chunk in httpx_chunk_*; do
             mv "$chunk" "httpx_chunk_${i}.txt"
