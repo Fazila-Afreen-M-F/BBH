@@ -683,84 +683,9 @@ jobs:
           path: httpx_results_${{ matrix.chunk }}.txt
           retention-days: 7
 
-  # ── PROBE NEW SUBDOMAINS PARALLEL: 10 jobs, each probes 1/10th of new subs ─
-  probe_new_subdomains_parallel:
-    needs: combine_and_probe
-    if: ${{ !cancelled() && needs.combine_and_probe.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-    strategy:
-      fail-fast: false
-      max-parallel: 10
-      matrix:
-        chunk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    steps:
-      - name: Download new_subdomains chunks
-        uses: actions/download-artifact@v4
-        with:
-          name: new-subdomains-chunks
-
-      - name: Checkout main (split_insp.py, inspectiv_scope.txt)
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          path: main_scripts
-          fetch-depth: 1
-
-      - name: Install httpx
-        run: for i in 1 2 3 4 5; do go install github.com/projectdiscovery/httpx/cmd/httpx@latest && break; sleep 20; done; test -x "$(go env GOPATH)/bin/httpx"
-
-      - name: Probe new_sub chunk ${{ matrix.chunk }}
-        run: |
-          export PATH=$PATH:$(go env GOPATH)/bin
-          CHUNK="new_sub_chunk_${{ matrix.chunk }}.txt"
-
-          if [ ! -s "$CHUNK" ]; then
-            echo "New-sub chunk ${{ matrix.chunk }} is empty, skipping"
-            touch new_live_${{ matrix.chunk }}.txt
-            exit 0
-          fi
-
-          echo "Probing $(wc -l < $CHUNK) new subdomains in chunk ${{ matrix.chunk }}"
-
-          python3 main_scripts/split_insp.py "$CHUNK" main_scripts/inspectiv_scope.txt "$CHUNK.insp" "$CHUNK.oth"
-          printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' 'X-Security-Research: SecurityResearch-oxidizer@wearehackerone.com' > hdr.txt
-          sed -e '/SecurityResearch/d' -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
-          : > new_live_${{ matrix.chunk }}.txt
-          for G in oth insp; do
-            [ -s "$CHUNK.$G" ] || continue
-            if [ "$G" = insp ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
-            HARGS=()
-            while IFS= read -r hl; do HARGS+=(-H "$hl"); done < "$HF"
-            httpx -l "$CHUNK.$G" \
-              -silent \
-              -timeout 15 \
-              -retries 1 \
-              -rl 1 \
-              -threads 25 \
-              -mc 200,201,301,302,303,401,403,404,405,500 \
-              "${HARGS[@]}" \
-              -status-code \
-              -hash sha256 \
-              -no-color \
-              -o new_live_${{ matrix.chunk }}.txt.$G || true
-            [ -f new_live_${{ matrix.chunk }}.txt.$G ] && cat new_live_${{ matrix.chunk }}.txt.$G >> new_live_${{ matrix.chunk }}.txt
-          done
-
-          echo "New-sub chunk ${{ matrix.chunk }} live: $(wc -l < new_live_${{ matrix.chunk }}.txt)"
-
-      - name: Upload new-sub probe results
-        uses: actions/upload-artifact@v4
-        with:
-          name: new-live-results-${{ matrix.chunk }}
-          path: new_live_${{ matrix.chunk }}.txt
-          retention-days: 7
-
   # ── FINALIZE: merge all httpx results, commit live_hosts ───────────────────
   finalize:
-    needs: [combine_and_probe, httpx_parallel, httpx_parallel_2, probe_new_subdomains_parallel]
+    needs: [combine_and_probe, httpx_parallel, httpx_parallel_2]
     if: ${{ !cancelled() && needs.combine_and_probe.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -786,12 +711,6 @@ jobs:
         with:
           path: httpx_results
           pattern: httpx-results-*
-
-      - name: Download new-sub probe results
-        uses: actions/download-artifact@v4
-        with:
-          path: new_live_results
-          pattern: new-live-results-*
 
       - name: Merge httpx results + build live_hosts
         run: |
@@ -823,11 +742,10 @@ jobs:
           echo "405 hosts:  $(wc -l < live_hosts_405.txt)"
           echo "500 hosts:  $(wc -l < live_hosts_500.txt)"
 
-      - name: Merge new-sub probe results
+      - name: Build new live hosts from httpx results
         run: |
-          find new_live_results -name "new_live_*.txt" | xargs cat 2>/dev/null | \
-            grep -E '\[200\]|\[201\]|\[301\]|\[302\]|\[303\]|\[401\]|\[403\]' | \
-            awk '{print $1}' | sort -u > new_live_hosts.txt || true
+          touch new_subdomains.txt
+          awk 'NR==FNR {n[$1]=1; next} {h=$1; sub(/^https?:\/\//,"",h); sub(/[:\/].*$/,"",h); if (h in n) print $1}' new_subdomains.txt <(grep -E '\[(200|201|301|302|303|401|403)\]' httpx_full.txt) | sort -u > new_live_hosts.txt || true
           echo "New live hosts: $(wc -l < new_live_hosts.txt)"
 
       - name: Install tldextract
