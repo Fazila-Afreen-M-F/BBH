@@ -11,6 +11,11 @@ name: Recon
 
 on:
   workflow_dispatch:
+    inputs:
+      reuse_run:
+        description: Old run ID to reuse subdomain batches from
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -131,6 +136,7 @@ jobs:
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     needs: prepare
+    if: ${{ !inputs.reuse_run }}
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -322,6 +328,8 @@ jobs:
         with:
           path: batch_artifacts
           pattern: batch-subs-*
+          run-id: ${{ inputs.reuse_run || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Download vetting results
         uses: actions/download-artifact@v4
@@ -524,7 +532,7 @@ jobs:
   # ── HTTPX PARALLEL: 10 jobs, each probes 1/10th of subdomains ──────────────
   httpx_parallel:
     needs: combine_and_probe
-    if: needs.combine_and_probe.result == 'success'
+    if: ${{ !cancelled() && needs.combine_and_probe.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -678,7 +686,7 @@ jobs:
   # ── PROBE NEW SUBDOMAINS PARALLEL: 10 jobs, each probes 1/10th of new subs ─
   probe_new_subdomains_parallel:
     needs: combine_and_probe
-    if: needs.combine_and_probe.result == 'success'
+    if: ${{ !cancelled() && needs.combine_and_probe.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
