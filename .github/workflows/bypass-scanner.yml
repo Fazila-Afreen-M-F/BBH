@@ -25,9 +25,8 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     outputs:
       has_hosts: ${{ steps.split.outputs.has_hosts }}
-      num_batches: ${{ steps.split.outputs.num_batches }}
-      batches: ${{ steps.split.outputs.batches }}
-      mode: ${{ steps.split.outputs.mode }}
+      round: ${{ steps.split.outputs.round }}
+      total_rounds: ${{ steps.split.outputs.total_rounds }}
     steps:
       - name: Checkout domains branch
         uses: actions/checkout@v4
@@ -68,127 +67,60 @@ jobs:
 
           echo "Full 403 list: $(wc -l < live_hosts_403.txt)"
 
-      - name: Compute window
+      - name: Compute round
         id: split
         run: |
-          target_per_batch=25
-          max_batches=256
-          chunk_size=$(( target_per_batch * max_batches ))
-          touch leftover_hosts_bypass.txt
-          if [ -s leftover_hosts_bypass.txt ]; then
-            head -n "$chunk_size" leftover_hosts_bypass.txt > 403_chunk.txt
-            lt=$(wc -l < 403_chunk.txt)
-            nb=$(( (lt + target_per_batch - 1) / target_per_batch ))
-            echo "Leftover mode: $(wc -l < leftover_hosts_bypass.txt) hosts waiting, $lt this trigger, $nb batches of 25"
-            echo "mode=leftover" >> $GITHUB_OUTPUT
-            echo "has_hosts=true" >> $GITHUB_OUTPUT
-            echo "num_batches=$nb" >> $GITHUB_OUTPUT
-            echo "batches=$(seq 1 $nb | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-          echo "mode=hosts" >> $GITHUB_OUTPUT
+          touch bypass_hosts_hash.txt bypass_round.txt bypass_total_rounds.txt
           full_total=$(wc -l < live_hosts_403.txt)
-          touch weekend_offset_bypass.txt weekend_progress_bypass.txt weekend_total_bypass.txt weekend_lasthash_bypass.txt
           if [ "$full_total" -eq 0 ]; then
             echo "has_hosts=false" >> $GITHUB_OUTPUT
-            echo "batches=[]" >> $GITHUB_OUTPUT
-            echo "num_batches=0" >> $GITHUB_OUTPUT
+            echo "round=0" >> $GITHUB_OUTPUT
+            echo "total_rounds=0" >> $GITHUB_OUTPUT
             exit 0
           fi
           full_hash=$(sort live_hosts_403.txt | sha256sum | cut -d' ' -f1)
-          touch weekend_lasthash_bypass.txt
-          prior_done=$(cut -d: -f1 weekend_progress_bypass.txt | sort -un | grep -c . || true)
-          if [ "$full_total" -le "$chunk_size" ] && [ "$prior_done" -eq 0 ] && [ "$full_hash" = "$(cat weekend_lasthash_bypass.txt 2>/dev/null)" ]; then
-            echo "No new hosts since last full scan - skipping until recon finds new hosts"
-            echo "has_hosts=false" >> $GITHUB_OUTPUT
-            echo "batches=[]" >> $GITHUB_OUTPUT
-            echo "num_batches=0" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-          offset=$(cat weekend_offset_bypass.txt 2>/dev/null)
-          if [ -z "$offset" ] || [ "$offset" -gt "$full_total" ]; then
-            offset=1
-          fi
-          touch weekend_total_bypass.txt
-          frozen=$(cat weekend_total_bypass.txt 2>/dev/null)
-          if [ "$prior_done" -gt 0 ] && [ -n "$frozen" ]; then
-            total=$(echo "$frozen" | cut -d: -f1)
-            num_batches=$(echo "$frozen" | cut -d: -f2)
-            chunk_end=$(( offset + total - 1 ))
-          else
-            chunk_end=$(( offset + chunk_size - 1 ))
-            if [ "$chunk_end" -gt "$full_total" ]; then
-              chunk_end=$full_total
-            fi
-            sed -n "${offset},${chunk_end}p" live_hosts_403.txt > 403_chunk.txt
-            total=$(wc -l < 403_chunk.txt)
-            num_batches=$(( (total + target_per_batch - 1) / target_per_batch ))
-            if [ "$num_batches" -gt $max_batches ]; then num_batches=$max_batches; fi
-            if [ "$num_batches" -lt 1 ]; then num_batches=1; fi
-            echo "${total}:${num_batches}" > weekend_total_bypass.txt
-          fi
-          sed -n "${offset},${chunk_end}p" live_hosts_403.txt > 403_chunk.txt
-          done_batches=$(cut -d: -f1 weekend_progress_bypass.txt | sort -un)
-          if [ -z "$done_batches" ]; then
-            batches=$(seq 1 "$num_batches" | jq -R . | jq -sc .)
-          else
-            batches=$(seq 1 "$num_batches" | grep -vFx "$done_batches" | jq -R . | jq -sc . 2>/dev/null || echo "[]")
-          fi
-          if [ "$(echo "$done_batches" | grep -c .)" -ge "$num_batches" ] && [ -n "$done_batches" ]; then
-            echo "Chunk fully done, advancing offset"
-            new_offset=$(( chunk_end + 1 ))
-            if [ "$new_offset" -gt "$full_total" ]; then new_offset=1; fi
-            echo "$new_offset" > weekend_offset_bypass.txt
-            > weekend_progress_bypass.txt
-            > weekend_total_bypass.txt
-            if [ "$new_offset" -eq 1 ]; then
-              lap_finished=1
-              batches="[]"
-              num_batches=0
-            else
-              offset=$new_offset
-              chunk_end=$(( offset + chunk_size - 1 ))
-              if [ "$chunk_end" -gt "$full_total" ]; then chunk_end=$full_total; fi
-              sed -n "${offset},${chunk_end}p" live_hosts_403.txt > 403_chunk.txt
-              total=$(wc -l < 403_chunk.txt)
-              num_batches=$(( (total + target_per_batch - 1) / target_per_batch ))
-              if [ "$num_batches" -gt $max_batches ]; then num_batches=$max_batches; fi
-              if [ "$num_batches" -lt 1 ]; then num_batches=1; fi
-              echo "${total}:${num_batches}" > weekend_total_bypass.txt
-              batches=$(seq 1 "$num_batches" | jq -R . | jq -sc .)
-            fi
+          stored_hash=$(cat bypass_hosts_hash.txt 2>/dev/null)
+          if [ "$full_hash" != "$stored_hash" ]; then
+            echo "Host list changed - rebuilding plan"
+            python3 checker/split_by_program.py live_hosts_403.txt checker/domain_program_map.csv checker/selfhosted_programs.txt plan
+            rounds=$(ls plan | sed 's/.*_round//; s/[.]txt//' | sort -n | tail -1)
+            tar czf bypass_plan.tar.gz plan
+            echo "$full_hash" > bypass_hosts_hash.txt
+            echo "1" > bypass_round.txt
+            echo "$rounds" > bypass_total_rounds.txt
+            git rm -q --ignore-unmatch 'bypass_leftover_lane*.txt' 'bypass_done_lane*.txt'
             git config --global user.email "bugbountybot@github.com"
             git config --global user.name "BugBountyBot"
-            if [ "$new_offset" -eq 1 ]; then
-              echo "$full_hash" > weekend_lasthash_bypass.txt
-              echo "Full lap completed for bypass - hash stamped, will skip until new hosts appear"
-              echo "$(date +'%Y-%U')" > lap_done_bypass.txt
-            fi
-            git add weekend_offset_bypass.txt weekend_progress_bypass.txt weekend_lasthash_bypass.txt lap_done_bypass.txt weekend_total_bypass.txt 2>/dev/null || git add weekend_offset_bypass.txt weekend_progress_bypass.txt lap_done_bypass.txt weekend_total_bypass.txt
-            git diff --staged --quiet || git commit -m "Advance bypass scan window $(date +'%Y-%m-%d %H:%M')"
+            git add -f bypass_plan.tar.gz bypass_hosts_hash.txt bypass_round.txt bypass_total_rounds.txt
+            git diff --staged --quiet || git commit -m "Bypass: new plan $(date +'%Y-%m-%d %H:%M')"
             for x in 1 2 3 4 5 6 7 8; do
               git push origin data && break
               git fetch origin data
               git rebase origin/data || { git rebase --abort 2>/dev/null; git reset --hard origin/data; }
               sleep $((x * 5))
-              [ "$x" -eq 8 ] && echo "::warning::offset push failed for bypass"
+              [ "$x" -eq 8 ] && echo "::warning::plan push failed"
             done
+          else
+            echo "Host list unchanged - reusing stored plan"
+            tar xzf bypass_plan.tar.gz
           fi
-          if [ "${lap_finished:-0}" = "1" ]; then echo "has_hosts=false" >> $GITHUB_OUTPUT; else echo "has_hosts=true" >> $GITHUB_OUTPUT; fi
-          echo "batches=$batches" >> $GITHUB_OUTPUT
-          echo "num_batches=$num_batches" >> $GITHUB_OUTPUT
-          echo "Bypass: $total hosts this window, $num_batches batches, remaining: $(echo "$batches" | jq 'length')"
+          round=$(cat bypass_round.txt)
+          rounds=$(cat bypass_total_rounds.txt)
+          if [ "$round" -le "$rounds" ]; then echo "has_hosts=true" >> $GITHUB_OUTPUT; else echo "has_hosts=false" >> $GITHUB_OUTPUT; fi
+          echo "round=$round" >> $GITHUB_OUTPUT
+          echo "total_rounds=$rounds" >> $GITHUB_OUTPUT
+          echo "Round $round / $rounds"
 
-      - name: Upload chunk host list
+      - name: Upload plan chunks
         uses: actions/upload-artifact@v4
         with:
-          name: bypass-chunk
-          path: 403_chunk.txt
+          name: bypass-chunks
+          path: plan/*.txt
           retention-days: 7
 
   scan:
     needs: prepare
-    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+    if: needs.prepare.outputs.has_hosts == 'true'
     runs-on: ${{ github.event.inputs.runner == 'self-hosted' && fromJson('["self-hosted","linux","x64"]') || 'ubuntu-latest' }}
     timeout-minutes: 420
     env:
@@ -197,7 +129,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        batch: ${{ fromJson(needs.prepare.outputs.batches) }}
+        lane: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
     steps:
       - name: Checkout main branch script
         uses: actions/checkout@v4
@@ -209,27 +141,26 @@ jobs:
       - name: Download chunk host list
         uses: actions/download-artifact@v4
         with:
-          name: bypass-chunk
+          name: bypass-chunks
 
-      - name: Slice leftover hosts for this batch
-        if: needs.prepare.outputs.mode == 'leftover'
-        run: |
-          start=$(( (${{ matrix.batch }} - 1) * 25 + 1 ))
-          end=$(( ${{ matrix.batch }} * 25 ))
-          sed -n "${start},${end}p" 403_chunk.txt > input_403.txt
-          echo "Leftover batch ${{ matrix.batch }}: $(wc -l < input_403.txt) hosts"
+      - name: Checkout data branch (leftover carry)
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: carry
+          fetch-depth: 1
 
-      - name: Slice hosts for this batch
-        if: needs.prepare.outputs.mode != 'leftover'
+      - name: Select lane round file
         run: |
-          total=$(wc -l < 403_chunk.txt)
-          num_batches=${{ needs.prepare.outputs.num_batches }}
-          batch_num=${{ matrix.batch }}
-          batch_size=$(( (total + num_batches - 1) / num_batches ))
-          start=$(( (batch_num - 1) * batch_size + 1 ))
-          end=$(( batch_num * batch_size ))
-          sed -n "${start},${end}p" 403_chunk.txt > input_403.txt
-          echo "Batch $batch_num/$num_batches: $(wc -l < input_403.txt) hosts"
+          L="${{ matrix.lane }}"
+          LEFT="carry/bypass_leftover_lane${L}.txt"
+          if [ -s "$LEFT" ]; then
+            cp "$LEFT" input_403.txt
+          else
+            CHUNK="lane${L}_round${{ needs.prepare.outputs.round }}.txt"
+            if [ "$(cat "carry/bypass_done_lane${L}.txt" 2>/dev/null)" != "${{ needs.prepare.outputs.round }}" ] && [ -s "$CHUNK" ]; then cp "$CHUNK" input_403.txt; else touch input_403.txt; fi
+          fi
+          echo "Lane $L round ${{ needs.prepare.outputs.round }}: $(wc -l < input_403.txt) hosts"
 
       - name: Pre-filter dead hosts
         run: |
@@ -238,11 +169,32 @@ jobs:
           mv input_oth.txt input_403.txt
           printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' 'X-Security-Research: SecurityResearch-oxidizer@wearehackerone.com' > hdr.txt
           sed -e '/SecurityResearch/d' -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+          touch leftover_hosts.txt
+          PREBUDGET=3600
+          PRESTART=$(date +%s)
+          CUTOFF=0
           for g in input_403.txt input_insp.txt; do
             [ -s "$g" ] || continue
             if [ "$g" = input_insp.txt ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
-            cat "$g" | HF="$HF" xargs -P 1 -I @@H@@ bash -c 'code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "@@H@@" 2>/dev/null || echo 000); if [ "$code" != "000" ]; then echo "@@H@@"; fi' > live_tmp.txt || true
-            if [ -s live_tmp.txt ]; then mv live_tmp.txt "$g"; fi
+            > live_tmp.txt
+            > unchecked_tmp.txt
+            while IFS= read -r host; do
+              [ -z "$host" ] && continue
+              if [ "$CUTOFF" = "1" ]; then
+                echo "$host" >> unchecked_tmp.txt
+                continue
+              fi
+              if [ $(( $(date +%s) - PRESTART )) -ge "$PREBUDGET" ]; then
+                CUTOFF=1
+                echo "::warning::pre-filter hit its time budget, remaining hosts go to leftover unchecked"
+                echo "$host" >> unchecked_tmp.txt
+                continue
+              fi
+              code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "$host" 2>/dev/null || echo 000)
+              [ "$code" != "000" ] && echo "$host" >> live_tmp.txt
+            done < "$g"
+            if [ -s live_tmp.txt ]; then mv live_tmp.txt "$g"; else > "$g"; fi
+            if [ -s unchecked_tmp.txt ]; then cat unchecked_tmp.txt >> leftover_hosts.txt; fi
           done
 
       - name: Get week number
@@ -290,7 +242,6 @@ jobs:
           split -l 5 -d -a 4 input_403.txt hchunk_
           split -l 5 -d -a 4 input_insp.txt ichunk_
           : > results.txt
-          : > leftover_hosts.txt
           BUDGET=20700
           BUDGET_START=$(date +%s)
           for c in hchunk_* ichunk_*; do
@@ -364,48 +315,36 @@ jobs:
           server_port: 465
           username: ${{ secrets.EMAIL_USER }}
           password: ${{ secrets.EMAIL_PASS }}
-          subject: "[403 Bypass ${{ matrix.batch }}] ${{ steps.check.outputs.count }} New Finding(s)"
+          subject: "[403 Bypass lane ${{ matrix.lane }}] ${{ steps.check.outputs.count }} New Finding(s)"
           body: file://new_results_detailed.txt
           to: ${{ secrets.EMAIL_TO }}
           from: BugBountyBot
 
-      - name: Mark batch complete
-        if: success() && needs.prepare.outputs.mode != 'leftover'
-        run: echo "${{ matrix.batch }}" > batch_marker.txt
+      - name: Mark lane complete
+        if: success()
+        run: echo "${{ matrix.lane }}" > lane_marker.txt
 
-      - name: Mark leftover batch complete
-        if: success() && needs.prepare.outputs.mode == 'leftover'
-        run: echo "${{ matrix.batch }}" > batch_marker_left.txt
-
-      - name: Upload batch completion marker
-        if: success() && needs.prepare.outputs.mode != 'leftover'
-        uses: actions/upload-artifact@v4
-        with:
-          name: batch-marker-bypass-${{ matrix.batch }}
-          path: batch_marker.txt
-          retention-days: 1
-
-      - name: Upload batch findings
+      - name: Upload lane completion marker
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: batch-findings-bypass-${{ matrix.batch }}
+          name: lane-marker-bypass-${{ matrix.lane }}
+          path: lane_marker.txt
+          retention-days: 1
+
+      - name: Upload lane findings
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lane-findings-bypass-${{ matrix.lane }}
           path: results.txt
           retention-days: 1
 
-      - name: Upload leftover batch completion marker
-        if: success() && needs.prepare.outputs.mode == 'leftover'
-        uses: actions/upload-artifact@v4
-        with:
-          name: batch-marker-bypassleft-${{ matrix.batch }}
-          path: batch_marker_left.txt
-          retention-days: 1
-
-      - name: Upload leftover hosts for carry-over
+      - name: Upload leftover hosts for this lane
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: leftover-bypass-${{ matrix.batch }}
+          name: leftover-bypass-${{ matrix.lane }}
           path: leftover_hosts.txt
           retention-days: 2
           if-no-files-found: ignore
@@ -422,64 +361,76 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
-      - name: Download markers
+      - name: Download lane markers
         uses: actions/download-artifact@v4
         with:
           path: markers
-          pattern: batch-marker-bypass-*
+          pattern: lane-marker-bypass-*
           continue-on-error: true
 
-      - name: Download findings
+      - name: Download lane findings
         uses: actions/download-artifact@v4
         with:
           path: findings
-          pattern: batch-findings-bypass-*
+          pattern: lane-findings-bypass-*
           continue-on-error: true
 
-      - name: Download bypass leftover hosts
+      - name: Download lane leftovers
         uses: actions/download-artifact@v4
         with:
           path: leftover_in
           pattern: leftover-bypass-*
         continue-on-error: true
 
-      - name: Download bypass leftover-mode markers
-        uses: actions/download-artifact@v4
-        with:
-          path: left_markers
-          pattern: batch-marker-bypassleft-*
-        continue-on-error: true
-
-      - name: Merge progress + seen findings
+      - name: Merge progress, seen findings, leftovers, advance round
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          touch weekend_progress_bypass.txt weekend_offset_bypass.txt seen_findings_bypass.txt weekend_total_bypass.txt
-          for d in markers/batch-marker-bypass-*; do
-            [ -d "$d" ] || continue
-            num=$(basename "$d" | sed -E 's/^batch-marker-bypass-([0-9]+)$/\1/')
-            echo "$num" >> weekend_progress_bypass.txt
-          done
-          sort -un weekend_progress_bypass.txt -o weekend_progress_bypass.txt
-          for d in findings/batch-findings-bypass-*; do
+          touch bypass_round.txt bypass_total_rounds.txt seen_findings_bypass.txt
+
+          lanes_done=0
+          for d in markers/lane-marker-bypass-*; do [ -d "$d" ] && lanes_done=$((lanes_done+1)); done
+
+          for d in findings/lane-findings-bypass-*; do
             [ -d "$d" ] && [ -f "$d/results.txt" ] && cat "$d/results.txt" >> seen_findings_bypass.txt
           done
           sort -u seen_findings_bypass.txt -o seen_findings_bypass.txt
-          echo "Done: $(wc -l < weekend_progress_bypass.txt) / ${{ needs.prepare.outputs.num_batches }}"
-          touch weekend_total_bypass.txt lap_done_bypass.txt
-          MODE="${{ needs.prepare.outputs.mode }}"
-          touch leftover_hosts_bypass.txt
-          if [ "$MODE" = "leftover" ]; then
-            ls left_markers 2>/dev/null | sed -E 's/^batch-marker-bypassleft-([0-9]+)$/\1/' > done_left.txt
-            awk 'FILENAME==ARGV[1]{d[$1]=1;next} !((int((FNR-1)/25)+1) in d)' done_left.txt leftover_hosts_bypass.txt > leftover_kept.txt
-            mv leftover_kept.txt leftover_hosts_bypass.txt
-          fi
-          for d in leftover_in/leftover-bypass-*; do
-            [ -f "$d/leftover_hosts.txt" ] && cat "$d/leftover_hosts.txt" >> leftover_hosts_bypass.txt
+
+          touch bypass_hosts_hash.txt bypass_hosts_hash_prev.txt
+          PLAN_CHANGED=0
+          [ "$(cat bypass_hosts_hash.txt 2>/dev/null)" != "$(cat bypass_hosts_hash_prev.txt 2>/dev/null)" ] && PLAN_CHANGED=1
+          cp bypass_hosts_hash.txt bypass_hosts_hash_prev.txt
+
+          total_leftover=0
+          for L in $(seq 1 20); do
+            f="leftover_in/leftover-bypass-${L}/leftover_hosts.txt"
+            out="bypass_leftover_lane${L}.txt"
+            if [ -d "markers/lane-marker-bypass-${L}" ]; then cat bypass_round.txt > "bypass_done_lane${L}.txt"; rm -f "$out"; fi
+            if [ "$PLAN_CHANGED" = "1" ]; then
+              rm -f "$out"
+            fi
+            if [ -f "$f" ] && [ -s "$f" ]; then
+              cp "$f" "$out"
+              total_leftover=$(( total_leftover + $(wc -l < "$f") ))
+            elif [ ! -d "leftover_in/leftover-bypass-${L}" ] && [ "$PLAN_CHANGED" != "1" ] && [ -s "$out" ]; then
+              total_leftover=$(( total_leftover + $(wc -l < "$out") ))
+            fi
           done
-          awk '!s[$0]++' leftover_hosts_bypass.txt > leftover_dedup.txt && mv leftover_dedup.txt leftover_hosts_bypass.txt
-          echo "leftover_hosts_bypass.txt: $(wc -l < leftover_hosts_bypass.txt) hosts waiting"
-          git add weekend_progress_bypass.txt weekend_offset_bypass.txt seen_findings_bypass.txt weekend_total_bypass.txt lap_done_bypass.txt leftover_hosts_bypass.txt
+
+          echo "Lanes done: $lanes_done/20, leftover hosts: $total_leftover"
+          round=$(cat bypass_round.txt)
+          rounds=$(cat bypass_total_rounds.txt)
+          if [ "$lanes_done" -ge 20 ] && [ "$total_leftover" -eq 0 ]; then
+            round=$(( round + 1 ))
+            echo "$round" > bypass_round.txt
+            echo "Advancing to round $round"
+          else
+            echo "Not advancing - will retry round $round"
+          fi
+
+          git add seen_findings_bypass.txt bypass_round.txt bypass_hosts_hash_prev.txt
+          git add bypass_done_lane*.txt 2>/dev/null || true
+          git add -A -- 'bypass_leftover_lane*.txt' 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Bypass scanner progress update $(date +'%Y-%m-%d %H:%M')"
           for x in 1 2 3 4 5 6 7 8; do
             git push origin data && break
@@ -494,9 +445,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -s leftover_hosts_bypass.txt ]; then
-            gh workflow run bypass-scanner.yml -f runner=github
-          elif [ "${{ needs.prepare.outputs.has_hosts }}" != "true" ] || [ "$(cat lap_done_bypass.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
+          touch bypass_round.txt bypass_total_rounds.txt
+          round=$(cat bypass_round.txt)
+          rounds=$(cat bypass_total_rounds.txt)
+          if [ "${{ needs.prepare.outputs.has_hosts }}" != "true" ]; then
+            gh workflow run custom-scanner.yml -f runner=github
+          elif [ -n "$rounds" ] && [ "$round" -gt "$rounds" ]; then
             gh workflow run custom-scanner.yml -f runner=github
           else
             gh workflow run bypass-scanner.yml -f runner=github
