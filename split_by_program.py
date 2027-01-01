@@ -18,7 +18,7 @@ for l in open(selfh):
         dom.setdefault(d, 'selfhosted:' + name)
 
 def key(h):
-    p = h.split('.')
+    p = h.split('://')[-1].split('/')[0].split(':')[0].split('.')
     for i in range(len(p) - 1):
         k = dom.get('.'.join(p[i:]))
         if k:
