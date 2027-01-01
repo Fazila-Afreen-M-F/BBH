@@ -172,6 +172,7 @@ jobs:
           touch leftover_hosts.txt
           PREBUDGET=3600
           PRESTART=$(date +%s)
+          echo "JOB_PRESTART=$PRESTART" >> $GITHUB_ENV
           CUTOFF=0
           for g in input_403.txt input_insp.txt; do
             [ -s "$g" ] || continue
@@ -242,8 +243,8 @@ jobs:
           split -l 5 -d -a 4 input_403.txt hchunk_
           split -l 5 -d -a 4 input_insp.txt ichunk_
           : > results.txt
-          BUDGET=20700
-          BUDGET_START=$(date +%s)
+          BUDGET=19800
+          BUDGET_START=${JOB_PRESTART:-$(date +%s)}
           for c in hchunk_* ichunk_*; do
             [ -e "$c" ] || continue
             if [ "${c#ichunk_}" != "$c" ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
