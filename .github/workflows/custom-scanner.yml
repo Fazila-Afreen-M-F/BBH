@@ -27,11 +27,8 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     outputs:
       has_hosts: ${{ steps.split.outputs.has_hosts }}
-      num_batches: ${{ steps.split.outputs.num_batches }}
-      chunk_end: ${{ steps.split.outputs.chunk_end }}
-      full_total: ${{ steps.split.outputs.full_total }}
-      batches: ${{ steps.split.outputs.batches }}
-      mode: ${{ steps.split.outputs.mode }}
+      round: ${{ steps.split.outputs.round }}
+      total_rounds: ${{ steps.split.outputs.total_rounds }}
     steps:
       - name: Checkout domains branch
         uses: actions/checkout@v4
@@ -49,19 +46,6 @@ jobs:
       - name: Build host list + calculate splits
         id: split
         run: |
-          touch leftover_hosts_custom.txt
-          if [ -s leftover_hosts_custom.txt ]; then
-            head -n 6400 leftover_hosts_custom.txt > combined.txt
-            lt=$(wc -l < combined.txt)
-            nb=$(( (lt + 24) / 25 ))
-            echo "Leftover mode: $(wc -l < leftover_hosts_custom.txt) hosts waiting, $lt this trigger, $nb batches of 25"
-            echo "mode=leftover" >> $GITHUB_OUTPUT
-            echo "has_hosts=true" >> $GITHUB_OUTPUT
-            echo "num_batches=$nb" >> $GITHUB_OUTPUT
-            echo "batches=$(seq 1 $nb | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-          echo "mode=hosts" >> $GITHUB_OUTPUT
           touch live_hosts.txt new_live_hosts.txt
           > combined.txt
           if [ -s new_live_hosts.txt ]; then
@@ -96,91 +80,57 @@ jobs:
           fi
           echo "Hosts after program-open recheck: $(wc -l < combined.txt)"
 
+          touch custom_hosts_hash.txt custom_round.txt custom_total_rounds.txt
           full_total=$(wc -l < combined.txt)
-          set -x
-          echo "Total hosts (full list): $full_total"
-
           if [ "$full_total" -eq 0 ]; then
             echo "has_hosts=false" >> $GITHUB_OUTPUT
-            echo "batches=[]" >> $GITHUB_OUTPUT
+            echo "round=0" >> $GITHUB_OUTPUT
+            echo "total_rounds=0" >> $GITHUB_OUTPUT
             exit 0
           fi
-
-          target_per_batch=25
-          max_batches=256
-          chunk_size=$(( target_per_batch * max_batches ))
-
-          touch weekend_progress_custom.txt weekend_lasthash_custom.txt
           full_hash=$(sort combined.txt | sha256sum | cut -d' ' -f1)
-          prior_done=$(sort -u weekend_progress_custom.txt | grep -c . || true)
-          if [ "$full_total" -le "$chunk_size" ] && [ "$prior_done" -eq 0 ] && [ "$full_hash" = "$(cat weekend_lasthash_custom.txt 2>/dev/null)" ]; then
-            echo "No new hosts since last full scan - skipping until recon finds new hosts"
-            echo "has_hosts=false" >> $GITHUB_OUTPUT
-            echo "batches=[]" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-
-          touch weekend_offset_custom.txt weekend_total_custom.txt
-          offset=$(cat weekend_offset_custom.txt 2>/dev/null)
-          if [ -z "$offset" ] || [ "$offset" -gt "$full_total" ]; then
-            offset=1
-          fi
-
-          frozen=$(cat weekend_total_custom.txt 2>/dev/null)
-          if [ "$prior_done" -gt 0 ] && [ -n "$frozen" ]; then
-            total=$(echo "$frozen" | cut -d: -f1)
-            num_batches=$(echo "$frozen" | cut -d: -f2)
-            chunk_end=$(( offset + total - 1 ))
-            sed -n "${offset},${chunk_end}p" combined.txt > combined_chunk.txt
-            mv combined_chunk.txt combined.txt
+          stored_hash=$(cat custom_hosts_hash.txt 2>/dev/null)
+          if [ "$full_hash" != "$stored_hash" ]; then
+            echo "Host list changed - rebuilding plan"
+            python3 checker/split_by_program.py combined.txt checker/domain_program_map.csv checker/selfhosted_programs.txt plan
+            rounds=$(ls plan | sed 's/.*_round//; s/[.]txt//' | sort -n | tail -1)
+            tar czf custom_plan.tar.gz plan
+            echo "$full_hash" > custom_hosts_hash.txt
+            echo "1" > custom_round.txt
+            echo "$rounds" > custom_total_rounds.txt
+            git rm -q --ignore-unmatch 'custom_leftover_lane*.txt' 'custom_done_lane*.txt'
+            git config --global user.email "bugbountybot@github.com"
+            git config --global user.name "BugBountyBot"
+            git add -f custom_plan.tar.gz custom_hosts_hash.txt custom_round.txt custom_total_rounds.txt
+            git diff --staged --quiet || git commit -m "Custom: new plan $(date +'%Y-%m-%d %H:%M')"
+            for x in 1 2 3 4 5 6 7 8; do
+              git push origin data && break
+              git fetch origin data
+              git rebase origin/data || { git rebase --abort 2>/dev/null; git reset --hard origin/data; }
+              sleep $((x * 5))
+              [ "$x" -eq 8 ] && echo "::warning::plan push failed"
+            done
           else
-            chunk_end=$(( offset + chunk_size - 1 ))
-            if [ "$chunk_end" -gt "$full_total" ]; then
-              chunk_end=$full_total
-            fi
-
-            sed -n "${offset},${chunk_end}p" combined.txt > combined_chunk.txt
-            mv combined_chunk.txt combined.txt
-
-            total=$(wc -l < combined.txt)
-            num_batches=$(( (total + target_per_batch - 1) / target_per_batch ))
-            if [ "$num_batches" -gt $max_batches ]; then num_batches=$max_batches; fi
-            if [ "$num_batches" -lt 1 ]; then num_batches=1; fi
-            echo "${total}:${num_batches}" > weekend_total_custom.txt
+            echo "Host list unchanged - reusing stored plan"
+            tar xzf custom_plan.tar.gz
           fi
+          round=$(cat custom_round.txt)
+          rounds=$(cat custom_total_rounds.txt)
+          if [ "$round" -le "$rounds" ]; then echo "has_hosts=true" >> $GITHUB_OUTPUT; else echo "has_hosts=false" >> $GITHUB_OUTPUT; fi
+          echo "round=$round" >> $GITHUB_OUTPUT
+          echo "total_rounds=$rounds" >> $GITHUB_OUTPUT
+          echo "Round $round / $rounds"
 
-          echo "Chunk: hosts $offset-$chunk_end of $full_total (this trigger: $total hosts)"
-          echo "has_hosts=true" >> $GITHUB_OUTPUT
-          echo "Batches: $num_batches (~$(( (total + num_batches - 1) / num_batches )) hosts each)"
-          echo "num_batches=$num_batches" >> $GITHUB_OUTPUT
-          echo "chunk_end=$chunk_end" >> $GITHUB_OUTPUT
-          echo "full_total=$full_total" >> $GITHUB_OUTPUT
-
-          done_count=$(sort -un weekend_progress_custom.txt | uniq | wc -l)
-          if [ "$done_count" -ge "$num_batches" ]; then
-            echo "Full cycle complete ($done_count/$num_batches) - resetting for new cycle"
-            > weekend_progress_custom.txt
-            done_count=0
-            if [ "$chunk_end" -ge "$full_total" ]; then
-              echo "$full_hash" > weekend_lasthash_custom.txt
-            fi
-          fi
-          echo "Already completed this cycle: $done_count of $num_batches batch(es)"
-
-          batches=$(seq 1 $num_batches | grep -vFxf weekend_progress_custom.txt | jq -R . | jq -sc .)
-          echo "Remaining batches: $(echo "$batches" | jq 'length')"
-          echo "batches=$batches" >> $GITHUB_OUTPUT
-
-      - name: Upload host list
+      - name: Upload plan chunks
         uses: actions/upload-artifact@v4
         with:
-          name: custom-hosts
-          path: combined.txt
+          name: custom-chunks
+          path: plan/*.txt
           retention-days: 7
 
   weekend_custom_batched:
     needs: prepare
-    if: needs.prepare.outputs.has_hosts == 'true' && needs.prepare.outputs.batches != '[]'
+    if: needs.prepare.outputs.has_hosts == 'true'
     runs-on: ${{ github.event.inputs.runner == 'self-hosted' && fromJson('["self-hosted","linux","x64"]') || 'ubuntu-latest' }}
     timeout-minutes: 420
     env:
@@ -189,7 +139,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        batch: ${{ fromJson(needs.prepare.outputs.batches) }}
+        lane: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
     steps:
       - name: Checkout main branch (custom-templates live here)
         uses: actions/checkout@v4
@@ -207,46 +157,65 @@ jobs:
       - name: Copy seen findings from domains branch
         run: cp domains_data/seen_findings_custom.txt . 2>/dev/null || touch seen_findings_custom.txt
 
-      - name: Download host list
+      - name: Download chunk host list
         uses: actions/download-artifact@v4
         with:
-          name: custom-hosts
+          name: custom-chunks
 
-      - name: Slice leftover hosts for this batch
-        if: needs.prepare.outputs.mode == 'leftover'
-        run: |
-          start=$(( (${{ matrix.batch }} - 1) * 25 + 1 ))
-          end=$(( ${{ matrix.batch }} * 25 ))
-          sed -n "${start},${end}p" combined.txt > input.txt
-          echo "Leftover batch ${{ matrix.batch }}: $(wc -l < input.txt) hosts"
+      - name: Checkout data branch (leftover carry)
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: carry
+          fetch-depth: 1
 
-      - name: Slice hosts for this batch
-        if: needs.prepare.outputs.mode != 'leftover'
+      - name: Select lane round file
         run: |
-          total=$(wc -l < combined.txt)
-          num_batches=${{ needs.prepare.outputs.num_batches }}
-          batch_num=${{ matrix.batch }}
-          batch_size=$(( (total + num_batches - 1) / num_batches ))
-          start=$(( (batch_num - 1) * batch_size + 1 ))
-          end=$(( batch_num * batch_size ))
-          sed -n "${start},${end}p" combined.txt > input.txt
-          echo "Batch $batch_num/$num_batches: $(wc -l < input.txt) of $total hosts"
+          L="${{ matrix.lane }}"
+          LEFT="carry/custom_leftover_lane${L}.txt"
+          if [ -s "$LEFT" ]; then
+            cp "$LEFT" input.txt
+          else
+            CHUNK="lane${L}_round${{ needs.prepare.outputs.round }}.txt"
+            if [ "$(cat "carry/custom_done_lane${L}.txt" 2>/dev/null)" != "${{ needs.prepare.outputs.round }}" ] && [ -s "$CHUNK" ]; then cp "$CHUNK" input.txt; else touch input.txt; fi
+          fi
+          echo "Lane $L round ${{ needs.prepare.outputs.round }}: $(wc -l < input.txt) hosts"
 
       - name: Pre-filter dead hosts (liveness check)
         run: |
-          echo "Hosts before liveness filter: $(wc -l < input.txt)"
           touch input_insp.txt
-          python3 split_insp.py input.txt inspectiv_scope.txt input_insp.txt input_oth.txt
+          python3 main_scripts/split_insp.py input.txt main_scripts/inspectiv_scope.txt input_insp.txt input_oth.txt
           mv input_oth.txt input.txt
           printf '%s\n' 'User-Agent: Mozilla/5.0 BugBounty/42 (YWH) Oxidizer CS_YWH/BB oxidizer@wearehackerone.com' 'X-Bug-Bounty: HackerOne-Oxidizer' 'X-Bugcrowd-Research: Oxidizer' 'X-Intigriti-Research: Oxidizer' 'X-YesWeHack-Research: Oxidizer' 'X-HackenProof-Research: Oxidizer' 'X-HackerOne-DailyPay-Research: oxidizer' 'X-hackerone: oxidizer' 'HackerOne: oxidizer' 'X-HackerOne: oxidizer' 'X-HackerOne-Research: Oxidizer' 'X-HackerOne-Researcher: Oxidizer' 'X-HackerOne-Bugbounty: HackerOne-Oxidizer' 'X-VFC-VDP: HackerOne-Oxidizer' 'X-Bugcrowd-Ninja: Oxidizer' 'X-Bug-Hunter: true' 'X-Request-Purpose: Research' 'X-Security-Research: SecurityResearch-oxidizer@wearehackerone.com' > hdr.txt
           sed -e '/SecurityResearch/d' -e 's/ oxidizer@wearehackerone\.com/ [InspectivTester]/' -e 's/Oxidizer/Fazila/g' -e 's/oxidizer/fazila/g' hdr.txt > hdr_insp.txt; echo 'X-Inspectiv-Tester: Fazila' >> hdr_insp.txt
+          touch leftover_hosts.txt
+          PREBUDGET=3600
+          PRESTART=$(date +%s)
+          echo "JOB_PRESTART=$PRESTART" >> $GITHUB_ENV
+          CUTOFF=0
           for g in input.txt input_insp.txt; do
             [ -s "$g" ] || continue
             if [ "$g" = input_insp.txt ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
-            cat "$g" | HF="$HF" xargs -P 1 -I @@H@@ bash -c 'code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "@@H@@" 2>/dev/null || echo 000); if [ "$code" != "000" ]; then echo "@@H@@"; fi' > live_tmp.txt || true
-            if [ -s live_tmp.txt ]; then mv live_tmp.txt "$g"; fi
+            > live_tmp.txt
+            > unchecked_tmp.txt
+            while IFS= read -r host; do
+              [ -z "$host" ] && continue
+              if [ "$CUTOFF" = "1" ]; then
+                echo "$host" >> unchecked_tmp.txt
+                continue
+              fi
+              if [ $(( $(date +%s) - PRESTART )) -ge "$PREBUDGET" ]; then
+                CUTOFF=1
+                echo "::warning::pre-filter hit its time budget, remaining hosts go to leftover unchecked"
+                echo "$host" >> unchecked_tmp.txt
+                continue
+              fi
+              code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "$host" 2>/dev/null || echo 000)
+              [ "$code" != "000" ] && echo "$host" >> live_tmp.txt
+            done < "$g"
+            if [ -s live_tmp.txt ]; then mv live_tmp.txt "$g"; else > "$g"; fi
+            if [ -s unchecked_tmp.txt ]; then cat unchecked_tmp.txt >> leftover_hosts.txt; fi
           done
-          echo "Hosts after liveness filter: $(wc -l < input.txt)"
 
       - name: Get week number
         id: date
@@ -293,9 +262,8 @@ jobs:
           split -l 5 -d -a 4 input.txt hchunk_
           split -l 5 -d -a 4 input_insp.txt ichunk_
           : > results.txt
-          : > leftover_hosts.txt
-          BUDGET=20700
-          BUDGET_START=$(date +%s)
+          BUDGET=19800
+          BUDGET_START=${JOB_PRESTART:-$(date +%s)}
           for c in hchunk_* ichunk_*; do
             [ -e "$c" ] || continue
             if [ "${c#ichunk_}" != "$c" ]; then HF=hdr_insp.txt; else HF=hdr.txt; fi
@@ -388,49 +356,36 @@ jobs:
           server_port: 465
           username: ${{ secrets.EMAIL_USER }}
           password: ${{ secrets.EMAIL_PASS }}
-          subject: "[Custom Scan ${{ matrix.batch }}] ${{ steps.check.outputs.count }} New Finding(s)"
+          subject: "[Custom Scan lane ${{ matrix.lane }}] ${{ steps.check.outputs.count }} New Finding(s)"
           body: file://new_results_detailed.txt
           to: ${{ secrets.EMAIL_TO }}
           from: BugBountyBot
 
-      - name: Mark batch complete
-        if: success() && needs.prepare.outputs.mode != 'leftover'
-        run: |
-          echo "${{ matrix.batch }}" > batch_marker.txt
+      - name: Mark lane complete
+        if: success()
+        run: echo "${{ matrix.lane }}" > lane_marker.txt
 
-      - name: Mark leftover batch complete
-        if: success() && needs.prepare.outputs.mode == 'leftover'
-        run: echo "${{ matrix.batch }}" > batch_marker_left.txt
-
-      - name: Upload batch completion marker
-        if: success() && needs.prepare.outputs.mode != 'leftover'
-        uses: actions/upload-artifact@v4
-        with:
-          name: batch-marker-custom-${{ matrix.batch }}
-          path: batch_marker.txt
-          retention-days: 1
-
-      - name: Upload batch findings for seen-list merge
+      - name: Upload lane completion marker
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: batch-findings-custom-${{ matrix.batch }}
+          name: lane-marker-custom-${{ matrix.lane }}
+          path: lane_marker.txt
+          retention-days: 1
+
+      - name: Upload lane findings
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lane-findings-custom-${{ matrix.lane }}
           path: results.txt
           retention-days: 1
 
-      - name: Upload leftover batch completion marker
-        if: success() && needs.prepare.outputs.mode == 'leftover'
-        uses: actions/upload-artifact@v4
-        with:
-          name: batch-marker-customleft-${{ matrix.batch }}
-          path: batch_marker_left.txt
-          retention-days: 1
-
-      - name: Upload leftover hosts for carry-over
+      - name: Upload leftover hosts for this lane
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: leftover-custom-${{ matrix.batch }}
+          name: leftover-custom-${{ matrix.lane }}
           path: leftover_hosts.txt
           retention-days: 2
           if-no-files-found: ignore
@@ -447,118 +402,83 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
-      - name: Download custom batch markers
+      - name: Download lane markers
         uses: actions/download-artifact@v4
         with:
-          path: batch_markers
-          pattern: batch-marker-custom-*
-        continue-on-error: true
+          path: markers
+          pattern: lane-marker-custom-*
+          continue-on-error: true
 
-      - name: Download custom batch findings
+      - name: Download lane findings
         uses: actions/download-artifact@v4
         with:
-          path: batch_findings
-          pattern: batch-findings-custom-*
-        continue-on-error: true
+          path: findings
+          pattern: lane-findings-custom-*
+          continue-on-error: true
 
-      - name: Download custom leftover hosts
+      - name: Download lane leftovers
         uses: actions/download-artifact@v4
         with:
           path: leftover_in
           pattern: leftover-custom-*
         continue-on-error: true
 
-      - name: Download custom leftover-mode markers
-        uses: actions/download-artifact@v4
-        with:
-          path: left_markers
-          pattern: batch-marker-customleft-*
-        continue-on-error: true
-
-      - name: Merge markers, findings, and advance offset
+      - name: Merge progress, seen findings, leftovers, advance round
         run: |
           git config --global user.email "bugbountybot@github.com"
           git config --global user.name "BugBountyBot"
-          touch weekend_lasthash_custom.txt weekend_progress_custom.txt weekend_offset_custom.txt weekend_stall_count_custom.txt seen_findings_custom.txt lap_done_custom.txt weekend_total_custom.txt
+          touch custom_round.txt custom_total_rounds.txt seen_findings_custom.txt
 
-          for d in batch_findings/batch-findings-custom-*; do
+          lanes_done=0
+          for d in markers/lane-marker-custom-*; do [ -d "$d" ] && lanes_done=$((lanes_done+1)); done
+
+          for d in findings/lane-findings-custom-*; do
             [ -d "$d" ] && [ -f "$d/results.txt" ] && cat "$d/results.txt" >> seen_findings_custom.txt
           done
           sort -u seen_findings_custom.txt -o seen_findings_custom.txt
-          echo "seen_findings_custom.txt: $(wc -l < seen_findings_custom.txt) total"
 
-          for d in batch_markers/batch-marker-custom-*; do
-            [ -d "$d" ] || continue
-            num=$(basename "$d" | sed -E 's/^batch-marker-custom-([0-9]+)$/\1/')
-            [ -n "$num" ] && echo "$num" >> weekend_progress_custom.txt
-          done
-          sort -un weekend_progress_custom.txt -o weekend_progress_custom.txt
-          done_count=$(wc -l < weekend_progress_custom.txt)
-          echo "Batches complete this run: $done_count"
+          touch custom_hosts_hash.txt custom_hosts_hash_prev.txt
+          PLAN_CHANGED=0
+          [ "$(cat custom_hosts_hash.txt 2>/dev/null)" != "$(cat custom_hosts_hash_prev.txt 2>/dev/null)" ] && PLAN_CHANGED=1
+          cp custom_hosts_hash.txt custom_hosts_hash_prev.txt
 
-          NUM_BATCHES="${{ needs.prepare.outputs.num_batches }}"
-          MODE="${{ needs.prepare.outputs.mode }}"
-          [ "$MODE" = "leftover" ] && NUM_BATCHES=""
-          CHUNK_END="${{ needs.prepare.outputs.chunk_end }}"
-          FULL_TOTAL="${{ needs.prepare.outputs.full_total }}"
-
-          STALL_COUNT=$(cat weekend_stall_count_custom.txt 2>/dev/null)
-          [ -z "$STALL_COUNT" ] && STALL_COUNT=0
-
-          if [ -n "$NUM_BATCHES" ] && [ "$done_count" -ge "$NUM_BATCHES" ]; then
-            NEW_OFFSET=$(( CHUNK_END + 1 ))
-            if [ "$NEW_OFFSET" -gt "$FULL_TOTAL" ]; then
-              NEW_OFFSET=1
+          total_leftover=0
+          for L in $(seq 1 20); do
+            f="leftover_in/leftover-custom-${L}/leftover_hosts.txt"
+            out="custom_leftover_lane${L}.txt"
+            if [ -d "markers/lane-marker-custom-${L}" ]; then cat custom_round.txt > "custom_done_lane${L}.txt"; rm -f "$out"; fi
+            if [ "$PLAN_CHANGED" = "1" ]; then
+              rm -f "$out"
             fi
-            echo "Chunk complete ($done_count/$NUM_BATCHES) - advancing offset to $NEW_OFFSET"
-            echo "$NEW_OFFSET" > weekend_offset_custom.txt
-            > weekend_progress_custom.txt
-            > weekend_total_custom.txt
-            echo "0" > weekend_stall_count_custom.txt
-            if [ "$NEW_OFFSET" -eq 1 ]; then echo "$(date +'%Y-%U')" > lap_done_custom.txt; fi
-          elif [ -z "$NUM_BATCHES" ] || [ "$NUM_BATCHES" -eq 0 ]; then
-            echo "No batches this run (no hosts or prepare failed) - leaving offset, stall count and lap marker untouched"
+            if [ -f "$f" ] && [ -s "$f" ]; then
+              cp "$f" "$out"
+              total_leftover=$(( total_leftover + $(wc -l < "$f") ))
+            elif [ ! -d "leftover_in/leftover-custom-${L}" ] && [ "$PLAN_CHANGED" != "1" ] && [ -s "$out" ]; then
+              total_leftover=$(( total_leftover + $(wc -l < "$out") ))
+            fi
+          done
+
+          echo "Lanes done: $lanes_done/20, leftover hosts: $total_leftover"
+          round=$(cat custom_round.txt)
+          rounds=$(cat custom_total_rounds.txt)
+          if [ "$lanes_done" -ge 20 ] && [ "$total_leftover" -eq 0 ]; then
+            round=$(( round + 1 ))
+            echo "$round" > custom_round.txt
+            echo "Advancing to round $round"
           else
-            STALL_COUNT=$(( STALL_COUNT + 1 ))
-            echo "Chunk not yet complete ($done_count/$NUM_BATCHES) - stall count now $STALL_COUNT"
-            if [ "$STALL_COUNT" -ge 3 ]; then
-              STUCK_BATCHES=$(seq 1 "$NUM_BATCHES" | grep -vFxf weekend_progress_custom.txt || true)
-              echo "::warning::Stalled 3 triggers on this chunk - force-advancing offset. Stuck batch(es) needing manual follow-up: $STUCK_BATCHES"
-              NEW_OFFSET=$(( CHUNK_END + 1 ))
-              if [ "$NEW_OFFSET" -gt "$FULL_TOTAL" ]; then
-                NEW_OFFSET=1
-              fi
-              echo "$NEW_OFFSET" > weekend_offset_custom.txt
-              > weekend_progress_custom.txt
-              > weekend_total_custom.txt
-              echo "0" > weekend_stall_count_custom.txt
-              if [ "$NEW_OFFSET" -eq 1 ]; then echo "$(date +'%Y-%U')" > lap_done_custom.txt; fi
-              echo "$(date +'%Y-%m-%d'): force-advanced past stuck batch(es) $STUCK_BATCHES" >> weekend_stuck_batches_custom.log
-            else
-              echo "$STALL_COUNT" > weekend_stall_count_custom.txt
-            fi
+            echo "Not advancing - will retry round $round"
           fi
 
-          touch leftover_hosts_custom.txt
-          if [ "$MODE" = "leftover" ]; then
-            ls left_markers 2>/dev/null | sed -E 's/^batch-marker-customleft-([0-9]+)$/\1/' > done_left.txt
-            awk 'FILENAME==ARGV[1]{d[$1]=1;next} !((int((FNR-1)/25)+1) in d)' done_left.txt leftover_hosts_custom.txt > leftover_kept.txt
-            mv leftover_kept.txt leftover_hosts_custom.txt
-          fi
-          for d in leftover_in/leftover-custom-*; do
-            [ -f "$d/leftover_hosts.txt" ] && cat "$d/leftover_hosts.txt" >> leftover_hosts_custom.txt
-          done
-          awk '!s[$0]++' leftover_hosts_custom.txt > leftover_dedup.txt && mv leftover_dedup.txt leftover_hosts_custom.txt
-          echo "leftover_hosts_custom.txt: $(wc -l < leftover_hosts_custom.txt) hosts waiting"
-          git add leftover_hosts_custom.txt
-          git add weekend_progress_custom.txt weekend_offset_custom.txt weekend_lasthash_custom.txt weekend_stall_count_custom.txt weekend_stuck_batches_custom.log seen_findings_custom.txt lap_done_custom.txt weekend_total_custom.txt 2>/dev/null || git add weekend_progress_custom.txt weekend_offset_custom.txt weekend_lasthash_custom.txt weekend_stall_count_custom.txt seen_findings_custom.txt weekend_total_custom.txt
-          git diff --staged --quiet || git commit -m "Custom scan progress update $(date +'%Y-%m-%d')"
+          git add seen_findings_custom.txt custom_round.txt custom_hosts_hash_prev.txt
+          git add custom_done_lane*.txt 2>/dev/null || true
+          git add -A -- 'custom_leftover_lane*.txt' 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "Custom scanner progress update $(date +'%Y-%m-%d %H:%M')"
           for x in 1 2 3 4 5 6 7 8; do
             git push origin data && break
             git fetch origin data
             git rebase origin/data || { git rebase --abort 2>/dev/null; git reset --hard origin/data; }
             sleep $((x * 5))
-            [ "$x" -eq 8 ] && echo "::warning::Push failed for custom progress"
+            [ "$x" -eq 8 ] && echo "::warning::push failed"
           done
 
       - name: Chain next stage
@@ -566,9 +486,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -s leftover_hosts_custom.txt ]; then
-            gh workflow run custom-scanner.yml -f runner=github
-          elif [ "${{ needs.prepare.outputs.has_hosts }}" != "true" ] || [ "$(cat lap_done_custom.txt 2>/dev/null)" = "$(date +'%Y-%U')" ]; then
+          touch custom_round.txt custom_total_rounds.txt
+          round=$(cat custom_round.txt)
+          rounds=$(cat custom_total_rounds.txt)
+          if [ "${{ needs.prepare.outputs.has_hosts }}" != "true" ]; then
+            gh workflow run cve-scanner.yml -f runner=github
+          elif [ -n "$rounds" ] && [ "$round" -gt "$rounds" ]; then
             gh workflow run cve-scanner.yml -f runner=github
           else
             gh workflow run custom-scanner.yml -f runner=github
