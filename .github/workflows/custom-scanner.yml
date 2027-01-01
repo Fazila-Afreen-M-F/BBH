@@ -210,7 +210,7 @@ jobs:
                 echo "$host" >> unchecked_tmp.txt
                 continue
               fi
-              code=$(curl -s -o /dev/null -m 2 -w "%{http_code}" -H @"$HF" "$host" 2>/dev/null || echo 000)
+              code=$(curl -s -o /dev/null -m 10 -w "%{http_code}" -H @"$HF" "$host" 2>/dev/null || true)
               [ "$code" != "000" ] && echo "$host" >> live_tmp.txt
             done < "$g"
             if [ -s live_tmp.txt ]; then mv live_tmp.txt "$g"; else > "$g"; fi
